@@ -1,3 +1,3 @@
-Welcome to the Asynchroneous semantic P2P Protocol (ASP3).
+Welcome to the Ad-hoc Semantic P2P Protocol (ASP3).
 
 

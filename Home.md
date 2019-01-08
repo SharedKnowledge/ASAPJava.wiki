@@ -9,7 +9,33 @@ We are interested in a different scenario. We assume mobile devices to be owned 
 Each peer has its own era. It is incremented whenever a new peer has established a connection. 
 
 ## Chunk
-[todo]
+A chunk is a container for an arbitrary number of ~CharSequences~ (Strings). Those Strings can be
+lines of a chat, commands e.g. for a database, protocol units of another protocol (e.g. ASIP) etc. pp. 
+Each has chunk has a URI which can be used to declare it's content in an application specific manner.
+Each chunk also contains a list of recipients - names of peer which are to be kept in sync.
+
+Internally, each era change results in creation of a new chunk portion. That implementation detail 
+is hidden in the API, though.
+
+## ASP3 engine / Chunk synchronization
+Whenever two peers meet, a new era is declared for both sides. The ASP3 engine keeps a
+list of peers an in which era they met. That list can get lost. In that case or after setting
+up a new engine, each peer is recognized as a new peer and added to the list.
+
+After connection establishment, the engine send all chunk lines to the remote peer
+which are created after last encounter. This can be all lines if that peer wasn't met
+before.
+
+Incorperation of newly arrived chunk portions are not handled by the engine. Developers
+have to offer an ~ASP3reader~ that takes those lines and performs application speicific 
+tasks (e.g. adding lines to a chat, perform database operations, add or drop ASIP messages
+etc. pp.
+
+ASP3Readers can also add newly received lines to a local chunk which easily leads to
+a store-and-forward of messages in a spontaneous local ad-hoc network. That's the main
+reason of the ASP3 protocol and that engine.
+
+
 
 
 

@@ -3,13 +3,13 @@
 ## Purpose
 Mobile devices can create ad-hoc networks based on short range protocols. There are number of routing protocols. Most of them recognize changes in network topology and adjust their routing tables accordingly. Devices which left the network are forgotten sooner or later. 
 
-We are interested in a different scenario. We assume mobile devices to be owned by human users. Their devices can establish an ad-hoc network whenever their owners met. Devices leaving an ad-hoc network are very likely be seen again. Persons tend to have different communication patterns. Some actives persons met more people than others. Such active ~hubs~ [todo].
+We are interested in a different scenario. We assume mobile devices to be owned by human users. Their devices can establish an ad-hoc network whenever their owners met. Devices leaving an ad-hoc network are very likely be seen again. Persons tend to have different communication patterns. Some actives persons met more people than others. Such active hubs [todo].
 
 ## Era
 Each peer has its own era. It is incremented whenever a new peer has established a connection. 
 
 ## Chunk
-A chunk is a container for an arbitrary number of _CharSequences _(Strings). Those Strings can be
+A chunk is a container for an arbitrary number of CharSequences (Strings). Those Strings can be
 lines of a chat, commands e.g. for a database, protocol units of another protocol (e.g. ASIP) etc. pp. 
 Each has chunk has a URI which can be used to declare it's content in an application specific manner.
 Each chunk also contains a list of recipients - names of peer which are to be kept in sync.
@@ -27,7 +27,7 @@ which are created after last encounter. This can be all lines if that peer wasn'
 before.
 
 Incorperation of newly arrived chunk portions are not handled by the engine. Developers
-have to offer an _ASP3reader _that takes those lines and performs application speicific 
+have to offer an ASP3reader that takes those lines and performs application speicific 
 tasks (e.g. adding lines to a chat, perform database operations, add or drop ASIP messages
 etc. pp.
 

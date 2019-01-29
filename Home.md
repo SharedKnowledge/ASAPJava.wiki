@@ -1,4 +1,4 @@
-# Ad-hoc Semantic P2P Protocol (ASP3).
+# Ad-hoc Asynchronous Semantic Protocol (AASP).
 
 ## Purpose
 Mobile devices can create ad-hoc networks based on short range protocols. There are number of routing protocols. Most of them recognize changes in network topology and adjust their routing tables accordingly. Devices which left the network are forgotten sooner or later. 
@@ -27,7 +27,7 @@ which are created after last encounter. This can be all lines if that peer wasn'
 before.
 
 Incorperation of newly arrived chunk portions are not handled by the engine. Developers
-have to offer an ASP3reader that takes those lines and performs application speicific 
+have to offer an ASP3reader that takes those lines and performs application specific 
 tasks (e.g. adding lines to a chat, perform database operations, add or drop ASIP messages
 etc. pp.
 

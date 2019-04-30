@@ -47,7 +47,7 @@ Messages are stored in ASAPChunks. A chunk is uniquely addressed with three para
 First parameters is obvious: Each message is issued to ASAP with a URI. 
 
 Second parameter describes the issuer. One issuer is your application. Its name was
-described when getting the ASAPStorage object. 
+described when getting the ASAPStorage object in the first place.
 
 ASAP gets also messages
 from other peers. Thuse, each ASAPStorage has two major parts:

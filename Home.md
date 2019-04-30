@@ -15,6 +15,13 @@ Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_
 Each peer has its own era. It is incremented whenever a new peer has established a connection. 
 
 ### ASAPStorage
+An ASAP storage runs with your application on the same machine. Your application can issue messages and store them with ASAP. ASAP takes care of message dissemination. There can be different implementations of an ASAPStorage.
+Version 1 supports file system persistency. A storage reference can be retrieved with this code:
+
+` ASAPStorage aliceStorage =ASAPEngineFS.getASAPStorage(OWNER_NAME, OWNER_FOLDER);`
+
+
+
 
 
 ## Chunk

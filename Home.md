@@ -1,4 +1,4 @@
-# Ad-hoc Asynchronous Semantic Protocol (AASP).
+# Asynchronous Semantic Ad-hoc Protocol (ASAP).
 
 ## Assumptions: Highly dynamic (owner based) ad-hoc network
 Mobile devices can create ad-hoc networks based on short range protocols. There are number of routing protocols. Most of them recognize changes in network topology and adjust their routing tables accordingly. Devices which left the network are forgotten sooner or later. 

@@ -27,7 +27,7 @@ Adding a message to the local storage is easy:
 
 A message is kept as string (next release will support bytes as well). The first URI parameter
 is optional (and can be null). It is strongly recommended to use it, though. That URI describes
-what that message fits to, mostly to what application. 
+what that message is about and/or what application should deal with it.
 
 ASAP simply transfers messages. Message recipients could use a hint what application should 
 deal with a received message. Just define a URI and use it for your application. 

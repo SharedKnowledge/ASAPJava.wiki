@@ -5,8 +5,17 @@ Mobile devices can create ad-hoc networks based on short range protocols. There 
 
 We are interested in a different scenario. We assume mobile devices to be owned by human users. Their devices can establish an ad-hoc network whenever their owners met. Devices leaving an ad-hoc network are very likely be seen again. The ASAP protocol is based on those assumptions. Use this library if they hold for your project as well.
 
+## General usage
+ASAP assumes that your application produces messages. ASAP can store and disseminate those messages. A lot of apps communication pattern can be broken down to messages exchange. Apparently, messenger applications are the best examples. But even communication within a distributed calender app can be understood and implemented as message exchange: Each change is described in a message which is to be sent to all particiants of that app.
+
+### no server
+Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_pattern) can lead to a server free (and maybe fully distributed application). Writing centralized apps is even more simple.
+
 ## Terminology
 Each peer has its own era. It is incremented whenever a new peer has established a connection. 
+
+### ASAPStorage
+
 
 ## Chunk
 A chunk is a container for an arbitrary number of CharSequences (Strings). Those Strings can be

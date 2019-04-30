@@ -92,7 +92,7 @@ We want to produce a list of all messages issued by our application
 back to the olders era we. 
 
 We can call:
-`ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", appStorage.getOldestEra()) ;`
+`ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", appStorage.getOldestEra());`
 
 The ChunkCache offers methods to produce such message list, see javadoc.
 

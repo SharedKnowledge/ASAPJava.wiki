@@ -22,20 +22,6 @@ Version 1 supports file system persistency. A storage reference can be retrieved
 
 ASAPStorage is an interface, see [ASAPStorage javadoc](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html)
 
-There should be one and only one ASAPStorage for each application (except very good reasons requires otherwise).
-An ASAPStorage is split into two major parts: 
-1. one part keeps messages which are produced from the local application (your application)
-2. another part hold messages which are receiced from others via an ad-hoc communication
-
-`ASAPChunkStorage localStorage = appStorage.getChunkStorage();`
-produces a reference on the local storage, see [getChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getChunkStorage--)
-
-`ASAPChunkStorage incommingStorage = appStorage.getIncomingChunkStorage("PeerX");`
-produces a reference on the storage which stores messages received from a peer called PeerX, 
-see [getIncomingChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getIncomingChunkStorage-java.lang.CharSequence-)
-
-`appStorage.getSender();` produces a list of peer names from which messages arrived.
-
 ### Adding a message / URI
 Adding a message to the local storage is easy:
 `appStorage.add("http://myMessenger.sample", "AppMessage");`
@@ -50,6 +36,22 @@ deal with a received message. Just define a URI and use it for your application.
 `appStorage.addRecipient("http://myMessenger.sample", "PeerX");`
 adds a recipient to an URI. From now on, your local ASAP engine send messages (with that URI) to PeerX whenever
 the have established an ad-hoc network.
+
+### chunk management
+
+There should be one and only one ASAPStorage for each application (except very good reasons requires otherwise).
+An ASAPStorage is split into two major parts: 
+1. one part keeps messages which are produced from the local application (your application)
+2. another part hold messages which are receiced from others via an ad-hoc communication
+
+`ASAPChunkStorage localStorage = appStorage.getChunkStorage();`
+produces a reference on the local storage, see [getChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getChunkStorage--)
+
+`ASAPChunkStorage incommingStorage = appStorage.getIncomingChunkStorage("PeerX");`
+produces a reference on the storage which stores messages received from a peer called PeerX, 
+see [getIncomingChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getIncomingChunkStorage-java.lang.CharSequence-)
+
+`appStorage.getSender();` produces a list of peer names from which messages arrived.
 
 
 

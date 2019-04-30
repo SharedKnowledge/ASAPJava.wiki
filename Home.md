@@ -94,9 +94,11 @@ We want to produce a list of all messages issued by our application
 back to the olders era we. 
 
 We can call:
+
 `ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", appStorage.getOldestEra());`
 
-The ChunkCache offers methods to produce such message list, see javadoc.
+The ChunkCache offers methods to produce such message list, see 
+[javadoc](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPChunkCache.html).
 
 You should use the era methods in [ASAPStorage](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getOldestEra--) to calculate or get era numbers.
 

@@ -88,13 +88,15 @@ around chunks of same uri and same issuer. In can be produced by calling a metho
 Remember: Each chunk cache belongs to an issuer. The localStorage is the local application ChunkStorage.
 The URI filters messages as usual. The second parameter describes the oldest era we are interested in.
 
-Example: We are already in era 42. We want to produce a list of all messages issued by our application
-back to era 41. (You should use the era methods in [ASAPStorage](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getOldestEra--) to calculate or get era numbers.)
+We want to produce a list of all messages issued by our application
+back to the olders era we. 
 
 We can call:
-`ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", 41) ;`
+`ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", appStorage.getOldestEra()) ;`
 
 The ChunkCache offers methods to produce such message list, see javadoc.
+
+You should use the era methods in [ASAPStorage](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getOldestEra--) to calculate or get era numbers.
 
 ## ASAP engine
 ASAP is a protocol. The ASAP library implements that protocol engine. That library does not implement

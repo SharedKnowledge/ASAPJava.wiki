@@ -77,7 +77,7 @@ methods for chunk management. Chunks can be dropped and it can be checked if a c
 
 ### ASAPChunkCache
 Dealing with eras is boring and error prone. We will see that most apps don't even have to deal with chunks at
-all. But even so, we have a least a way to ignore those era handling.
+all. But even so, we have a least a way to ignore that era handling.
 
 [The ChunkCache](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPChunkCache.html) is wrapper
 around chunks of same uri and same issuer. In can be produced by calling a method on a ChunkStorage:

@@ -65,7 +65,7 @@ see [getIncomingChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksys
 
 ### Era
 Let's come back to the parameter which describe a chunk. 
-The final parameter describes the era. An era is simply described ba a number. That era is incremented whenever
+The final parameter describes the era. An era is simply described by a number. That era is incremented whenever
 the communication topology changes. A topology changes if
 * a new connection could be etasblised to another peer
 * a connection is lost.

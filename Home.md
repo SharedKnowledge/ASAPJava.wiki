@@ -18,11 +18,21 @@ Each peer has its own era. It is incremented whenever a new peer has established
 An ASAP storage runs with your application on the same machine. Your application can issue messages and store them with ASAP. ASAP takes care of message dissemination. There can be different implementations of an ASAPStorage.
 Version 1 supports file system persistency. A storage reference can be retrieved with this code:
 
-` ASAPStorage aliceStorage = ASAPEngineFS.getASAPStorage(OWNER_NAME, OWNER_FOLDER);`
+`ASAPStorage appStorage = ASAPEngineFS.getASAPStorage(APP_OWNER_NAME, APP_FOLDER);`
 
 ASAPStorage is an interface, see [ASAPStorage javadoc](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html)
 
+There should be one and only one ASAPStorage for each application (except very good reasons requires otherwise).
+An ASAPStorage is split into two major parts: 
+1. one part keeps messages which are produced from the local application (your application)
+2. another part hold messages which are receiced from others via an ad-hoc communication
 
+`ASAPChunkStorage localStorage = appStorage.getChunkStorage();`
+produces a reference on the local storage, see [getChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getChunkStorage--)
+
+`ASAPChunkStorage imcommingStorage = appStorage.getIncomingChunkStorage("PeerX");`
+produces a reference on the storage which stores messages received from a peer called PeerX, 
+see [getIncomingChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getIncomingChunkStorage-java.lang.CharSequence-)
 
 ## Chunk
 A chunk is a container for an arbitrary number of CharSequences (Strings). Those Strings can be

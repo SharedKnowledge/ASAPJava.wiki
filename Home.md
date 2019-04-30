@@ -11,7 +11,7 @@ ASAP assumes that your application produces messages. ASAP can store and dissemi
 ### no server
 Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_pattern) can lead to a server free (and maybe fully distributed application). Writing centralized apps is even more simple.
 
-## Terminology
+## Usage and terminology
 Each peer has its own era. It is incremented whenever a new peer has established a connection. 
 
 ### ASAPStorage

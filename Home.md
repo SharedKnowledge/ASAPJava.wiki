@@ -1,19 +1,17 @@
 # Asynchronous Semantic Ad-hoc Protocol (ASAP).
 
 ## Assumptions: Highly dynamic (owner based) ad-hoc network
-Mobile devices can create ad-hoc networks based on short range protocols. There are number of routing protocols. Most of them recognize changes in network topology and adjust their routing tables accordingly. Devices which left the network are forgotten sooner or later. 
+Mobile devices can create ad-hoc networks based on short range protocols. There are number of routing protocols. Most of them recognize changes in network topology and adjust their routing tables accordingly. Devices leaving the network are forgotten sooner or later. 
 
-We are interested in a different scenario. We assume mobile devices to be owned by human users. Their devices can establish an ad-hoc network whenever their owners met. Devices leaving an ad-hoc network are very likely be seen again. The ASAP protocol is based on those assumptions. Use this library if they hold for your project as well.
+We are interested in a different scenario. We assume mobile devices to be owned by human users. Their devices can establish ad-hoc connections whenever they met. Devices (Users) leaving ad-hoc networks are very likely be seen again. The ASAP protocol is based on those assumptions. Use this library if they hold for your project as well.
 
 ## General usage
-ASAP assumes that your application produces messages. ASAP can store and disseminate those messages. A lot of apps communication pattern can be broken down to messages exchange. Apparently, messenger applications are the best examples. But even communication within a distributed calender app can be understood and implemented as message exchange: Each change is described in a message which is to be sent to all particiants of that app.
+ASAP assumes that your application produces messages. ASAP can store and disseminate messages. A lot of application communication patterns can be broken down to message exchange. Apparently, messenger applications are the best example. But even communication within a distributed calender app can be understood and implemented as message exchange: Each change is described in a message which is to be sent to all particiants of that app.
 
 ### no server
 Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_pattern) can lead to a server free (and maybe fully distributed application). Writing centralized apps is even more simple.
 
 ## Usage and terminology
-Each peer has its own era. It is incremented whenever a new peer has established a connection. 
-
 ### ASAPStorage
 An ASAP storage runs with your application on the same machine. Your application can issue messages and store them with ASAP. ASAP takes care of message dissemination. There can be different implementations of an ASAPStorage.
 Version 1 supports file system persistency. A storage reference can be retrieved with this code:

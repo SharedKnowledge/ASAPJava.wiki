@@ -24,6 +24,7 @@ ASAPStorage is an interface, see [ASAPStorage javadoc](http://sharksystem.net/ja
 
 ### Adding a message / URI
 Adding a message to the local storage is easy:
+
 `appStorage.add("http://myMessenger.sample", "AppMessage");`
 
 A message is kept as string (next release will support bytes as well). The first URI parameter

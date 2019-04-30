@@ -111,9 +111,9 @@ creates an ASAPEngine object. Whenever a new connection is established, your app
 An InputStream and an OutputStream is required as parameter. The engine will now:
 1. increase era.
 2. send all messages which are ought to be sent to the other peer
-3. received messages. Those messages are stored in the incomming chunk storage
+3. receive messages. Messages are stored in the incomming chunk storage
 
-There is a variant which allows apps to get full control of handling of incomming messages:
+Apps can also get full control of incomming message handling:
 
 Implement a [ChunkReceiver](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPReceivedChunkListener.html)
 and use it as third parameter in 

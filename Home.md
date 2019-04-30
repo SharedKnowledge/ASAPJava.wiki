@@ -20,7 +20,7 @@ Version 1 supports file system persistency. A storage reference can be retrieved
 
 ` ASAPStorage aliceStorage = ASAPEngineFS.getASAPStorage(OWNER_NAME, OWNER_FOLDER);`
 
-See 
+ASAPStorage is an interface, see [ASAPStorage javadoc](http://sharksystem.net/javadoc/asap/)
 
 
 

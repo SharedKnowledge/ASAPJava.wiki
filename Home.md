@@ -37,10 +37,16 @@ deal with a received message. Just define a URI and use it for your application.
 adds a recipient to an URI. From now on, your local ASAP engine send messages (with that URI) to PeerX whenever
 the have established an ad-hoc network.
 
-### chunk management
+### Chunk management
+Messages are stored in ASAPChunks. A chunk is uniquely addressed with three parameters:
+1. URI
+2. Message issuer
+3. Era
 
-There should be one and only one ASAPStorage for each application (except very good reasons requires otherwise).
-An ASAPStorage is split into two major parts: 
+First parameters is obvious: Each message is issued to ASAP with a URI. 
+
+Second parameter describes the issuer. One issuer is your application. ASAP gets also messages
+from other peers. Thuse, each ASAPStorage has two major parts:
 1. one part keeps messages which are produced from the local application (your application)
 2. another part hold messages which are receiced from others via an ad-hoc communication
 
@@ -53,38 +59,66 @@ see [getIncomingChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksys
 
 `appStorage.getSender();` produces a list of peer names from which messages arrived.
 
+### Era
+Let's come back to the parameter which describe a chunk. 
+The final parameter describes the era. An era is simply described ba a number. That era is incremented whenever
+the communication topology changes. A topology changes if
+* a new connection could be etasblised to another peer
+* a connection is lost.
 
+Developers don't have to deal with era management. ASAPStorage offers methods to get the different era numbers,
+see documentation. It even offers a method to increase a new era. You shouldn't use this method if you are
+not completely sure what you are doing. It's barly required for most applications.
 
-Use [ASAPStorage javadoc](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html)
-for more details on ASAPStorage capabilities.
+A [ChunkStorage](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPChunkStorage.html) offers
+methods for chunk management. Chunks can be dropped and it can be checked if a chunk exists.
 
-## Chunk
-A chunk is a container for an arbitrary number of CharSequences (Strings). Those Strings can be
-lines of a chat, commands e.g. for a database, protocol units of another protocol (e.g. ASIP) etc. pp. 
-Each has chunk has a URI which can be used to declare it's content in an application specific manner.
-Each chunk also contains a list of recipients - names of peer which are to be kept in sync.
+### ASAPChunkCache
+Dealing with eras is boring and error prone. We will see that most apps don't even have to deal with chunks at
+all. But even so, we have a least a way to ignore those era handling.
 
-Internally, each era change results in creation of a new chunk portion. That implementation detail 
-is hidden in the API, though.
+[The ChunkCache](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPChunkCache.html) is wrapper
+around chunks of same uri and same issuer. In can be produced by calling a method on a ChunkStorage:
 
-## ASP3 engine / Chunk synchronization
-Whenever two peers meet, a new era is declared for both sides. The ASP3 engine keeps a
-list of peers an in which era they met. That list can get lost. In that case or after setting
-up a new engine, each peer is recognized as a new peer and added to the list.
+`ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", toEra) ;`
+Remember: Each chunk cache belongs to an issuer. The localStorage is the local aplication ChunkStorage.
+The URI filters messages as usual. The second parameter describes the oldest era we are interested in.
 
-After connection establishment, the engine send all chunk lines to the remote peer
-which are created after last encounter. This can be all lines if that peer wasn't met
-before.
+Example: We are already in era 42. We want to produce a list of all messages issued by our application
+back to era 41. (You should use the era methods in ASAPStorage to calculate previous and following era numbers.)
 
-Incorperation of newly arrived chunk portions are not handled by the engine. Developers
-have to offer an ASP3reader that takes those lines and performs application specific 
-tasks (e.g. adding lines to a chat, perform database operations, add or drop ASIP messages
-etc. pp.
+We can call:
+`ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", 41) ;`
 
-ASP3Readers can also add newly received lines to a local chunk which easily leads to
-a store-and-forward of messages in a spontaneous local ad-hoc network. That's the main
-reason of the ASP3 protocol and that engine.
+The ChunkCache offers methods to produce such message list, see javadoc.
 
+## ASAP engine
+ASAP is a protocol. The ASAP library implements that protocol engine. That library does not implement
+ad-hoc network etablishment. This is up to your application. You should also check out sibling projects.
+We used ASAP to build decentralized applications for Android. There is working code in other repositories.
+
+`ASAPEngine asapEngine = ASAPEngineFS.getASAPEngine(APP_OWNER_NAME, APP_FOLDER);`
+
+creates an ASAPEngine object. Whenever a new connection is established, your app should call:
+
+`asapEngine.handleConnection(inputStream, outputStream)`
+An InputStream and an OutputStream is required as parameter. The engine will now:
+1. increase era.
+2. send all messages which are ought to be sent to the other peer
+3. received messages. Those messages are stored in the incomming chunk storage
+
+There is a variant which allows apps to get full control of handling of incomming messages:
+
+Implement a [ChunkReceiver](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPReceivedChunkListener.html)
+and use it as third parameter in 
+
+`asapEngine.handleConnection(inputStream, outputStream, yourChunkReceiver)`
+In that case, incomming messages are not stored by this library. You have full control of message
+handling.
+
+### Working example
+A working example can be found here:
+[ASAP working example](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/BasicTests.java)
 
 
 

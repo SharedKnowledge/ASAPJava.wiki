@@ -46,7 +46,10 @@ Messages are stored in ASAPChunks. A chunk is uniquely addressed with three para
 
 First parameters is obvious: Each message is issued to ASAP with a URI. 
 
-Second parameter describes the issuer. One issuer is your application. ASAP gets also messages
+Second parameter describes the issuer. One issuer is your application. Its name was
+described when getting the ASAPStorage object. 
+
+ASAP gets also messages
 from other peers. Thuse, each ASAPStorage has two major parts:
 1. one part keeps messages which are produced from the local application (your application)
 2. another part hold messages which are receiced from others via an ad-hoc communication

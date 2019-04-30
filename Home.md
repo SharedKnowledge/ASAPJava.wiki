@@ -30,9 +30,31 @@ An ASAPStorage is split into two major parts:
 `ASAPChunkStorage localStorage = appStorage.getChunkStorage();`
 produces a reference on the local storage, see [getChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getChunkStorage--)
 
-`ASAPChunkStorage imcommingStorage = appStorage.getIncomingChunkStorage("PeerX");`
+`ASAPChunkStorage incommingStorage = appStorage.getIncomingChunkStorage("PeerX");`
 produces a reference on the storage which stores messages received from a peer called PeerX, 
 see [getIncomingChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getIncomingChunkStorage-java.lang.CharSequence-)
+
+`appStorage.getSender();` produces a list of peer names from which messages arrived.
+
+### Adding a message / URI
+Adding a message to the local storage is easy:
+`appStorage.add("http://myMessenger.sample", "AppMessage");`
+
+A message is kept as string (next release will support bytes as well). The first URI parameter
+is optional (and can be null). It is strongly recommended to use it, though. That URI describes
+what that message fits to, mostly to what application. 
+
+ASAP simply transfers messages. Message recipients could use a hint what application should 
+deal with a received message. Just define a URI and use it for your application. 
+
+`appStorage.addRecipient("http://myMessenger.sample", "PeerX");`
+adds a recipient to an URI. From now on, your local ASAP engine send messages (with that URI) to PeerX whenever
+the have established an ad-hoc network.
+
+
+
+Use [ASAPStorage javadoc](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html)
+for more details on ASAPStorage capabilities.
 
 ## Chunk
 A chunk is a container for an arbitrary number of CharSequences (Strings). Those Strings can be

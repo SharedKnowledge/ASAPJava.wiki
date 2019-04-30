@@ -85,7 +85,7 @@ all. But even so, we have a least a way to ignore those era handling.
 around chunks of same uri and same issuer. In can be produced by calling a method on a ChunkStorage:
 
 `ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", toEra) ;`
-Remember: Each chunk cache belongs to an issuer. The localStorage is the local aplication ChunkStorage.
+Remember: Each chunk cache belongs to an issuer. The localStorage is the local application ChunkStorage.
 The URI filters messages as usual. The second parameter describes the oldest era we are interested in.
 
 Example: We are already in era 42. We want to produce a list of all messages issued by our application

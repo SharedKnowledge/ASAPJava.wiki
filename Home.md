@@ -33,6 +33,7 @@ ASAP simply transfers messages. Message recipients could use a hint what applica
 deal with a received message. Just define a URI and use it for your application. 
 
 `appStorage.addRecipient("http://myMessenger.sample", "PeerX");`
+
 adds a recipient to an URI. From now on, your local ASAP engine send messages (with that URI) to PeerX whenever
 the have established an ad-hoc network.
 
@@ -53,9 +54,11 @@ from other peers. Thuse, each ASAPStorage has two major parts:
 2. another part hold messages which are received from others via an ad-hoc communication
 
 `ASAPChunkStorage localStorage = appStorage.getChunkStorage();`
+
 produces a reference on the local storage, see [getChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getChunkStorage--)
 
 `ASAPChunkStorage incommingStorage = appStorage.getIncomingChunkStorage("PeerX");`
+
 produces a reference on the storage which stores messages received from a peer called PeerX, 
 see [getIncomingChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getIncomingChunkStorage-java.lang.CharSequence-)
 
@@ -83,6 +86,7 @@ all. But even so, we have a least a way to ignore that era handling.
 around chunks of same uri and same issuer. In can be produced by calling a method on a ChunkStorage:
 
 `ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", toEra) ;`
+
 Remember: Each chunk cache belongs to an issuer. The localStorage is the local application ChunkStorage.
 The URI filters messages as usual. The second parameter describes the oldest era we are interested in.
 
@@ -106,6 +110,7 @@ We used ASAP to build decentralized applications for Android. There is working c
 creates an ASAPEngine object. Whenever a new connection is established, your app should call:
 
 `asapEngine.handleConnection(inputStream, outputStream)`
+
 An InputStream and an OutputStream is required as parameter. The engine will now:
 1. increase era.
 2. send all messages which are ought to be sent to the other peer
@@ -117,6 +122,7 @@ Implement a [ChunkReceiver](http://sharksystem.net/javadoc/asap/net/sharksystem/
 and use it as third parameter in 
 
 `asapEngine.handleConnection(inputStream, outputStream, yourChunkReceiver)`
+
 In that case, incomming messages are not stored by this library. You have full control of message
 handling.
 

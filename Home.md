@@ -68,7 +68,7 @@ see [getIncomingChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksys
 Let's come back to the parameter which describe a chunk. 
 The final parameter describes the era. An era is simply described by a number. That era is incremented whenever
 the communication topology changes. A topology changes if
-* a new connection could be etasblised to another peer
+* a new connection could be established to another peer
 * a connection is lost.
 
 Developers don't have to deal with era management. ASAPStorage offers methods to get the different era numbers,

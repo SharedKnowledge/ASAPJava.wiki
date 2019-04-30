@@ -50,7 +50,7 @@ described when getting the ASAPStorage object in the first place.
 ASAP gets also messages
 from other peers. Thuse, each ASAPStorage has two major parts:
 1. one part keeps messages which are produced from the local application (your application)
-2. another part hold messages which are receiced from others via an ad-hoc communication
+2. another part hold messages which are received from others via an ad-hoc communication
 
 `ASAPChunkStorage localStorage = appStorage.getChunkStorage();`
 produces a reference on the local storage, see [getChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getChunkStorage--)

@@ -130,7 +130,8 @@ handling.
 
 ### Working example
 A working example can be found here:
-[ASAP working example](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/BasicTests.java)
+[point-to-point example](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/Point2PointTests.java)
+[multihop example](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/MultihopTests.java)
 
 
 

@@ -1,5 +1,5 @@
 # Asynchronous Semantic Ad-hoc Protocol (ASAP).
-"Thanks" to Corona, there is a little [introduction video - in German](http://www.sharksystem.net/asap/ASAP-Intro.mp4) - for my students. An international version will be produced soon, promoised.
+"Thanks" to Corona, there is a little [introduction video - in German](http://www.sharksystem.net/asap/ASAP-Intro.mp4) - for my students. An international version will be produced soon, promised.
 
 ## Assumptions: Highly dynamic (owner based) ad-hoc network
 Mobile devices can create ad-hoc networks based on short range protocols. There are number of routing protocols. Most of them recognize changes in network topology and adjust their routing tables accordingly. Devices leaving the network are forgotten sooner or later. 

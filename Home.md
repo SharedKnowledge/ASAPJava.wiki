@@ -13,6 +13,15 @@ ASAP assumes that your application produces messages. ASAP can store and dissemi
 Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_pattern) can lead to a server free (and maybe fully distributed application). Writing centralized apps is even more simple.
 
 ## Usage and terminology
+There is a little movie that tries to explain the [core concepts and basic example](2020-06-26_BasicExampleSlides_en.mkv).
+
+
+### ASAPPeer
+An ASAPPeer object is surrogate of an owner or user of a entity with you decentralized application. It be proxy of the owner of a mobile phone if your app runs on mobile devices.
+
+
+
+
 ### ASAPStorage
 An ASAP storage runs with your application on the same machine. Your application can issue messages and store them with ASAP. ASAP takes care of message dissemination. There can be different implementations of an ASAPStorage.
 Version 1 supports file system persistency. A storage reference can be retrieved with this code:

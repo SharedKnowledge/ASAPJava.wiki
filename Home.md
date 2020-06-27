@@ -3,7 +3,7 @@ I a little movie I tried to explain why we think that applications on ad-hoc net
 
 There is also a German version: [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961)
 
-There is a little [introduction video - in German](http://www.sharksystem.net/asap/ASAP-Intro.mp4) - for my students. An international version will be produced soon, promised.
+There is a little [introduction video - in German](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4) - for my students. An international version will be produced soon, promised.
 
 ## Assumptions: Highly dynamic (owner based) ad-hoc network
 Mobile devices can create ad-hoc networks based on short range protocols. There are number of routing protocols. Most of them recognize changes in network topology and adjust their routing tables accordingly. Devices leaving the network are forgotten sooner or later. 

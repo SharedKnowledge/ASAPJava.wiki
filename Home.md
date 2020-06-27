@@ -1,5 +1,7 @@
 # Asynchronous Semantic Ad-hoc Protocol (ASAP).
-I a little movie I tried to explain why we think that applications on ad-hoc networks are a good idea: [ASAP - Motivation](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961), [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961)
+I a little movie I tried to explain why we think that applications on ad-hoc networks are a good idea: [ASAP - Motivation](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961). 
+
+There is also a German version: [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961)
 
 There is a little [introduction video - in German](http://www.sharksystem.net/asap/ASAP-Intro.mp4) - for my students. An international version will be produced soon, promised.
 

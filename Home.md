@@ -13,7 +13,7 @@ ASAP assumes that your application produces messages. ASAP can store and dissemi
 Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_pattern) can lead to a server free (and maybe fully distributed application). Writing centralized apps is even more simple.
 
 ## Usage and terminology
-There is a little movie that tries to explain the [core concepts and basic example](2020-06-26_BasicExampleSlides_en.mkv).
+There is a little movie that tries to explain the [core concepts and basic example](http://www.sharksystem/asap/2020-06-26_BasicExampleSlides_en.mkv).
 
 
 ### ASAPPeer

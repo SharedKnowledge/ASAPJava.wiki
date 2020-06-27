@@ -11,7 +11,7 @@ We are interested in a different scenario. We assume mobile devices to be owned 
 ## General usage
 ASAP assumes that your application produces messages. ASAP can store and disseminate messages. A lot of application communication patterns can be broken down to message exchange. Apparently, messenger applications are the best example. But even communication within a distributed calender app can be understood and implemented as message exchange: Each change is described in a message which is to be sent to all particiants of that app.
 
-### no server
+### fully decentralized system
 Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_pattern) can lead to a server free (and maybe fully distributed application). Writing centralized apps is even more simple.
 
 ## Usage and terminology

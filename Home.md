@@ -1,7 +1,5 @@
 # Asynchronous Semantic Ad-hoc Protocol (ASAP).
-I a little movie I tried to explain why we think that applications on ad-hoc networks are a good idea: [ASAP - Motivation](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961). 
-
-There is also a German version: [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4)
+I try to explain in a little movie why we think that bulding applications on ad-hoc networks are better than sliced bread: [ASAP - Motivation](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961). There is also a German version: [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4)
 
 (Some older scatches can be found here: [ASAP Intro (some sketches (German)](http://www.sharksystem.net/asap/ASAP-Intro.mp4))
 
@@ -19,12 +17,11 @@ Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_
 ## Usage and terminology
 There is a little movie that tries to explain the [core concepts and basic example](http://www.sharksystem/asap/2020-06-26_BasicExampleSlides_en.mkv).
 
+Another [movie explains example code](https://mediathek.htw-berlin.de/video/ASAP-basic-exchange-scenario-implemenation-/c96f03ff0f4d73144d955a450ce647c8) which can be found in the test folder of this project.
 
-### ASAPPeer
-An ASAPPeer object is surrogate of an owner or user of a entity with you decentralized application. It be proxy of the owner of a mobile phone if your app runs on mobile devices.
+[This movies illustrates the routing features of ASAP](https://mediathek.htw-berlin.de/video/ASAP-message-routing-with-three-peers/f4a333d06a4ab6bef5864fa43892435f) with a little triangle scenario.
 
-
-
+_The following text will be undergo a lektorship soon... Better stick to the movies until than. thank you._
 
 ### ASAPStorage
 An ASAP storage runs with your application on the same machine. Your application can issue messages and store them with ASAP. ASAP takes care of message dissemination. There can be different implementations of an ASAPStorage.

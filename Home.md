@@ -1,9 +1,9 @@
 # Asynchronous Semantic Ad-hoc Protocol (ASAP).
 I a little movie I tried to explain why we think that applications on ad-hoc networks are a good idea: [ASAP - Motivation](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961). 
 
-There is also a German version: [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961)
+There is also a German version: [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4)
 
-There is a little [introduction video - in German](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4) - for my students. An international version will be produced soon, promised.
+(Some older scatches can be found here: [ASAP Intro (some sketches (German)](http://www.sharksystem.net/asap/ASAP-Intro.mp4))
 
 ## Assumptions: Highly dynamic (owner based) ad-hoc network
 Mobile devices can create ad-hoc networks based on short range protocols. There are number of routing protocols. Most of them recognize changes in network topology and adjust their routing tables accordingly. Devices leaving the network are forgotten sooner or later. 

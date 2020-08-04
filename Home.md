@@ -46,7 +46,50 @@ ASAPPeer asapPeer = ASAPPeerFS.createASAPPeer(name, // peer name
                 asapChunkReceivedListener);
 
 ```
-See [javadoc of ASAPPeer](http://sharksystem.net/asap/javadoc/) for more details.
+See [javadoc](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html) for more details.
+
+## ASAP Engine
+Applications can comprise several sub apps. A messenger keeps contacts beside chats. Even chats (or however such a construct might be called) can have a different behaviour. Some might be open - anybody can send messages. Some might be closed - only a defined group of users can exchange messages.
+
+Each ASAP Peer comprises an arbitrary number of **ASAP Engines**. An ASAP Engines offers methods 
+* to manage data within an **ASAP Storage**
+* to define strategies for data exchange during an encounter with another ASAP Peer.
+
+Following code illustrates creation of an ASAP Engine.
+```java
+String format = "yourApp/yourDataFormat";
+ASAPEngine asapEngine = asapPeer.createEngineByFormat(format);
+```
+The format string makes engine unique within its peer. It is recommended (but not required) to follow the idea of 
+[MIME format](https://de.wikipedia.org/wiki/Multipurpose_Internet_Mail_Extensions).
+
+An engine is only created once when using `createEngineByFormat`. Subsequent calls would produce same engine again.
+
+See [javadoc](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPEngine.html) for more details.
+
+### ASAP Engine data exchange settings
+[TODO - will be in an advanced features chapter.]
+
+## ASAP Routing / Messages
+ASAP Peers run on a hardware which is able to create a point-to-point connection.
+We think of Bluetooth, Wifi-direct. But even protocols from ISO layer above 2 can be used, e.g. IP, TCP, even SMTP. 
+
+ASAP has no requirement to those point-to-point protocols. They can have a low bandwith, high probability of communication breakdowns. ASAP does not assume that a communication can be re-established after breakdown. Protocols can even be switched, e.g. to hide communication patterns.
+
+Basic ASAP routing is very simple: 
+* ASAP apps produce messages and store them with an ASAP Engine.
+* ASAP Peers can be provided with a established point-to-point connection - called **ASAP encounter**
+* Each engine can send messages during this encounter. Each engine will remember its communication partner.
+
+In most cases, ASAP is used for a delayed transmission of messages. Apps produce messages and store it with an ASAP Engine. Engines transmit those messages **as-soon-as-possible (asap)**. They keep track of transmission. Message exchange behaviour can be customized for each engine, see [TODO - extra chapter]
+
+Storing a message is straightforward.
+```java
+byte[] message = // up to you;
+CharSequence messageURI = "yourApp://aString";
+asapEngine.add(messageURI, message);
+```
+Your app must produce messages as byte arrays. It is recommended to described a message with an URI but it can be null, though. A URI helps to separate messages from e.g. different chats within the same ASAP chat engine. A URI can be null, though.
 
 _The following text will be undergo a lektorship soon... Better stick to the movies until than. thank you._
 

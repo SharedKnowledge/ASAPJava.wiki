@@ -14,12 +14,24 @@ ASAP assumes that your application produces messages. ASAP can store and dissemi
 ### fully decentralized system
 Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_pattern) can lead to a server free (and maybe fully distributed application). Writing centralized apps is even more simple.
 
-## Usage and terminology
+# Usage and terminology
 There is a little movie that tries to explain the [core concepts and basic example](https://mediathek.htw-berlin.de/video/ASAP-Core-concepts-and-basic-exchange-example/a9a105fa858a848a96b75f993b37a3be).
 
 Another [movie explains example code](https://mediathek.htw-berlin.de/video/ASAP-basic-exchange-scenario-implemenation-/c96f03ff0f4d73144d955a450ce647c8) which can be found in the test folder of this project.
 
 [This movies illustrates the routing features of ASAP](https://mediathek.htw-berlin.de/video/ASAP-message-routing-with-three-peers/f4a333d06a4ab6bef5864fa43892435f) with a little triangle scenario.
+
+## ASAP Peer
+ASAP based apps are considered to be self-contained. Data, application and communication logic is within the application. ASAP apps are not meant to be complex apps. We implemented a messenger app, a public key infrastructure, a smart contract app but have no plans to implement system like weather predication. Rule of thumb: ASAP is good for 
+
+* small data sets
+* apps which gather data in a very distributed manner like IoT apps
+* apps with (small but) sensitive data with demands for strong privacy
+* robust apps which can or should run on Internet but also ad-hoc networks
+* apps which want to avoid a server as single point of failure / point to be spied.
+* apps who like / need / require full control over their communication networks. 
+
+An ASAP app is also called an **ASAP Peer**. Quite often, an ASAP app / peer is owned / used / can be attached to a human user. It is good practice to name an ASAP peer after its owner if their is any.
 
 _The following text will be undergo a lektorship soon... Better stick to the movies until than. thank you._
 

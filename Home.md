@@ -117,4 +117,4 @@ void chunkReceived(String format, String sender, String uri, int era) {
 Received message a managed by an ASAP Engine. Those messages can be retrieved and deleted. In this code, a Helper class is used to produce a set of (ASAPMessages)[http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html]. It is up to the application how to deal with received messages.
 
 ## Simple ASAP example
-(A fully functional example)[https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/UsageExamples.java] illustrates message exchange between to peers.
+[A fully functional example](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/UsageExamples.java) illustrates message exchange between to peers.

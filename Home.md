@@ -40,12 +40,14 @@ public static final String PEERS_ROOT_FOLDER = "asapPeersRoot";
 ...
 String name = "Alice";
 ASAPChunkReceivedListener asapChunkReceivedListener = null; // explained later
+String folderName = PEERS_ROOT_FOLDER + "/" + name;
 
 ASAPPeer asapPeer = ASAPPeerFS.createASAPPeer(name, // peer name
-                PEERS_ROOT_FOLDER + "/" + name, // peer folder
-                asapChunkReceivedListener);
-
+                folderName, // peer folder
+                asapChunkReceivedListener // come back to this one later
+);
 ```
+
 See [javadoc](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html) for more details.
 
 ## ASAP Engine
@@ -70,7 +72,7 @@ See [javadoc](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPEngin
 ### ASAP Engine data exchange settings
 [TODO - will be in an advanced features chapter.]
 
-## ASAP Routing / Messages
+## Send ASAP Messages
 ASAP Peers run on a hardware which is able to create a point-to-point connection.
 We think of Bluetooth, Wifi-direct. But even protocols from ISO layer above 2 can be used, e.g. IP, TCP, even SMTP. 
 
@@ -91,129 +93,28 @@ asapEngine.add(messageURI, message);
 ```
 Your app must produce messages as byte arrays. It is recommended to described a message with an URI but it can be null, though. A URI helps to separate messages from e.g. different chats within the same ASAP chat engine. A URI can be null, though.
 
-_The following text will be undergo a lektorship soon... Better stick to the movies until than. thank you._
+## Receive ASAP Messages
+One A in ASAP stands for asynchroneous. Message are received during an ASAP encounter which happens - from ASAP Peer perspective - randomly. ASAP Engines send message during an encounter and store received message locally. (This standard behaviour can be changed - see [TODO]).
 
-### ASAPStorage
-An ASAP storage runs with your application on the same machine. Your application can issue messages and store them with ASAP. ASAP takes care of message dissemination. There can be different implementations of an ASAPStorage.
-Version 1 supports file system persistency. A storage reference can be retrieved with this code:
+ASAP apps are informed about received messages with a **ASAPChunkReceivedListener**, see [javadoc](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPChunkReceivedListener.html). ASAP app developers should implement a class implementing this interfaces and make it available to the ASAP Peer during its creation or later with ```setASAPChunkReceivedListener```. The ASAP Chunk concept is very simple but not discussed here, see [TODO - details about message exhange].
 
-`ASAPStorage appStorage = ASAPEngineFS.getASAPStorage(APP_OWNER_NAME, APP_FOLDER);`
+Just a single method must be implemented. Here is an example:
 
-ASAPStorage is an interface, see [ASAPStorage javadoc](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html)
+```java
+import net.sharksystem.asap.util.Helper;
+...
+void chunkReceived(String format, String sender, String uri, int era) {
+...
 
-### Adding a message / URI
-Adding a message to the local storage is easy:
+    ASAPMessages receivedMessages = Helper.getMessagesByChunkReceivedInfos(
+        format, sender, uri, 
+        folderName, // see peer creation
+        era);
 
-`appStorage.add("http://myMessenger.sample", "AppMessage");`
+    Iterator<byte[]> msgInter = receivedMessages.getMessages();
+```
 
-A message is kept as string (next release will support bytes as well). The first URI parameter
-is optional (and can be null). It is strongly recommended to use it, though. That URI describes
-what that message is about and/or what application should deal with it.
+Received message a managed by an ASAP Engine. Those messages can be retrieved and deleted. In this code, a Helper class is used to produce a set of (ASAPMessages)[http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html]. It is up to the application how to deal with received messages.
 
-ASAP simply transfers messages. Message recipients could use a hint what application should 
-deal with a received message. Just define a URI and use it for your application. 
-
-`appStorage.addRecipient("http://myMessenger.sample", "PeerX");`
-
-adds a recipient to an URI. From now on, your local ASAP engine send messages (with that URI) to PeerX whenever
-the have established an ad-hoc network.
-
-### Chunk management
-Messages are stored in ASAPChunks. A chunk is uniquely addressed with three parameters:
-1. URI
-2. Message issuer
-3. Era
-
-First parameters is obvious: Each message is issued to ASAP with a URI. 
-
-Second parameter describes the issuer. One issuer is your application. Its name was
-described when getting the ASAPStorage object in the first place.
-
-ASAP gets also messages
-from other peers. Thuse, each ASAPStorage has two major parts:
-1. one part keeps messages which are produced from the local application (your application)
-2. another part hold messages which are received from others via an ad-hoc communication
-
-`ASAPChunkStorage localStorage = appStorage.getChunkStorage();`
-
-produces a reference on the local storage, see [getChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getChunkStorage--)
-
-`ASAPChunkStorage incommingStorage = appStorage.getIncomingChunkStorage("PeerX");`
-
-produces a reference on the storage which stores messages received from a peer called PeerX, 
-see [getIncomingChunkStorage()](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getIncomingChunkStorage-java.lang.CharSequence-)
-
-`appStorage.getSender();` produces a list of peer names from which messages arrived.
-
-### Era
-Let's come back to the parameter which describe a chunk. 
-The final parameter describes the era. An era is simply described by a number. That era is incremented whenever
-the communication topology changes. A topology changes if
-* a new connection could be established to another peer
-* a connection is lost.
-
-Developers don't have to deal with era management. ASAPStorage offers methods to get the different era numbers,
-see documentation. It even offers a method to increase a new era. You shouldn't use this method if you are
-not completely sure what you are doing. It's barly required for most applications.
-
-A [ChunkStorage](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPChunkStorage.html) offers
-methods for chunk management. Chunks can be dropped and it can be checked if a chunk exists.
-
-### ASAPChunkCache
-Dealing with eras is boring and error prone. We will see that most apps don't even have to deal with chunks at
-all. But even so, we have a least a way to ignore that era handling.
-
-[The ChunkCache](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPChunkCache.html) is wrapper
-around chunks of same uri and same issuer. In can be produced by calling a method on a ChunkStorage:
-
-`ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", toEra) ;`
-
-Remember: Each chunk cache belongs to an issuer. The localStorage is the local application ChunkStorage.
-The URI filters messages as usual. The second parameter describes the oldest era we are interested in.
-
-We want to produce a list of all messages issued by our application
-back to the olders era we. 
-
-We can call:
-
-`ASAPChunkCache chunks = localStorage.getASAPChunkCache("http://myMessenger.sample", appStorage.getOldestEra());`
-
-The ChunkCache offers methods to produce such message list, see 
-[javadoc](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPChunkCache.html).
-
-You should use the era methods in [ASAPStorage](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPStorage.html#getOldestEra--) to calculate or get era numbers.
-
-## ASAP engine
-ASAP is a protocol. The ASAP library implements that protocol engine. That library does not implement
-ad-hoc network etablishment. This is up to your application. You should also check out sibling projects.
-We used ASAP to build decentralized applications for Android. There is working code in other repositories.
-
-`ASAPEngine asapEngine = ASAPEngineFS.getASAPEngine(APP_OWNER_NAME, APP_FOLDER);`
-
-creates an ASAPEngine object. Whenever a new connection is established, your app should call:
-
-`asapEngine.handleConnection(inputStream, outputStream)`
-
-An InputStream and an OutputStream is required as parameter. The engine will now:
-1. increase era.
-2. send all messages which are ought to be sent to the other peer
-3. receive messages. Messages are stored in the incomming chunk storage
-
-Apps can also get full control of incomming message handling:
-
-Implement a [ChunkReceiver](http://sharksystem.net/javadoc/asap/net/sharksystem/asap/ASAPReceivedChunkListener.html)
-and use it as third parameter in 
-
-`asapEngine.handleConnection(inputStream, outputStream, yourChunkReceiver)`
-
-In that case, incomming messages are not stored by this library. You have full control of message
-handling.
-
-### Working example
-A working example can be found here:
-[point-to-point example](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/Point2PointTests.java)
-[multihop example](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/MultihopTests.java)
-
-
-
-
+## Simple ASAP example
+(A fully functional example)[https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/UsageExamples.java] illustrates message exchange between to peers.

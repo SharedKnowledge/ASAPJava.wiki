@@ -14,7 +14,7 @@ People do not have access to Internet anytime any anywhere. Local IT infrastruct
 ## Decentralization - your app / your communication
 Let's think apps decentralized. There are just a view apps which really require a server. Social networks do not - that's for sure. We do we need a protocol from our very private conversations on a server somewhere in the world? To exchange messages? Really? Internet (IP) is decentralized. The infrastructure is out there - up and running for the better part of a century. 
 
-We (IT forks) should start thinking about decentralized systems instead working on pattern recognization stuff that squees out the last piece of information from communications which are meant to be private and which should be handled like this. We should think about systems which really work anywhere and no only in an area with perfect (wireless) Internet availability. We should think of systems which do not have to consider any law regarding privacy because they cannot collect relevant data by design.
+We (IT forks) should start thinking about decentralized systems instead working on pattern recognization stuff that squeezes out the last piece of information from communications which are meant to be private and which should be handled like this. We should think about systems which really work anywhere and no only in an area with perfect (wireless) Internet availability. We should think of systems which do not have to consider any law regarding privacy because they cannot collect relevant data by design.
 
 We should write the real Internet app - decentralized. Users and not only a few experts should be cristal clear where there data are and over what networks they are transmitted. Transparency can and should be the goal of the 21st century.
 

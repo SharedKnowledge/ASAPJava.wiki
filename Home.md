@@ -3,7 +3,7 @@ Most applications follow the client-server paradigm. That's amazing since we kno
 
 The well-known issues from the time of the cold war are back in another context and with other lables: Distributed Denial of Service attacs (DDoS), exploiting private information, blocking web-sites, blocking or spying on communication networks just to name a few.
 
-It is an even sadder ironie that a lot of users talk about _Internet applications_ but actually mean client-server-based WWW apps on a mobile phone or their laptops.
+It is an even sadder ironie that a lot of users talk about _Internet applications_ but actually mean client-server-based WWW apps on a mobile phone or their laptops and are the opposite of the decentralized nature of IP.
 
 Decentralized systems are still a good alternative. Internet was and is a brillant idea. Survailance capitalism would not work with decentralized apps. Decentralization is requirement for Internet of Things apps which collect a vast amount of information. 
 

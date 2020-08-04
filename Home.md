@@ -33,6 +33,19 @@ ASAP based apps are considered to be self-contained. Data, application and commu
 
 An ASAP app is also called an **ASAP Peer**. Quite often, an ASAP app / peer is owned / used / can be attached to a human user. It is good practice to name an ASAP peer after its owner if their is any.
 
+```java
+public static final String PEERS_ROOT_FOLDER = "asapPeersRoot";
+...
+String name = "Alice";
+ASAPChunkReceivedListener asapChunkReceivedListener = null; // explained later
+
+ASAPPeer asapPeer = ASAPPeerFS.createASAPPeer(name, // peer name
+                PEERS_ROOT_FOLDER + "/" + name, // peer folder
+                asapChunkReceivedListener);
+
+```
+
+
 _The following text will be undergo a lektorship soon... Better stick to the movies until than. thank you._
 
 ### ASAPStorage

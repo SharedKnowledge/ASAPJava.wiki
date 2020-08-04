@@ -24,7 +24,7 @@ ASAP based apps are considered to be self-contained. Data, application and commu
 * apps which gather data in a very distributed manner like IoT apps
 * apps with (small but) sensitive data with demands for strong privacy
 * robust apps which can or should run on Internet but also ad-hoc networks
-* apps which want to avoid a server as single point of failure / point to be spied.
+* apps which want to avoid a server as single point of failure / point to be spied on.
 * apps who like / need / require full control over their communication networks. 
 
 An ASAP app is also called an **ASAP Peer**. Quite often, an ASAP app / peer is owned / used / can be attached to a human user. It is good practice to name an ASAP peer after its owner if their is any.

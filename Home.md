@@ -1,20 +1,25 @@
 # Asynchronous Semantic Ad-hoc Protocol (ASAP).
-I try to explain in a little movie why we think that building applications on ad-hoc networks are better than sliced bread: [ASAP - Motivation](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961). There is also a German version: [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4)
+Most applications follow the client-server paradigm. That's amazing since we know since the 1960th that server are a single point of failure and a good place to start espionage. Internet protocol and TCP were invented and became basis of a world-wide decentralized information system. It is a sad ironie that the World-Wide-Web made the Internet technology popular in the 1990th. WWW is a client-server system par excellence with all its drawbacks.
 
-(Some older scatches can be found here: [ASAP Intro (some sketches (German)](http://www.sharksystem.net/asap/ASAP-Intro.mp4))
+The well-known issues from the time of the cold war are back in another context and with other lables: Distributed Denial of Service attacs (DDoS), exploiting private information, blocking web-sites, blocking or spying on communication networks just to name a few.
 
-## Assumptions: Highly dynamic (owner based) ad-hoc network
-Mobile devices can create ad-hoc networks based on short range protocols. There are number of routing protocols. Most of them recognize changes in network topology and adjust their routing tables accordingly. Devices leaving the network are forgotten sooner or later. 
+It is an even sadder ironie that a lot of users talk about _Internet applications_ but actually mean client-server-based WWW apps on a mobile phone or their laptops.
 
-We are interested in a different scenario. We assume mobile devices to be owned by human users. Their devices can establish ad-hoc connections whenever they met. Devices (Users) leaving ad-hoc networks are very likely be seen again. The ASAP protocol is based on those assumptions. Use this library if they hold for your project as well.
+Decentralized systems are still a good alternative. Internet was and is a brillant idea. Survailance capitalism would not work with decentralized apps. Decentralization is requirement for Internet of Things apps which collect a vast amount of information. 
 
-## General usage
-ASAP assumes that your application produces messages. ASAP can store and disseminate messages. A lot of application communication patterns can be broken down to message exchange. Apparently, messenger applications are the best example. But even communication within a distributed calender app can be understood and implemented as message exchange: Each change is described in a message which is to be sent to all particiants of that app.
+People do not have access to Internet anytime any anywhere. Local IT infrastructure can broken, overloaded, can be to expensive, to risky to be used due to espionage, no company cared to set up the infrastructure due to a lack of sufficient revenue etc. pp.
 
-### fully decentralized system
-Consequent usage of the [command pattern](https://en.wikipedia.org/wiki/Command_pattern) can lead to a server free (and maybe fully distributed application). Writing centralized apps is even more simple.
+[ASAP - Motivation](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961). [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4).
 
-# Usage and terminology
+## Decentralization - your app / your communication
+Let's think apps decentralized. There are just a view apps which really require a server. Social networks do not - that's for sure. We do we need a protocol from our very private conversations on a server somewhere in the world? To exchange messages? Really? Internet (IP) is decentralized. The infrastructure is out there - up and running for more the good part of a century. 
+
+We (IT forks) should start thinking about decentralized systems instead working on pattern recognization stuff that squees out the last piece of information from communications which are meant to be private and which should be handled like this. We should think about systems which really work anywhere and no only in an area with perfect (wireless) Internet availability. We should think of systems which do not have to consider any law regarding privacy because they cannot collect relevant data by design.
+
+We should write the real Internet app - decentralized. Users and not only a few experts should be cristal clear where there data are and over what networks they are transmitted. Transparency can and should be the goal of the 21st century.
+
+That is what ASAP is for: A protocol and programmers framework that allows building decentralized systems using Internet but also ad-hoc networks.
+
 There is a little movie that tries to explain the [core concepts and basic example](https://mediathek.htw-berlin.de/video/ASAP-Core-concepts-and-basic-exchange-example/a9a105fa858a848a96b75f993b37a3be).
 
 ## ASAP Peer

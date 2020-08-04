@@ -1,4 +1,4 @@
-# Asynchronous Semantic Ad-hoc Protocol (ASAP).
+# Let's build decentralized apps - the real Internet apps
 Most applications follow the client-server paradigm. That's amazing since we know since the 1960th that server are a single point of failure and a good place to start espionage. Internet protocol and TCP were invented and became basis of a world-wide decentralized information system. It is a sad ironie that the World-Wide-Web made the Internet technology popular in the 1990th. WWW is a client-server system par excellence with all its drawbacks.
 
 The well-known issues from the time of the cold war are back in another context and with other lables: Distributed Denial of Service attacs (DDoS), exploiting private information, blocking web-sites, blocking or spying on communication networks just to name a few.
@@ -21,6 +21,7 @@ We should write real _Internet_ apps - decentralized. Users and not only a few e
 
 That is what ASAP is for: A protocol and programmers framework that allows building decentralized systems using Internet but also ad-hoc networks.
 
+# Asynchronous Semantic Ad-hoc Protocol (ASAP).
 There is a little movie that tries to explain the [core concepts and basic example](https://mediathek.htw-berlin.de/video/ASAP-Core-concepts-and-basic-exchange-example/a9a105fa858a848a96b75f993b37a3be).
 
 ## ASAP Peer

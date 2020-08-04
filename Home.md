@@ -7,7 +7,7 @@ It is an even sadder ironie that a lot of users talk about _Internet application
 
 Decentralized systems are still a good alternative. Internet was and is a brillant idea. Survailance capitalism would not work with decentralized apps. Decentralization is requirement for Internet of Things apps which collect a vast amount of information. 
 
-People do not have access to Internet anytime any anywhere. Local IT infrastructure can broken, overloaded, can be to expensive, to risky to be used due to espionage, no company cared to set up the infrastructure due to a lack of sufficient revenue etc. pp.
+People do not have access to Internet anytime any anywhere. Local IT infrastructure can broken, overloaded, can be to expensive, to risky to be used (spying), no company could envision enough revenue for their shareholders to set up an appropriate infrastructure etc. pp.
 
 [ASAP - Motivation](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961) / 
 [in German](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4).

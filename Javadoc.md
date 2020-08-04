@@ -1,1 +1,1 @@
-[Public API Javadoc](http://sharksystem.net/javadoc/asap/)
+[Public API Javadoc](http://sharksystem.net/asap/javadoc/)

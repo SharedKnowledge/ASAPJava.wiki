@@ -12,7 +12,7 @@ People do not have access to Internet anytime any anywhere. Local IT infrastruct
 [ASAP - Motivation](https://mediathek.htw-berlin.de/video/ASAP-Building-Apps-on-Ad-hoc-Networks-Motivation/36b0b9c76e916c47042bd97088287961). [ASAP - Introduction (German)](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4).
 
 ## Decentralization - your app / your communication
-Let's think apps decentralized. There are just a view apps which really require a server. Social networks do not - that's for sure. We do we need a protocol from our very private conversations on a server somewhere in the world? To exchange messages? Really? Internet (IP) is decentralized. The infrastructure is out there - up and running for more the good part of a century. 
+Let's think apps decentralized. There are just a view apps which really require a server. Social networks do not - that's for sure. We do we need a protocol from our very private conversations on a server somewhere in the world? To exchange messages? Really? Internet (IP) is decentralized. The infrastructure is out there - up and running for the better part of a century. 
 
 We (IT forks) should start thinking about decentralized systems instead working on pattern recognization stuff that squees out the last piece of information from communications which are meant to be private and which should be handled like this. We should think about systems which really work anywhere and no only in an area with perfect (wireless) Internet availability. We should think of systems which do not have to consider any law regarding privacy because they cannot collect relevant data by design.
 

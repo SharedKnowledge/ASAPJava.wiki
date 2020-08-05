@@ -40,7 +40,7 @@ Implementation can be found in the ```handleASAPAssimilate``` method of class [A
 This framework is not different to other protocol engines. There are methods to create PDUs. There are methods which implement algorithms which are called after a PDU was received. ASAP is a stateless protocol. The previous algorithm is one of many possible. 
 
 Nevertheless, there is not yet a way to inject your own code for PDU handling. Two reasons: 
-1. We figured that the implemented behaviour if sufficient to implement chats, a PKI and several other apps. It seems to be generic enough.
+1. We figured that the implemented behaviour if sufficient to implement [chats](https://github.com/SharedKnowledge/MakanJava), a [PKI](https://github.com/SharedKnowledge/ASAPCertificateExchange) and several [other apps](https://github.com/SharedKnowledge). It seems to be generic enough.
 2. Implementing and testing such an API is a complex task. We knwo that because we did it. It was a mistake, see precessor of this lib: [SharkFW](https://github.com/SharedKnowledge/SharkFW). It became to complex. And - what made it even worse - that complexity was not even necessary.
 
 # ASAP PDUs

@@ -41,7 +41,7 @@ This framework is not different to other protocol engines. There are methods to 
 
 Nevertheless, there is not yet a way to inject your own code for PDU handling. Two reasons: 
 1. We figured that the implemented behaviour if sufficient to implement [chats](https://github.com/SharedKnowledge/MakanJava), a [PKI](https://github.com/SharedKnowledge/ASAPCertificateExchange) and several [other apps](https://github.com/SharedKnowledge). It seems to be generic enough.
-2. Implementing and testing such an API is a complex task. We knwo that because we did it. It was a mistake, see precessor of this lib: [SharkFW](https://github.com/SharedKnowledge/SharkFW). It became to complex. And - what made it even worse - that complexity was not even necessary.
+2. Implementing and testing such an API is a complex task. We know that because we did it. It took several person years and I have to confess: It was a mistake, see precessor of this lib: [SharkFW](https://github.com/SharedKnowledge/SharkFW). We put most of our efforts into a subproject that wasn't even necessary. After the re-launch we decided to make a slime framework first, implement apps which proof the concept and add any generic stuff later - if required (I doubt that very much.. after my learning curve with SharkFW.)
 
 # ASAP PDUs
 [TODO]

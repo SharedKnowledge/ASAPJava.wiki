@@ -36,6 +36,13 @@ Implementation can be found in the ```handleASAPAssimilate``` method of class [A
 1. Each engine manages a storage for incomng messages for each peer. Received chunks are kept there.
 2. The ```chunkReceived``` method is called if a listener was defined.
 
+## Implementing your own code - not supported yet.
+This framework is not different to other protocol engines. There are methods to create PDUs. There are methods which implement algorithms which are called after a PDU was received. ASAP is a stateless protocol. The previous algorithm is one of many possible. 
+
+Nevertheless, there is not yet a way to inject your own code for PDU handling. Two reasons: 
+1. We figured that the implemented behaviour if sufficient to implement chats, a PKI and several other apps. It seems to be generic enough.
+2. Implementing and testing such an API is a complex task. We knwo that because we did it. It was a mistake, see precessor of this lib: [SharkFW](https://github.com/SharedKnowledge/SharkFW). It became to complex. And - what made it even worse - that complexity was not even necessary.
+
 # ASAP PDUs
 [TODO]
 See [ASAP PDU implementation](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/protocol/ASAP_PDU_1_0.java)

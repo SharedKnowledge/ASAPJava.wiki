@@ -7,7 +7,6 @@ InputStream is = // from somewhere else;
 OutputStream os = // from somewhere else;
 asapPeer.handleConnection(is, os);
 ```
-# ASAP Session
 The generic algorithm of an ASAP Session is easy. Details and variants are discussed later. Read ```run``` method of [ASAPPersistentConnection](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/protocol/ASAPPersistentConnection.java) if your are interested in the implementation.
 
 1. Each ASAP Engine is asked to increase its era.

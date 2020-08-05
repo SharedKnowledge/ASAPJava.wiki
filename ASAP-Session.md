@@ -41,8 +41,8 @@ Implementation can be found in the ```handleASAPAssimilate``` method of class [A
 [TODO]
 See [ASAP PDU implementation](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/protocol/ASAP_PDU_1_0.java)
 ## ASAP interest
-See [ASAP Interest implementation](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/protocol/ASAP_Interest_PDU_1_0.java)
 [TODO]
+See [ASAP Interest implementation](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/protocol/ASAP_Interest_PDU_1_0.java)
 ## ASAP offer
 [TODO]
 See [ASAP Offer PDU implementation](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/protocol/ASAP_OfferPDU_1_0.java)

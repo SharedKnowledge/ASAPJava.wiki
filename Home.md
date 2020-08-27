@@ -72,9 +72,6 @@ An engine is only created once when using `createEngineByFormat`. Subsequent cal
 
 See [javadoc](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPEngine.html) for more details.
 
-### ASAP Engine data exchange settings
-[TODO - will be in an advanced features chapter.]
-
 ## Send ASAP Messages
 ASAP Peers run on a hardware which is able to create a point-to-point connection.
 We think of Bluetooth, Wifi-direct. But even protocols from ISO layer above 2 can be used, e.g. IP, TCP, even SMTP. 

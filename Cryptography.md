@@ -30,6 +30,13 @@ Encryption works anytime if the security environment had been setup accordingly 
 ```alicePeer``` would only process PDUs which encrypted and the signature can be verified. Verifying can fail for two reasons: ```alicePeer``` has a public key of the encountered peer but cannot verify the signature. In that case, the sender cheats about its identity or ```alicePeer``` has a wrong public key. Second reason is a missing public key on ```alicePeer``` side. Either way, the PDU is not processed.
 
 # End-to-end security
+ASAP is a routing protocol. Messages can be send over an arbitrary number of peers (we call those exchanges _hops_) to its recipient. There are lot of good reasons to ensure end-to-end-security: Sender encrypts data for a dedicated recipient. Peer in between would transfer message without being able to read the content. 
+
+End-to-end-security is about your application data - the content in your ASAP message. Point-to-point-security is about signing the whole PDU. Quite often, it is also a good idea to sign a message. If you feel it useful keep reading.
+
+## Signing
+
+## Encrypting
 
 # Setup security environment
 

@@ -66,7 +66,7 @@ ByteArrayOutputStream baos = new ByteArrayOutputStream();
 // add signer name - make verification easier.
 ASAPSerialization.writeCharSequenceParameter("Alice", baos);
 // add actual message
-ASAPSerialization.writeByteArray(message, baos); // message has three parts: content, sender, receiver
+ASAPSerialization.writeByteArray(message, baos);
 // finally: append signature
 ASAPSerialization.writeByteArray(signature, baos);
 // attach signature to message
@@ -108,7 +108,7 @@ We generate a symmetric key. This key is used to encrypt the data. This key is e
 
 ```java
 byte[] yourMessage = ... // produced from your application
-CharSequence recipient = ... // message recipient - this string is not encrypted
+CharSequence recipient = "Bob"; // message recipient - "Bob" shall get message
 // produce encrypted package
 byte[] yourEncryptedMessage = 
     ASAPCryptoAlgorithms.produceEncryptedMessagePackage(message, recipient, basicCryptoParameters);
@@ -128,17 +128,19 @@ ByteArrayInputStream bais = new ByteArrayInputStream(receivedMessage);
 ASAPCryptoAlgorithms.EncryptedMessagePackage
     encryptedMessagePackage = ASAPCryptoAlgorithms.parseEncryptedMessagePackage(bais);
 
-// for me?
+// I am Bob. For me?
 if(encryptedMessagePackage.getRecipient().equals("Bob")) {
     // encrypt
     byte[] decryptedMessage = 
         ASAPCryptoAlgorithms.decryptPackage(encryptedMessagePackage, basicCryptoParameters);
-} // else: not for me 
+} // else: not for me - cannot decrypt it
 
 ```
 Method ```ASAPCryptoAlgorithms.parseEncryptedMessagePackage()``` separates recipient, encrypted symmetric key and encrypted message from the byte array. Recipient is transmitted in plain text. Any peer can check, if it is recipient. Peer in our examples goes apparently by Bob. The ```ASAPCryptoAlgorithms.decryptPackage()```call will not fail if peer is recipient and has the fitting private key. It returns the decrypted message.
 
 ## Combine signing and encryption
+Signing and encryption can be combined of course. Be sure that you sign first and encrypt afterwards.
+
 We are about producing an example application that allows sending encrypted and signed messages in a ASAP based system. Have a look at the 
 [sharkNet package](https://github.com/SharedKnowledge/ASAPJava/tree/master/src/net/sharksystem/asap/sharknet).
 

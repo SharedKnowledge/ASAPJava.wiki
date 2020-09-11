@@ -13,6 +13,7 @@ ASAPPeer alicePeer = ... // was created somewhere
 alicePeer.getASAPCommunicationControl().setSendEncryptedMessages(true);
 alicePeer.getASAPCommunicationControl().setSendSignedMessages(true);
 ```
+
 There are four setting. You can choose to send signed and/or encrypted PDUs. You need access the ```ASAPCommunicationSetting``` set encryption and or signing on or off. Both are switched on in our example.
 
 Any PDU issued by ```alicePeer``` would now be signed and encrypted. Signing works anytime if the security environment had been setup accordingly. The PDU would be signed with Alice’ private key. This signature is attached to the ASAP message.
@@ -25,12 +26,9 @@ ASAPPeer alicePeer = ... // was created somewhere
 alicePeer.getASAPEnginePermissionSettings().setReceivedMessagesMustBeEncrypted(true);
 alicePeer.getASAPEnginePermissionSettings().setReceivedMessagesMustBeSigned(true);
 ```
-Encryption works anytime if the security environment had been setup accordingly and sender used a the valid public key of Alice.
+Encryption works anytime if the security environment had been setup accordingly and sender used the valid public key of Alice.
 
 ```alicePeer``` would only process PDUs which are signed (and can be verified) and encrypted. Verifying can fail for two reasons: ```alicePeer``` has a public key of the encountered peer but cannot verify the signature. In that case, the sender cheats about its identity or ```alicePeer``` has a wrong public key. Second reason is a missing public key on ```alicePeer``` side. Either way, the PDU is not processed.
-
-
-
 
 
 

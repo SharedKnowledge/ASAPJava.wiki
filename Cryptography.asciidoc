@@ -1,0 +1,31 @@
+This library helps to encrypt / decrypt and sign and verify your data. It supports both, point-to-point-encryption and end-to-end-encryption. This is not a introduction to cryptography. 
+
+* [Point-to-point security](#point-to-point-security)
+* [End-to-end security](#end-to-end-security)
+* [Setup security environment](#setup-security-environment)
+
+# Point-to-point security
+An ASAP session is initiated when ASAP peers encounter each other. ASAP protocol data units are transmitted during that session from one peer to another. We call it a _point-to-point_ connection. PDUs are not encrypted or signed per default. Maybe it is not even necessary. It depends on the used protocol. If you find you protocol safe enough, you can avoid any additional security settings.
+
+You can send encrypted and signed PDUs in any other case. It is simple:
+
+```java
+ASAPPeer alicePeer = ... // was created somewhere 
+alicePeer.getASAPCommunicationControl().setSendEncryptedMessages(true);
+alicePeer.getASAPCommunicationControl().setSendSignedMessages(true);
+
+alicePeer.getASAPEnginePermissionSettings().setReceivedMessagesMustBeEncrypted(true);
+alicePeer.getASAPEnginePermissionSettings().setReceivedMessagesMustBeSigned(true);
+```
+There are four setting. You can choose to send signed and/or encrypted PDUs. You need access the ```ASAPCommunicationSetting``` set encryption and or signing on or off. Both are switched on in our example.
+
+Any PDU issued by ```alicePeer``` would now be signed and encrypted. Signing works anytime if the security environment had been setup accordingly. The PDU would be signed with Alice’ private key. This signature is attached to the ASAP message.
+
+Encryption can fail if ```alicePeer``` has no public key of the recipient. That is the peer with which Alice has running ASAP session. Nothing would happens in that case. Alice would not send any data.
+
+
+
+
+# End-to-end security
+
+# Setup security environment

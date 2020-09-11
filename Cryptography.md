@@ -67,9 +67,17 @@ ASAPSerialization.writeByteArray(signature, baos);
 // attach signature to message
 byte yourSignedMessage = baos.toByteArray();
 
+// let ASAP transmit your signed message.
 yourEngine.add(yourURI, yourSignedMessage);
 ```
-The first to lines should look familiar
+First view lines should look familiar. An ASAP engine was produced, a uri defined. You already created a message and plan to disseminate it with ASAP. But you are going to sign it first. It is just a single line of code. Call ```ASAPCryptoAlgorithms.sign```.
+
+A signature is produced. Signing requires your private key that is provided by our ```BasicCryptoParameters``` object, see later. This signature should be transmitted with your data. We use class [ASAPSerialization](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/utils/ASAPSerialization.java) to produce a single byte array with your message and its signature.
+
+This signed message can now be transmitted with ASAP: ```yourEngine.add```
+
+## Verifying
+Your application received messages. It is most probably notified by an [ASAPChunkListener](../#receive-asap-messages). 
 
 ## Encrypting
 

@@ -22,7 +22,6 @@ Encryption can fail if ```alicePeer``` has no public key of the recipient. That 
 
 Peers can define that they only accept signed or encrypted PDUs.
 ```java
-ASAPPeer alicePeer = ... // was created somewhere 
 alicePeer.getASAPEnginePermissionSettings().setReceivedMessagesMustBeEncrypted(true);
 alicePeer.getASAPEnginePermissionSettings().setReceivedMessagesMustBeSigned(true);
 ```

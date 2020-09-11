@@ -28,10 +28,9 @@ alicePeer.getASAPEnginePermissionSettings().setReceivedMessagesMustBeSigned(true
 ```
 Encryption works anytime if the security environment had been setup accordingly and sender used the valid public key of Alice.
 
-```alicePeer``` would only process PDUs which are signed (and can be verified) and encrypted. Verifying can fail for two reasons: ```alicePeer``` has a public key of the encountered peer but cannot verify the signature. In that case, the sender cheats about its identity or ```alicePeer``` has a wrong public key. Second reason is a missing public key on ```alicePeer``` side. Either way, the PDU is not processed.
-
-
+```alicePeer``` would only process PDUs which encrypted and the signature can be verified. Verifying can fail for two reasons: ```alicePeer``` has a public key of the encountered peer but cannot verify the signature. In that case, the sender cheats about its identity or ```alicePeer``` has a wrong public key. Second reason is a missing public key on ```alicePeer``` side. Either way, the PDU is not processed.
 
 # End-to-end security
 
 # Setup security environment
+

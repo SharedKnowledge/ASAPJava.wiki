@@ -77,7 +77,7 @@ A signature is produced. Signing requires your private key that is provided by o
 This signed message can now be transmitted with ASAP: ```yourEngine.add```
 
 ## Verifying
-Your application received messages. It is most probably notified by an [ASAPChunkListener](../#receive-asap-messages). 
+Your application received messages. It is most probably notified by an [ASAPChunkListener](../wiki#receive-asap-messages). 
 
 ## Encrypting
 

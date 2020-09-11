@@ -142,7 +142,7 @@ Method ```ASAPCryptoAlgorithms.parseEncryptedMessagePackage()``` separates recip
 Signing and encryption can be combined of course. Be sure that you sign first and encrypt afterwards.
 
 We are about producing an example application that allows sending encrypted and signed messages in a ASAP based system. Have a look at the 
-[sharkNet package](https://github.com/SharedKnowledge/ASAPJava/tree/master/src/net/sharksystem/asap/sharknet).
+[sharkNet package](https://github.com/SharedKnowledge/ASAPJava/tree/master/src/net/sharksystem/asap/sharknet). A n example of producing and parsing a signed an encrypted message can be found in [SharkNetMessage](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/sharknet/SharkNetMessage.java)
 
 # Setup security environment
 [TODO]

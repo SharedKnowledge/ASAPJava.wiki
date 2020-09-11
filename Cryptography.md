@@ -34,7 +34,42 @@ ASAP is a routing protocol. Messages can be send over an arbitrary number of pee
 
 **End-to-end-security is about your application data** - the content in your ASAP message. **Point-to-point-security is about signing the whole PDU.** Quite often, it is also a good idea to sign a message. If you feel it useful keep reading.
 
+## BasicCryptoParameters
+We defined an interface [BasicCryptoParameters](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/BasicCryptoParameters.java). Here is a part of the interface:
+
+```java
+public interface BasicCryptoParameters {
+    PrivateKey getPrivateKey() throws ASAPSecurityException; // get peers' private key
+    PublicKey getPublicKey(CharSequence subjectID) throws ASAPSecurityException; // get public key of a peer
+    PublicKey getPublicKey() throws ASAPSecurityException; // get peers' public key
+}
+```
+You don't need to call those message yourself. You just need a refernce to an object implementing this interface, see [Setup security environment](./setup-security-environment).
+
+More important, there is a class [ASAPCryptoAlgorithms](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/ASAPCryptoAlgorithms.java) which offers very convient ways to do all that nice crypto stuff we need. That's what we discuss in the next sub sections.
+
 ## Signing
+You application is made up of peers who exchanges messages. Your message structure is opaque to ASAP. They are just an array of bytes. 
+Signing is simple:
+
+```java
+BasicCryptoParameters basicCryptoParameters; // see above
+ASAPEngine yourEngine = ... // engine of your app
+CharSequence yourUri = ... // optional uri describing your message in your app
+byte yourMessage = ... // your application message
+byte[] signature = ASAPCryptoAlgorithms.sign(message, basicCryptoParameters); // sign your message
+
+// produce a message with attaced signature
+ByteArrayOutputStream baos = new ByteArrayOutputStream();
+ASAPSerialization.writeByteArray(message, baos); // message has three parts: content, sender, receiver
+// append signature
+ASAPSerialization.writeByteArray(signature, baos);
+// attach signature to message
+byte yourSignedMessage = baos.toByteArray();
+
+yourEngine.add(yourURI, yourSignedMessage);
+```
+The first to lines should look familiar
 
 ## Encrypting
 

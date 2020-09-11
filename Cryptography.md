@@ -59,10 +59,13 @@ CharSequence yourUri = ... // optional uri describing your message in your app
 byte yourMessage = ... // your application message
 byte[] signature = ASAPCryptoAlgorithms.sign(message, basicCryptoParameters); // sign your message
 
-// produce a message with attaced signature
+// produce a message with attached signature
 ByteArrayOutputStream baos = new ByteArrayOutputStream();
+// add signer name - make verification easier.
+ASAPSerialization.writeCharSequenceParameter("Alice", baos);
+// add actual message
 ASAPSerialization.writeByteArray(message, baos); // message has three parts: content, sender, receiver
-// append signature
+// finally: append signature
 ASAPSerialization.writeByteArray(signature, baos);
 // attach signature to message
 byte yourSignedMessage = baos.toByteArray();
@@ -72,12 +75,29 @@ yourEngine.add(yourURI, yourSignedMessage);
 ```
 First view lines should look familiar. An ASAP engine was produced, a uri defined. You already created a message and plan to disseminate it with ASAP. But you are going to sign it first. It is just a single line of code. Call ```ASAPCryptoAlgorithms.sign```.
 
-A signature is produced. Signing requires your private key that is provided by our ```BasicCryptoParameters``` object, see later. This signature should be transmitted with your data. We use class [ASAPSerialization](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/utils/ASAPSerialization.java) to produce a single byte array with your message and its signature.
+A signature is produced. Signing requires your private key that is provided by our ```BasicCryptoParameters``` object, see later. This signature should be transmitted with your data. We produce now a message that consists of three parts: Signer name, signed message and signature. This library provides class [ASAPSerialization](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/utils/ASAPSerialization.java) which makes producing and parsing ASAP related structures to byte arrays very easy. This class is used to produce ASAP PDUs and can help us here as well.
 
 This signed message can now be transmitted with ASAP: ```yourEngine.add```
 
 ## Verifying
-Your application received messages. It is most probably notified by an [ASAPChunkListener](../wiki#receive-asap-messages). 
+Your application received messages. It is most probably notified by an [ASAPChunkListener](../wiki#receive-asap-messages). You decided to let your application to sign their messages. Now, you need to verify those signatures. The transmitted message consists of three parts. They have to be split into sender, message and signature. Afterwards, the signature can be verified.
+
+```java
+CharSequence sender = .. // 
+byte[] yourMessage = ... // received message
+// split message and signature
+ByteArrayInputStream bais = new ByteArrayInputStream(yourMessage);
+// read signer
+String signer = ASAPSerialization.readCharSequenceParameter(bais);
+// read message
+byte[] message = ASAPSerialization.readByteArray(bais);
+// read signature
+byte[] signature = ASAPSerialization.readByteArray(bais);
+
+if(ASAPCryptoAlgorithms.verify(message, signature, signer, basicCryptoParameters)) {
+    // ok - your application message is verified
+}
+```
 
 ## Encrypting
 

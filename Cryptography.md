@@ -58,7 +58,7 @@ Signing is simple:
 BasicCryptoParameters basicCryptoParameters; // see above
 ASAPEngine yourEngine = ... // engine of your app
 CharSequence yourUri = ... // optional uri describing your message in your app
-byte yourMessage = ... // your application message
+byte[] yourMessage = ... // your application message
 byte[] signature = ASAPCryptoAlgorithms.sign(message, basicCryptoParameters); // sign your message
 
 // produce a message with attached signature
@@ -70,9 +70,9 @@ ASAPSerialization.writeByteArray(message, baos);
 // finally: append signature
 ASAPSerialization.writeByteArray(signature, baos);
 // attach signature to message
-byte yourSignedMessage = baos.toByteArray();
+byte[] yourSignedMessage = baos.toByteArray();
 
-// let ASAP transmit your signed message.
+// let ASAP transmit your signed message which has three parts: signer, message, signature
 yourEngine.add(yourURI, yourSignedMessage);
 ```
 First view lines should look familiar. An ASAP engine was produced, a uri defined. You already created a message and plan to disseminate it with ASAP. But you are going to sign it first. It is just a single line of code. Call ```ASAPCryptoAlgorithms.sign```.
@@ -82,23 +82,23 @@ A signature is produced. Signing requires your private key that is provided by o
 This signed message can now be transmitted with ASAP: ```yourEngine.add```
 
 ## Verifying
-Your application received messages. It is most probably notified by an [ASAPChunkListener](../wiki#receive-asap-messages). You decided to let your application to sign their messages. Now, you need to verify those signatures. The transmitted message consists of three parts. They have to be split into sender, message and signature. Afterwards, the signature can be verified.
+Your application received messages. It is most probably notified by an [ASAPChunkListener](../wiki#receive-asap-messages). You decided to let your application to sign their messages. Now, you need to verify those signatures. The transmitted message consists of three parts. They have to be split into signer, message and signature. Afterwards, the signature can be verified.
 
 ```java
 CharSequence sender = .. // 
-byte[] yourMessage = ... // received message
+byte[] receivedASAPMessage = ... // received message
 // split message and signature
-ByteArrayInputStream bais = new ByteArrayInputStream(yourMessage);
+ByteArrayInputStream bais = new ByteArrayInputStream(receivedASAPMessage);
 // read signer
 String signer = ASAPSerialization.readCharSequenceParameter(bais);
 // read message
-byte[] message = ASAPSerialization.readByteArray(bais);
+byte[] yourMessage = ASAPSerialization.readByteArray(bais);
 // read signature
 byte[] signature = ASAPSerialization.readByteArray(bais);
 
-if(ASAPCryptoAlgorithms.verify(message, signature, signer, basicCryptoParameters)) {
+if(ASAPCryptoAlgorithms.verify(yourMessage, signature, signer, basicCryptoParameters)) {
     // ok - your application message is verified
-}
+} else {/* it is not */ } 
 ```
 
 ## Encrypting
@@ -115,7 +115,7 @@ byte[] yourEncryptedMessage =
 
 yourEngine.add(yourURI, yourEncryptedMessage);
 ```
-Producing that encrypted package is not actually rocket science. We find it useful, to hide this code in [ASAPCryptoAlgorithms](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/ASAPCryptoAlgorithms.java). Makes application code shorter.
+Producing that encrypted package is not actually rocket science. We find it useful, to hide this code in [ASAPCryptoAlgorithms](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/ASAPCryptoAlgorithms.java). Keeps application code shorter.
 
 ## Decrypting
 ASAP makes no difference between encrypted message or message in plain text. They are just byte arrays. You can decrypt you message if you know, that the received bytes are actually a serialized encryption package.
@@ -141,8 +141,7 @@ Method ```ASAPCryptoAlgorithms.parseEncryptedMessagePackage()``` separates recip
 ## Combine signing and encryption
 Signing and encryption can be combined of course. Be sure that you sign first and encrypt afterwards.
 
-We are about producing an example application that allows sending encrypted and signed messages in a ASAP based system. Have a look at the 
-[sharkNet package](https://github.com/SharedKnowledge/ASAPJava/tree/master/src/net/sharksystem/asap/sharknet). A n example of producing and parsing a signed an encrypted message can be found in [SharkNetMessage](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/sharknet/SharkNetMessage.java)
+An example of producing and parsing a signed _and_ encrypted message can be found in [SharkNetMessage](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/sharknet/SharkNetMessage.java)
 
 # Setup security environment
 [TODO]

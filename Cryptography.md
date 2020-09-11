@@ -32,7 +32,9 @@ Encryption works anytime if the security environment had been setup accordingly 
 # End-to-end security
 ASAP is a routing protocol. Messages can be send over an arbitrary number of peers (we call those exchanges _hops_) to its recipient. There are lot of good reasons to ensure end-to-end-security: Sender encrypts data for a dedicated recipient. Peer in between would transfer messages but without being able to read the content.
 
-**End-to-end-security is about your application data** - the content in your ASAP message. **Point-to-point-security is about signing the whole PDU.** Quite often, it is also a good idea to sign a message. If you feel it useful keep reading.
+**End-to-end-security is about your application data** - the content in your ASAP message. Peers in between cannot read messages. **Point-to-point-security is about signing the whole PDU.** Each peer can read the message - it works against eavesdropping on the network.
+
+It is also quite often a good idea to sign an application message. If you find it useful keep reading.
 
 ## BasicCryptoParameters
 We defined an interface [BasicCryptoParameters](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/BasicCryptoParameters.java). Here is a part of the interface:

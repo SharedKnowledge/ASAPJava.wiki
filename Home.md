@@ -22,7 +22,7 @@ We should write real _Internet_ apps - decentralized. Users and not only a few e
 That is what ASAP is for: A protocol and programmers framework that allows building decentralized systems using Internet but also ad-hoc networks.
 
 # Asynchronous Semantic Ad-hoc Protocol (ASAP) - developer API
-There is a little movie that tries to explain the [core concepts and basic example](https://mediathek.htw-berlin.de/video/ASAP-Core-concepts-and-basic-exchange-example/a9a105fa858a848a96b75f993b37a3be).
+There is a little movie that explains in 10 minutes the [core concepts on a basic example](http://sharksystem.net/asap/ASAPCoreConcepts.mkv).
 
 ## ASAP Peer
 ASAP based apps are considered to be self-contained. Data, application and communication logic is within the application. ASAP apps are not meant to be complex apps. We implemented a messenger app, a public key infrastructure, a smart contract app but have no plans to implement system like weather predication. Rule of thumb: ASAP is good for 

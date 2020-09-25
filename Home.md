@@ -9,8 +9,8 @@ Decentralized systems are still a good alternative. Internet was and is a brilla
 
 People do not have access to Internet anytime any anywhere. Local IT infrastructure can broken, overloaded, can be to expensive, to risky to be used (spying), no company could envision enough revenue for their shareholders to set up an appropriate infrastructure etc. pp.
 
-[ASAP - Motivation](http://sharksystem.net/asap/ASAPIntroAndMotivation.mkv) / 
-[in German](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4).
+ASAP general idea [(eng.)](http://sharksystem.net/asap/ASAPIntroAndMotivation.mkv) / 
+[(ger)](https://mediathek.htw-berlin.de/video/Internet-ohne-Internet-Projekt-ASAP/cc1224ed721f0c8b56f85d633cfd4bd4).
 
 ## Decentralization - your app / your communication
 Let's think apps decentralized. There are just a view apps which really require a server. Social networks do not - that's for sure. For what reason do we need a log of our very private conversations on a server somewhere in the world? To exchange messages? Really? Internet (IP) is decentralized. The infrastructure is out there - up and running for the better part of a century. 

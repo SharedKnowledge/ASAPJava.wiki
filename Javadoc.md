@@ -1,1 +1,1 @@
-[Click for javadoc](http://www.sharksystem.net/asap/javadoc/). 
+[Full javadoc](http://www.sharksystem.net/asap/javadoc/). 

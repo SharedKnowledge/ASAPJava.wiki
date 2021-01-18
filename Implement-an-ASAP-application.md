@@ -191,3 +191,6 @@ Your code can easily used in environments supporting Bluetooth etc. (like Androi
 
 ## Examples
 Test examples and template code for usual peer behaviour can be found in the [mockAndTemplates package](https://github.com/SharedKnowledge/ASAPJava/tree/master/test/net/sharksystem/asap/mockAndTemplates). Read the code before you start implementing. Will spare you a lot of time. Promised!
+
+# Implement an Android ASAP app
+Follow the instruction on [Implement an Android ASAP application](https://github.com/SharedKnowledge/ASAPAndroid/wiki/Implement-an-Android-ASAP-application) if you want to use your ASAP code on Android.

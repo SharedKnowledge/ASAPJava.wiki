@@ -42,11 +42,13 @@ This routing feature can be limited to a dedicated number of peers. Messages wou
 In most cases, encrypting and signing messages is a better choice than limiting the peers in your system. 
 
 ## send a message
-[sendASAPMessage](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) is used to send a message.
+[sendASAPMessage](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) is used to send a message, e.g. like this:
 
 ```java
 public static final String FORMAT = "application/x-YOUR_APP_FORMAT";
 public static final String MESSAGE_URI = "YOUR_APP://message";
+
+...
 
 ASAPPeer yourPeer = ..; // how to get a ASAP peer object is explained later.
 

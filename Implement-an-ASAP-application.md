@@ -74,7 +74,7 @@ daos.writeUTF(yourPeer.getPeerName().toString());
 daos.writeUTF("Hi there.");
 
 // convert to byte[]
-byte[] yourMessageContent = baos.baos.toByteArray();
+byte[] yourMessageContent = baos.toByteArray();
 
 // send message
 yourPeer.sendASAPMessage(FORMAT , MESSAGE_URI , yourMessageContent);
@@ -82,42 +82,41 @@ yourPeer.sendASAPMessage(FORMAT , MESSAGE_URI , yourMessageContent);
 This message is now stored with your peer on it local machine (e.g. smartphone). It will delivered to any other peer that uses the same format. This message is only sent once to each peer. ASAP application developers have not to bother when and over what communication channel that message exchange is actually done.
 
 ## receive messages
-One _A_ in ASAP stands for _asynchronous_. Message are sent and received asynchronously. You application has to implement an [ASAPMessageReceivedListener](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageReceivedListener.html) which has to be registered with a peer.
+One _A_ in ASAP stands for _asynchronous_. Message are sent and received asynchronously. You application has to implement an [ASAPMessageReceivedListener](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageReceivedListener.html) which has to be registered with a peer. Here is an example.
 
 ```java
 YourASAPMessageReceivedListener implements ASAPMessageReceivedListener {
 @Override
 public void asapMessagesReceived(ASAPMessages messages) throws IOException {
-    Iterator<byte[]> msgIter = messages.getMessages();
-
-    // you could check uri, e.g. to figure out what chat is addressed, what running game, what POS offering...
+    // one thing ist clear: Those message have the right format
+    // get the uri which identifies message types within your app.
     CharSequence uri = messages.getURI();
 
+    // get message iterator
+    Iterator<byte[]> msgIter = message.getMessages();
+
     switch(uri) {
-    case MESSAGE_URI: // deserialize messages
-            // can be a number of message with same uri
-            Iterator<byte[]> msgIter = message.getMessages();
-            while(msgIter.hasNext()) {
-                byte[] yourMessageContent = msgIter.next();
-                // deserialize your message and do something with it
-                ByteArrayInputStream bais = new ByteArrayInputStream(yourMessageContent);
-                DataInputStream dais = new DataInputStream(bais);
+    case MESSAGE_URI: // do whatever necessary for this message type
+        while(msgIter.hasNext()) {
+            byte[] yourMessageContent = msgIter.next();
+            // deserialize your message and do something with it
+            ByteArrayInputStream bais = new ByteArrayInputStream(yourMessageContent);
+            DataInputStream dais = new DataInputStream(bais);
 
-                // read time
-                long time = dais.readLong();
-                // write peer name
-                String otherPeer = dais.readUTF();
-                // read your message content
-                String message = dais.readUTF();
+            // example: read time
+            long time = dais.readLong();
+            // write peer name
+            String otherPeer = dais.readUTF();
+            // read your message content
+            String message = dais.readUTF();
 
-                // here could be more sophisticated code
-                System.out.println(
-                    "time: " + time + " | " + 
-                    "sender: " + otherPeer + " | " + 
-                    "message: " + message); 
-        };
-        break;
-    case ... : ...
+            // here could be more sophisticated code
+            System.out.println(
+                "time: " + time + " | " + 
+                "sender: " + otherPeer + " | " + 
+                "message: " + message); 
+        }; break;
+    case ... : ... // next message type of your app...
     }
 }       
 ```

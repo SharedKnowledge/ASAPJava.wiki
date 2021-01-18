@@ -1,5 +1,6 @@
 * [Concepts (P4P versus P2P)](#concepts)
 * [ASAP Peer](#asap-peer)
+  * [Message structure](#message-structure)
   * [Send a message](#send-a-message)
   * [Receive messages](#receive-messages)
 * [Java ASAP Peer and Tests](#java-asap-peer-and-tests)

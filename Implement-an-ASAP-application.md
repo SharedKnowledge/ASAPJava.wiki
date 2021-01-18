@@ -132,7 +132,7 @@ You might wonder what the first parameter (```FORMAT```) is good for. Applicatio
 This library supports component based development. This topic is not discussed here but there [TODO].
 
 # Java ASAP Peer and Tests
-There are three implementations of the ASAPPeer interface in this library: [ASAPPeerMock](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPPeerMock.html) and [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html).
+There are three implementations of the ASAPPeer interface in this library.
 
 ## ASAPPeerMock
 This class can be used for testing purposes. It simulates the ASAP protocol. Following code explains its usage.
@@ -157,12 +157,16 @@ Two mock objects are created. Your application logic can work with those objects
 ## ASAPPeerFS
 [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) fully implements ASAPPeer. It is the _real_ peer implementation that uses the whole ASAP protocol stack etc. It is used on both service and application side in the [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) library.
 
-You can and should test your application with this class. It would test the overall protocol stack. We strongly suggest to make intensiv testing on Java before running tests on e.g. Android. This will keep you a lot of time. Promised.
+You can and should test your application with this class. It would test the overall protocol stack. We strongly suggest to make intensiv testing on Java before running tests on e.g. Android. This will spare a lot of time. Promised.
 
-There are native support of ad-hoc networks in Java, though. We can simulate an encounter with TCP, though. There is a helper class to do so.
+There are native support of ad-hoc networks in Java, though. We can simulate an encounter with TCP, though. We provide a helper class for that task.
 
 ## ASAPTestPeerFS
-[ASAPTestPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) extends [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) by adding simulation of an encounter based on TCP.
+[ASAPTestPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) extends [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) by adding simulation of an encounter based on TCP. 
+
+Well, simulation sound to much like mocking. It is not. A TCP connection provides Input and OutputStream as a Bluetooth connection e.g. on an Android phone. There is no difference. A TCP connection from and to localhost is maybe the most imagineable connection, though. But that is what we need for testing: This class brings together the whole ASAP library with your application code and a most reliable connection.
+
+Failure in those tests have their reasons either in your code or due to a bug in this library. TCP won't be the problem. The world is more complex when moving to real Ad-hoc networks. Do extensive testing with your application and this lib and go to e.g. Android afterwards.
 
 ```java
 Collection<CharSequence> formats = new ArrayList<>();

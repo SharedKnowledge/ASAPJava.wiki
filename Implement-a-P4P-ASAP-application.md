@@ -1,8 +1,8 @@
-* [Concepts](#concepts)
+* [Concepts (P4P versus P2P](#concepts)
 * [ASAP Peer](#asap-peer)
 
 # Concepts
-The most important element this library is the  [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html). 
+The most important element this library is the **ASAP Peer**. 
 
 Peers can meet. We talk about an [encounter](../ASAP-Session). It means: Both peers get communication channel. It can be based on Bluetooth, Wifi-direct, LoRa or I2P or whatsoever. A peer will run an ASAP session on this channel.
 
@@ -13,9 +13,11 @@ Application developers do not have to care about session management or establish
 I prefer the term peer for peer **(P4P) systems**. You write code that is used whenever your application meets another one. Your code prepares your application for a communication with other peers. Your application does not necessarily knew other peers before or even have established some sort of structure. **ASAP P4P peers are meant to react ad-hoc channels which can come and go. P2P peers must know others and will not work without Internet access.**
 
 # ASAP Peer
-The most important element this library is the  [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html). 
-## ASAP message
-[TODO]
+An [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html) can send and receive messages. Message exchange is performed asynchronously. You application can produce a message which is delivered as-soon-as-possible – in other words: Whenever a peer encounter happens.
+
+You application logic will mostly rely on two methods only: send and receive a message.
+
+
 [sendASAPMessage](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-)
 
 * appName.. A string preferable following the MIME structure like application/x-yourappname

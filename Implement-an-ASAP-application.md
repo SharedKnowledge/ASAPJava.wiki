@@ -161,4 +161,29 @@ There are native support of ad-hoc networks in Java, though. We can simulate an 
 ## ASAPTestPeerFS
 [ASAPTestPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) extends [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) by adding simulation of an encounter based on TCP.
 
+```java
+Collection<CharSequence> formats = new ArrayList<>();
+formats.add(YOUR_APP_NAME);
+ASAPTestPeerFS aliceSimplePeer = new ASAPTestPeerFS("Alice", formats);
+ASAPTestPeerFS bobSimplePeer = new ASAPTestPeerFS("Bob", formats);
 
+// make it clear: This class implements ASAPPeer interface
+ASAPPeer alicePeer = aliceSimplePeer;
+ASAPPeer bobPeer = bobSimplePeer;
+
+// send an asap message (we have not yet encountered another peer)
+alicePeer.sendASAPMessage(YOUR_APP_NAME, YOUR_URI, serializedData);
+
+// perform TCP encounter
+aliceSimplePeer.startEncounter(7654, bobSimplePeer);
+```
+Two objects are create labelled Alice and Bob. Again, we make clear that those object implement the ASAPPeer interface which should be used by your application. An ASAP message is sent which is just an example. Finally, an encounter is performed.
+
+That is not a mock. It is real test. A TCP connection is created. Both peers get access to this connection and perform an ASAP session. It uses the full ASAProtocol stack. Nothing is mocked.
+
+We strongly suggest:
+* Your application logic should only use the ASAPPeer interface (that’s a must)
+* Test your code with the Mock class (that’s optional)
+* Test your code with ASAPTestPeerFS (that’s a must again)
+
+Your code can easily used in environments supporting Bluetooth etc. (like Android) if you follow those rules. You can be sure, that any further problem would be caused by the layer 2 protocols like Bluetooth if you tested your application thoroughly with  ASAPTestPeerFS.

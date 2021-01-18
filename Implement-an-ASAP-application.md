@@ -38,7 +38,7 @@ Content is solely your responsibility. Your application runs in more than one pe
 
 There s a growing number of ASAP applications. Have a look for inspirations in e.g.
 
-- end-to-end secure chat (SharkNet2 - workinng on that now)
+- end-to-end secure chat (SharkNet2 - working on that now)
 - [public key infrastructure](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 
 The **format** distinguishes messages from you application from others. E.g. smartphones met and establish a Bluetooth connection. There could be an ASAP app on both devices but not necessarily the same. An ASAP peer would simply drop ASAP messages with an unknown format unless you explicitly declare otherwise. Two different ASAP app would briefly exchanges messages just to find out that they have nothing to say to each other and cease communicating.

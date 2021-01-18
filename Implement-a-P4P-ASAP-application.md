@@ -69,3 +69,6 @@ byte[] yourMessageContent = baos.baos.toByteArray();
 // send message
 yourPeer.sendASAPMessage(FORMAT , MESSAGE_URI , yourMessageContent);
 ```
+This message is now stored with your peer on it local machine (e.g. smartphone). It will delivered to any other peer that uses the same format. This message is only sent once to each peer. ASAP application developers have not to bother when and over what communication channel that message exchange is actually done.
+
+## receive messages

@@ -1,5 +1,7 @@
 * [Concepts (P4P versus P2P)](#concepts)
 * [ASAP Peer](#asap-peer)
+  * [Send a message](#send-a-message)
+  * [Receive messages](#receive-messages)
 
 # Concepts
 The most important element this library is the **ASAP Peer**. 

@@ -163,9 +163,9 @@ There are native support of ad-hoc networks in Java, though. We can simulate an 
 ## ASAPTestPeerFS
 [ASAPTestPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) extends [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) by adding simulation of an encounter based on TCP. 
 
-Well, simulation sound to much like mocking. It is not. A TCP connection provides Input and OutputStream as a Bluetooth connection e.g. on an Android phone. There is no difference. A TCP connection from and to localhost is maybe the most imagineable connection, though. But that is what we need for testing: This class brings together the whole ASAP library with your application code and a most reliable connection.
+Well, simulation sounds to much like mocking. It is not. A TCP connection provides Input and OutputStream as a Bluetooth connection e.g. on an Android phone. There is no difference. A TCP connection from and to localhost is maybe the most stable connection, though. But that is what we need for testing. This class brings together the whole ASAP library with your application code and a most reliable connection.
 
-Failure in those tests have their reasons either in your code or due to a bug in this library. TCP won't be the problem. The world is more complex when moving to real Ad-hoc networks. Do extensive testing with your application and this lib and go to e.g. Android afterwards.
+Failure in those tests have their reasons either in your code or in a bug in this library. We can rule out the TCP connection. It is a good situation for testing. The job is clear: Make your code stable. Proof it with tests and then move on to the more complex world of real Ad-hoc networks.
 
 ```java
 Collection<CharSequence> formats = new ArrayList<>();

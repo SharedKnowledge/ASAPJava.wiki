@@ -13,7 +13,9 @@ Peers can meet. We talk about an [encounter](../ASAP-Session). It means: Both pe
 
 Application developers do not have to care about session management or establishing connections. Projects like [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) support different platforms. This little developer guide is mean to support you in writing an ASAP based application. It will also explain how to test and finally to deploy it.
 
-I prefer the term peer for peer **(P4P) systems**. You write code that is used whenever your application meets another one. Your code prepares your application for a communication with other peers. Your application does not necessarily knew other peers before or even have established some sort of structure. **ASAP P4P peers are meant to react ad-hoc channels which can come and go. P2P peers must know others and will not work without Internet access.**
+I prefer the term peer for peer **(P4P) systems** to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P systems are (nearly allways) Internet overlay networks. P2P systems have a pre-defined structure. Peer can join and leave but the structure remains. Peers have to know other peers and require the underlying Internet to function. 
+
+ASAP peers are different. The can start without knowing any other peers. Your application code describes what peer have to do during an encounter. Your code make a peer react. Your code is **for** the peer instead using an existing P2P network. ASAP can use Internet but do not have to.
 
 # ASAP Peer
 An [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html) can send and receive messages. Message exchange is performed asynchronously. You application can produce a message which is delivered as-soon-as-possible – in other words: Whenever a peer encounter happens.

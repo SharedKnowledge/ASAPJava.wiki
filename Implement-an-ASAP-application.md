@@ -82,7 +82,7 @@ yourPeer.sendASAPMessage(FORMAT , MESSAGE_URI , yourMessageContent);
 This message is now stored with your peer on it local machine (e.g. smartphone). It will delivered to any other peer that uses the same format. This message is only sent once to each peer. ASAP application developers have not to bother when and over what communication channel that message exchange is actually done.
 
 ## receive messages
-One _A_ in ASAP stands for _asynchronous_. Message are sent and received asynchronously. You application has to implement an ASAPMessageReceivedListener (http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageReceivedListener.html) which has to be registered with a peer.
+One _A_ in ASAP stands for _asynchronous_. Message are sent and received asynchronously. You application has to implement an [ASAPMessageReceivedListener](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageReceivedListener.html) which has to be registered with a peer.
 
 ```java
 YourASAPMessageReceivedListener implements ASAPMessageReceivedListener {

@@ -1,3 +1,12 @@
+# Concepts
+The most important element this library is the  [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html). 
+
+Peers can meet. We talk about an [encounter](../ASAP-Session). It means: Both peers get communication channel. It can be based on Bluetooth, Wifi-direct, LoRa or I2P or whatsoever. A peer will run an ASAP session on this channel.
+
+ASAP does not require Internet access as (nearly any) P2P networks. ASAP is not basis of an P2P system as e.g. blockchain technology. It has even less requirements on the underlying protocol. Any connection will do. ASAP can be used to implement P2P applications, even a digital currency. We work on that in other projects.
+
+Application developers do not have to care about session management or establishing connections. Projects like ASAPAndroid support different platforms. This little developer guide is mean to support you in writing an ASAP based application. It will also explain how to test and finally to deploy it.
+
 # ASAP Peer
 The most important element this library is the  [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html). 
 ## ASAP message

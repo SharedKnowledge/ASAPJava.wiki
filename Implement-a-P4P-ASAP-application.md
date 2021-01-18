@@ -13,11 +13,11 @@ Peers can meet. We call it an [encounter](../ASAP-Session). In technical terms: 
 
 Application developers do not have to care about session management or establishing connections. Projects like [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) support different platforms. This little developer guide is mean to support you in writing an ASAP based application. It will also explain how to test and finally to deploy it.
 
-I prefer the term **peer for peer (P4P)** systems to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P systems are (nearly allways) Internet overlay networks. P2P systems have a pre-defined structure. Peer can join and leave but the structure remains. Peers have to know other peers and require the underlying Internet to function. 
+I prefer the term **peer for peer (P4P)** systems to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P systems are (nearly always) Internet overlay networks. P2P systems have a pre-defined structure. Peer can join and leave but the structure remains. Peers have to know other peers and require the underlying Internet to function. 
 
 ASAP peers are different. The can start without knowing any other peers. Your application code describes what peer have to do during an encounter. Your code make a peer react. Your code is **for** the peer instead using an existing P2P network. ASAP can use Internet but do not have to.
 
-P2P systems already define a structure, a protocol and require Internet access. P4P ASAP applications can define their own structure (or even non) and choose their own network. They can even switch networks. That makes them more flexible, even more decentralized
+P2P systems already define a structure, a protocol and require Internet access. P4P ASAP applications can define their own structure (or even non) and choose their own network. They can even switch networks. That makes them more flexible. ASAP app using ad-hoc networks only do not need any further communication infrastructure. The only apps that would instantly work when we set foot on e.g. Mars.
 
 # ASAP Peer
 An [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html) can send and receive messages. Message exchange is performed asynchronously. You application can produce a message which is delivered as-soon-as-possible – in other words: Whenever a peer encounter happens.

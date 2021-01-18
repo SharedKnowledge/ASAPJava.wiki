@@ -119,6 +119,8 @@ A listener object must be instantiated and registered somewhere in your applicat
 ASAPMessageReceivedListener listener = new YourASAPMessageReceivedListener();
 yourPeer.addASAPMessageReceivedListener(FORMAT, ASAPMessageReceivedListener listener)
 ```
-You might wonder what the first parameter (```FORMAT```) is good for. Applications can be made up of several sub applications. A chat application for instance can obviously display messages. It could also exchange peer (contact) informations. It can (usually is) a good idea to implement such clearly different parts of an application as different application components. Each component would have its own listener. All those listeners would subscribe with the same peer, though. The format parameter allows the peer to tell the listeners apart.
+You might wonder what the first parameter (```FORMAT```) is good for. Applications can be made up of several sub applications. A chat application for instance can obviously display messages. It could also exchange peer (contact) informations. It can be (and usually is) a good idea to implement such clearly different parts of an application as different application components. Each component would have its format and own listener. All those listeners would subscribe with the same peer, though. The format parameter allows the peer to tell the listeners apart.
 
 This library supports component based development. This topic is not discussed here but there [TODO].
+
+# Java ASAPPeer and Tests

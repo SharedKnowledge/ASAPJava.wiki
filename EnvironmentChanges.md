@@ -1,7 +1,7 @@
 # Environment
 Environment can be a very different thing. It depends in what hardware an app runs and in what context it is used. There is just one thing we can sum up under environment in this most general ASAP project: Is there a peer encounter or not.
 
-We choose to use a slightly different terminology and call it online peers. From that perspective, there is an online peer list which changes whenever a connection can be established or an existing one gets lost.
+We choose to use a slightly different terminology and call it **online peers**. From that perspective, there is an online peer list which changes whenever a connection can be established or an existing one gets lost.
 
 There is a listener for this.
 

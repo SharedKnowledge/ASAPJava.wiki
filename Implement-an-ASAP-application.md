@@ -129,3 +129,24 @@ You might wonder what the first parameter (```FORMAT```) is good for. Applicatio
 This library supports component based development. This topic is not discussed here but there [TODO].
 
 # Java ASAPPeer and Tests
+There are two implementations of the ASAPPeer interface in this library: [ASAPPeerMock](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPPeerMock.html) and [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html).
+
+## ASAPPeerMock
+This class can be used for testing purposes. It simulates the ASAP protocol. Following code explains its usage.
+
+```java
+// create to mock object
+ASAPPeerMock aliceMockPeer = new ASAPPeerMock("Alice");
+ASAPPeerMock bobMockPeer = new ASAPPeerMock("Bob");
+
+// make it clear: The mock class implements ASAPPeer interface
+ASAPPeer alicePeer = aliceMockPeer;
+ASAPPeer bobPeer = bobMockPeer;
+
+// send an asap message (we have not yet encountered another peer)
+alicePeer.sendASAPMessage(YOUR_APP_NAME, YOUR_URI, serializedData);
+
+// simulate encounter
+aliceMockPeer.startEncounter(bobMockPeer);
+```
+

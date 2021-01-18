@@ -9,13 +9,15 @@ The most important element this library is the **ASAP Peer**.
 
 Peers can meet. We talk about an [encounter](../ASAP-Session). It means: Both peers get communication channel. It can be based on Bluetooth, Wifi-direct, LoRa or I2P or whatsoever. A peer will run an ASAP session on this channel.
 
-**ASAP does not require Internet access as (nearly any) P2P network**. ASAP is not basis of an P2P system as e.g. blockchain technology. It has even less requirements on the underlying protocol. Any connection will do. ASAP can be used to implement P2P applications, even a digital currency. We work on that in other projects. 
+**ASAP does not require Internet access** as (nearly any) P2P network. It has even less requirements on the underlying protocol. Any connection will do. ASAP can be used to implement P2P applications, even a digital currency. We work on that in other projects.
 
 Application developers do not have to care about session management or establishing connections. Projects like [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) support different platforms. This little developer guide is mean to support you in writing an ASAP based application. It will also explain how to test and finally to deploy it.
 
-I prefer the term peer for peer **(P4P) systems** to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P systems are (nearly allways) Internet overlay networks. P2P systems have a pre-defined structure. Peer can join and leave but the structure remains. Peers have to know other peers and require the underlying Internet to function. 
+I prefer the term **peer for peer (P4P)** systems to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P systems are (nearly allways) Internet overlay networks. P2P systems have a pre-defined structure. Peer can join and leave but the structure remains. Peers have to know other peers and require the underlying Internet to function. 
 
 ASAP peers are different. The can start without knowing any other peers. Your application code describes what peer have to do during an encounter. Your code make a peer react. Your code is **for** the peer instead using an existing P2P network. ASAP can use Internet but do not have to.
+
+P2P systems already define a structure, a protocol and require Internet access. P4P ASAP applications can define their own structure (or even non) and choose their own network. They can even switch networks. That makes them more flexible, even more decentralized
 
 # ASAP Peer
 An [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html) can send and receive messages. Message exchange is performed asynchronously. You application can produce a message which is delivered as-soon-as-possible – in other words: Whenever a peer encounter happens.

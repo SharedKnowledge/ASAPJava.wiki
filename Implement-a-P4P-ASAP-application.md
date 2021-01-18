@@ -45,27 +45,25 @@ In most cases, encrypting and signing messages is a better choice than limiting 
 [sendASAPMessage](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) is used to send a message.
 
 ```java
+public static final String FORMAT = "application/x-YOUR_APP_FORMAT";
+public static final String MESSAGE_URI = "YOUR_APP://message";
+
 ASAPPeer yourPeer = ..; // how to get a ASAP peer object is explained later.
 
-// just an example: send current time and a message
+// just an example: send current time, peer name and a message
 ByteArrayOutputStream baos = new ByteArrayOutputStream();
 DataOutputStream daos = new DataOutputStream(baos);
 
 // write time
 daos.writeLong(System.currentTimeMillis());
-            // write local name
-            daos.writeUTF(this.simplePeer.getPeerName().toString());
-            // write recipient name
-            daos.writeUTF(newPeerName.toString());
-            daos.writeUTF("Hi there.");
+// write peer name
+daos.writeUTF(yourPeer.getPeerName().toString());
+// a message
+daos.writeUTF("Hi there.");
 
-            return baos.toByteArray();
+// convert to byte[]
+byte[] yourMessageContent = baos.baos.toByteArray();
 
-
-byte[] yourMessageContent = "An example Strng
+// send message
+yourPeer.sendASAPMessage(FORMAT , MESSAGE_URI , yourMessageContent);
 ```
-
-* appName.. A string preferable following the MIME structure like application/x-yourappname
-* uri.. string that helps your app to distinguish message types or seperate a context like chat rooms 
-* content .. number of bytes
-

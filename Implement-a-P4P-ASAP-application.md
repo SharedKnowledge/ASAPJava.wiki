@@ -28,14 +28,14 @@ Content is solely your responsibility. Your application runs in more than one pe
 
 There s a growing number of ASAP applications. Have a look for inspirations in e.g.
 
-- chat
-- public key infrastructure
+- end-to-end secure chat (SharkNet2 - workinng on that now)
+- [public key infrastructure](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 
-The format distinguishes messages from you application from others. E.g. smartphones met and establish a Bluetooth connection. There could be an ASAP app on both devices but not necessarily the same. An ASAP peer would simply drop ASAP messages with an unknown format unless you explicitly declare otherwise. Two different ASAP app would briefly exchanges messages just to find out that they have nothing to say to each other and cease communicating.
+The **format** distinguishes messages from you application from others. E.g. smartphones met and establish a Bluetooth connection. There could be an ASAP app on both devices but not necessarily the same. An ASAP peer would simply drop ASAP messages with an unknown format unless you explicitly declare otherwise. Two different ASAP app would briefly exchanges messages just to find out that they have nothing to say to each other and cease communicating.
 
-A uri helps to separate different message types within your application from each other. In a chat, there are message to set up a new discussion topic. Another message is used to post a message. A PKI will exchange certificates but also public key in the first place. This parameter is optional and there is not need if your application has only one message type.
+A **uri **helps to separate different message types within your application from each other. In a chat, there are message to set up a new discussion topic. Another message is used to post a message. A PKI will exchange certificates but also public key in the first place. This parameter is optional and there is not need if your application has only one message type.
 
-Recipient list is to be seen as a filter and layer 2 protocols. A peer would only deliver a message to peers in the list if that option is used. In most cases, that is not what we need. ASAP is meant to work on ad-hoc networks. ASAP is a routing protocol. ASAP can route message over several other peers to its destination. 
+**Recipient list** is to be seen as a filter and layer 2 protocols. A peer would only deliver a message to peers in the list if that option is used. In most cases, that is not what we need. ASAP is meant to work on ad-hoc networks. ASAP is a routing protocol. ASAP can route message over several other peers to its destination. 
 
 This routing feature can be limited to a dedicated number of peers. Messages would only be routed within a dedicated set and well-known peers. That can be a very strong feature from security and privacy perspective. It requires a peer management in the first place, though. 
 

@@ -45,11 +45,11 @@ The **format** distinguishes messages from you application from others. E.g. sma
 
 A **uri** helps to separate different message types within your application from each other. In a chat, there are message to set up a new discussion topic. Another message is used to post a message. A PKI will exchange certificates but also public key in the first place. This parameter is optional and there is not need if your application has only one message type.
 
-**Recipient list** is to be seen as a filter and layer 2 protocols. A peer would only deliver a message to peers in the list if that option is used. In most cases, that is not what we need. ASAP is meant to work on ad-hoc networks. ASAP is a routing protocol. ASAP can route message over several other peers to its destination. 
+**Recipient list** is to be seen as a filter at layer 2. A peer would only deliver a message to peers in the list if that option is used. In most cases, that is not what we need. ASAP is meant to work on ad-hoc networks. ASAP is a routing protocol. ASAP can route message over several other peers to its destination. 
 
-This routing feature can be limited to a dedicated number of peers. Messages would only be routed within a dedicated set and well-known peers. That can be a very strong feature from security and privacy perspective. It requires a peer management in the first place, though. 
+A recipient list limits this routing to a dedicated number of peers. Even more painful. You had to synchronize this list of possible peers within your peer network. This could be a very powerful feature, though. Compared with Internet: You would define a list of trusted IP routers. Your data packages would only be routed over known devices. Evesdropping becomes close to impossible when you do it right. A lot of maintainance is the price for such high security application. (I think, it is worth the effort but we are not yet on it.)
 
-In most cases, encrypting and signing messages is a better choice than limiting the peers in your system. 
+Encrypting and signing messages is a better choice in most cases.
 
 ## send a message
 [sendASAPMessage](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) is used to send a message, e.g. like this:

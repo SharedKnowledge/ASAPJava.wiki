@@ -1,4 +1,4 @@
-* [Concepts (P4P versus P2P](#concepts)
+* [Concepts (P4P versus P2P)](#concepts)
 * [ASAP Peer](#asap-peer)
 
 # Concepts
@@ -33,7 +33,7 @@ There s a growing number of ASAP applications. Have a look for inspirations in e
 
 The **format** distinguishes messages from you application from others. E.g. smartphones met and establish a Bluetooth connection. There could be an ASAP app on both devices but not necessarily the same. An ASAP peer would simply drop ASAP messages with an unknown format unless you explicitly declare otherwise. Two different ASAP app would briefly exchanges messages just to find out that they have nothing to say to each other and cease communicating.
 
-A **uri **helps to separate different message types within your application from each other. In a chat, there are message to set up a new discussion topic. Another message is used to post a message. A PKI will exchange certificates but also public key in the first place. This parameter is optional and there is not need if your application has only one message type.
+A **uri** helps to separate different message types within your application from each other. In a chat, there are message to set up a new discussion topic. Another message is used to post a message. A PKI will exchange certificates but also public key in the first place. This parameter is optional and there is not need if your application has only one message type.
 
 **Recipient list** is to be seen as a filter and layer 2 protocols. A peer would only deliver a message to peers in the list if that option is used. In most cases, that is not what we need. ASAP is meant to work on ad-hoc networks. ASAP is a routing protocol. ASAP can route message over several other peers to its destination. 
 
@@ -41,7 +41,29 @@ This routing feature can be limited to a dedicated number of peers. Messages wou
 
 In most cases, encrypting and signing messages is a better choice than limiting the peers in your system. 
 
-[sendASAPMessage](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-)
+## send a message
+[sendASAPMessage](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) is used to send a message.
+
+```java
+ASAPPeer yourPeer = ..; // how to get a ASAP peer object is explained later.
+
+// just an example: send current time and a message
+ByteArrayOutputStream baos = new ByteArrayOutputStream();
+DataOutputStream daos = new DataOutputStream(baos);
+
+// write time
+daos.writeLong(System.currentTimeMillis());
+            // write local name
+            daos.writeUTF(this.simplePeer.getPeerName().toString());
+            // write recipient name
+            daos.writeUTF(newPeerName.toString());
+            daos.writeUTF("Hi there.");
+
+            return baos.toByteArray();
+
+
+byte[] yourMessageContent = "An example Strng
+```
 
 * appName.. A string preferable following the MIME structure like application/x-yourappname
 * uri.. string that helps your app to distinguish message types or seperate a context like chat rooms 

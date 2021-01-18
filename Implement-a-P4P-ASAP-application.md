@@ -2,7 +2,7 @@
 * [ASAP Peer](#asap-peer)
   * [Send a message](#send-a-message)
   * [Receive messages](#receive-messages)
-* [Java ASAP Peer and Tests](#java-asappeer-and-tests
+* [Java ASAP Peer and Tests](#java-asappeer-and-tests)
 
 # Concepts
 The most important element this library is the **ASAP Peer**. 

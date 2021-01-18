@@ -7,7 +7,7 @@
 # Concepts
 The most important element this library is the **ASAP Peer**. 
 
-Peers can meet. We talk about an [encounter](../ASAP-Session). It means: Both peers get communication channel. It can be based on Bluetooth, Wifi-direct, LoRa or I2P or whatsoever. A peer will run an ASAP session on this channel.
+Peers can meet. We call it an [encounter](../ASAP-Session). In technical terms: Both peers get a communication channel which can be based on Bluetooth, Wifi-direct, LoRa or I2P or whatsoever. A peer will run an ASAP session on this channel.
 
 **ASAP does not require Internet access** as (nearly any) P2P network. It has even less requirements on the underlying protocol. Any connection will do. ASAP can be used to implement P2P applications, even a digital currency. We work on that in other projects.
 

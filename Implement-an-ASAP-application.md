@@ -187,3 +187,6 @@ We strongly suggest:
 * Test your code with ASAPTestPeerFS (that’s a must again)
 
 Your code can easily used in environments supporting Bluetooth etc. (like Android) if you follow those rules. You can be sure, that any further problem would be caused by the layer 2 protocols like Bluetooth if you tested your application thoroughly with  ASAPTestPeerFS.
+
+## Examples
+Test examples and template code for usual peer behaviour can be found in the [mockAndTemplates package](https://github.com/SharedKnowledge/ASAPJava/tree/master/test/net/sharksystem/asap/mockAndTemplates). Read the code before you start implementing. Will spare you a lot of time. Promised!

@@ -4,6 +4,7 @@
   * [Receive messages](#receive-messages)
 * [Java ASAP Peer and Tests](#java-asap-peer-and-tests)
   * [Examples](#examples)
+* [Implement an Android ASAP application](https://github.com/SharedKnowledge/ASAPAndroid/wiki/Implement-an-Android-ASAP-application)
 
 # Concepts
 The most important element this library is the **ASAP Peer**. 

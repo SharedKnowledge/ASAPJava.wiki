@@ -128,8 +128,8 @@ You might wonder what the first parameter (```FORMAT```) is good for. Applicatio
 
 This library supports component based development. This topic is not discussed here but there [TODO].
 
-# Java ASAPPeer and Tests
-There are two implementations of the ASAPPeer interface in this library: [ASAPPeerMock](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPPeerMock.html) and [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html).
+# Java ASAP Peer and Tests
+There are three implementations of the ASAPPeer interface in this library: [ASAPPeerMock](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPPeerMock.html) and [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html).
 
 ## ASAPPeerMock
 This class can be used for testing purposes. It simulates the ASAP protocol. Following code explains its usage.
@@ -149,4 +149,16 @@ alicePeer.sendASAPMessage(YOUR_APP_NAME, YOUR_URI, serializedData);
 // simulate encounter
 aliceMockPeer.startEncounter(bobMockPeer);
 ```
+Two mock objects are created. Your application logic can work with those objects. They implement ASAPPeer. An encounter is simulated though. The ```startEncounter``` is provided by the mock classes and - of course - not by the ASAPJava interface. This class has no means to store data. Destroying the object destroys all data with it. That is a good feature for a test.
+
+## ASAPPeerFS
+[ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) fully implements ASAPPeer. It is the _real_ peer implementation that uses the whole ASAP protocol stack etc. It is used on both service and application side in the [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) library.
+
+You can and should test your application with this class. It would test the overall protocol stack. We strongly suggest to make intensiv testing on Java before running tests on e.g. Android. This will keep you a lot of time. Promised.
+
+There are native support of ad-hoc networks in Java, though. We can simulate an encounter with TCP, though. There is a helper class to do so.
+
+## ASAPTestPeerFS
+[ASAPTestPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) extends [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) by adding simulation of an encounter based on TCP.
+
 

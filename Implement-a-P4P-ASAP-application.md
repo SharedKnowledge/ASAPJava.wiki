@@ -1,6 +1,5 @@
-[Concepts](./concepts)
-
-[ASAP Peer](#asap-peer)
+* [Concepts](#concepts)
+* [ASAP Peer](#asap-peer)
 
 # Concepts
 The most important element this library is the  [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html). 

@@ -1,5 +1,5 @@
 * [What is it (not)](#what-is-it-not)
-    * [Peer-to-Peer](#peer-to-peer)
+    * [P2P / P4P](#peer-to-peer--peer-for-peer)
 
 # What is it (not)
 ASAP is a [routing protocol](https://en.wikipedia.org/wiki/Routing_protocol) on [ISO/OSI layer 3](https://en.wikipedia.org/wiki/OSI_model#Layer_3:_Network_Layer). ASAP uses and requires a layer 2 protocol but differs fundamentaly from IP. ASAP is explicitly defined and implemented to work on unreliable, even short-time connections, especially **ad-hoc networks**. 

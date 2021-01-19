@@ -27,7 +27,7 @@ ASAP peers take messages from applications and keep it. They deliver those messa
 
 Those features can (and shall) be (re-)defined by ASAP applications. On app might find it useful to spread all messages to any peer available. Others might define a closed group of peers which route data. ASAP apps can be gossip chats but also high secure information systems.
 
-I prefer the term **peer for peer (P4P)** to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P peers already know each other. Their behaviour is clearly defined. ASAP peer are adaptiv, context-aware. They do not only transfer data peer **to** peer but perform actions: One peer **for** another.
+I prefer the term **peer for peer (P4P)** to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P peers already know each other. Their behaviour is clearly defined. ASAP peer are context-aware and adaptiv. They do not only transfer data peer **to** peer but perform actions: One peer **for** another.
 
 
 # Concepts

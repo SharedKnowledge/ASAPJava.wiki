@@ -6,11 +6,11 @@ ASAP is a [routing protocol](https://en.wikipedia.org/wiki/Routing_protocol) on 
 
 If you want to implement a mobile app for smartphones using e.g. Bluetooth, Wifi-direct - ASAP will most probably fit. IoT systems that harvest data from a bunch of sensors can be an efficient ASAP application, see [ASAP examples apps](./asapProjects).
 
-ASAP supports address but even more _content based routing_. IP routing is address based. Data packages are transmitted towards an address regardless its content. Data are routed based on their content description with content based routing networks. 
+ASAP supports address but even more _content based routing_. IP routing is address based. Data packages are transmitted towards an address regardless its content. Data are routed based on a **semantic** content description with content based routing networks. 
 
 **ASAP supports large scale but loosely coupled mobile networks**. It is assumed that devices establish a connection from time to time. It is not assumed that those connections are stable or can be re-established. ASAP apps run on mobile devices which _cannot_ guide its bearer (probably a human) in any direction.
 
-ASAP _is not_ an ad-hoc routing protocol like DSDV or DSR. Those protocols refuse routing whenever no connecting between nodes exists in a given moment of time. ASAP is a [store and forward protocol](https://en.wikipedia.org/wiki/Store_and_forward) instead. It can run as pure [gossip protocol](https://en.wikipedia.org/wiki/Gossip_protocol).
+ASAP _is not_ an ad-hoc routing protocol like DSDV or DSR. Those protocols refuse routing whenever no connecting between nodes exists in a given moment of time. ASAP is a [store and forward protocol](https://en.wikipedia.org/wiki/Store_and_forward) instead. It can run as pure [gossip protocol](https://en.wikipedia.org/wiki/Gossip_protocol). It is an **asynchronous** protocol.
 
 ASAP has some little similarities to [software agents](https://en.wikipedia.org/wiki/Software_agent). ASAP is not an agent language nor protocol. ASAP would be a suitable basis of an agent protocol for mobile decentralized ad-hoc networks, though.
 

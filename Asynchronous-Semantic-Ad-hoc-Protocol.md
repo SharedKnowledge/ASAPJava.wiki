@@ -21,7 +21,8 @@ ASAP is not a P2P protocol nor should an ASAP applications understood as P2P sys
 
 P2P systems have a well-defined structure. Peers can join and leave the system. Peers know at least one peer in the system. Nearly all P2P systems are IP overlay networks. P2P are meant to implement decentralized Internet application. Temporary loss of Internet access can usually be tolerated but not for a long time. Peers are joint together in a strict defined way to make up an overall system – the P2P system, e.g. a blockchain. Mobile P2P applications still rely on stable Internet access.
 
-
+ASAP does not define a structure. ASAP does not assume that a peer knows any other peer before startup. ASAP application can add structures and pre-defined peers, though.
+[TODO]
 I prefer the term **peer for peer (P4P)** systems to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P systems are (nearly always) Internet overlay networks. P2P systems have a pre-defined structure. Peer can join and leave but the structure remains. Peers have to know other peers and require the underlying Internet to function. 
 
 ASAP peers are different. The can start without knowing other peers. Your application code describes what peer have to do during an encounter. Your code make a peer react. Your code is **for** the peer instead using an existing P2P network. ASAP peer do not simply reply **to** peers or offers services **to** peers. ASAP peer can show different reactions depending on the encountered peer. An ASAP peer reaction is created **for** this peer in this given context. It is more a **for** than a **to** - a **P4P system**.

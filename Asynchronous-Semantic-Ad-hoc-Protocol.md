@@ -29,7 +29,9 @@ Application code defines ASAP peers’ behaviour and their reaction when encount
 
 I prefer the term **peer for peer (P4P)** to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P peers already know each other. Their behaviour is clearly defined. ASAP peer are adaptiv, context-aware. They do not only transfer data peer **to** peer but perform actions: One peer **for** another.
 
+
 # Concepts
+[TODO]
 
 The most important element this library is the **ASAP Peer**. 
 

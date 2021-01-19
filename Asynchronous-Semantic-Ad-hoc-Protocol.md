@@ -67,7 +67,9 @@ peer.handleConnection(is, os);
 ```
 That is the only relation between this library that implements a layer 3 protocol and the underlying point-to-point protocol, most probably on layer 2.
 
-An ASAP peer implements this methode. It uses this connection to run the ASAProtocol. 
+The question is: Where do both objects (InputStream and OutputStream) come from? The answer is **platform specific**.
+
+On pure Java, both streams could be created by e.g. setting up a TCP connection. That's what we do in [the test support](Implement-an-ASAP-application#asaptestpeerfs).
 
 [TODO]
 The most important element this library is the **ASAP Peer**. 

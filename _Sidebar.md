@@ -1,6 +1,8 @@
 # Introduction
 * [Why ASAP](./Home)
-* [Building Applications with ASAP](./Build-ASAP-Apps---Introduction)
+* [What is ASAP](./Build-ASAP-Apps---Introduction)
+    * [Build Applications with ASAP](./Build-ASAP-Apps---Introduction)
+    * [Platform support for ASAP](./Build-ASAP-Apps---Introduction)
 # ASAP - the protocol
 * [What is it](./Asynchronous-Semantic-Ad-hoc-Protocol)
     * [P2P / P4P](./Asynchronous-Semantic-Ad-hoc-Protocol#peer-to-peer--peer-for-peer)

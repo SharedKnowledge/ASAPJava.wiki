@@ -1,4 +1,5 @@
 * [What is it (not)](#what-is-it-not)
+    * [Peer-to-Peer](#peer-to-peer)
 
 # What is it (not)
 ASAP is a [routing protocol](https://en.wikipedia.org/wiki/Routing_protocol) on [ISO/OSI layer 3](https://en.wikipedia.org/wiki/OSI_model#Layer_3:_Network_Layer). ASAP uses and requires a layer 2 protocol but differs fundamentaly from IP. ASAP is explicitly defined and implemented to work on unreliable, even short-time connections, especially **Ad-hoc networks**. 
@@ -14,6 +15,8 @@ ASAP _is not_ an ad-hoc routing protocol like DSDV or DSR. Those protocols refus
 ASAP has some little similarities to [software agents](https://en.wikipedia.org/wiki/Software_agent). ASAP is not an agent language nor protocol. ASAP would be a suitable basis of an agent protocol for mobile decentralized ad-hoc networks, though.
 
 ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focus on ad-hoc communication and mobile networks, though. ASAP is not only a overlay network of an IP network.
+
+## Peer-to-Peer
 
 # Concepts
 

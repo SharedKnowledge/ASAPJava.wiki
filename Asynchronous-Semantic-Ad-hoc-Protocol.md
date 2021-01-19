@@ -30,6 +30,9 @@ Those features can (and shall) be (re-)defined by ASAP applications. On app migh
 ASAP applications are no P2P applications. P2P peers already know each other. Their behaviour is clearly defined. ASAP peers are context-aware and adaptiv. They do not only transfer data peer **to** peer but perform actions: One peer **for** another. It is a **Peer-for-Peer (P4P)** system.
 
 # Concepts
+Our goal is providing a library that makes implementing ASAP applications as easy as possible. This ASAPJava project comprises the protocol implementation and any relevant application logic. 
+
+In general, there are two other tasks: Applications and platform support.
 [TODO]
 
 The most important element this library is the **ASAP Peer**. 

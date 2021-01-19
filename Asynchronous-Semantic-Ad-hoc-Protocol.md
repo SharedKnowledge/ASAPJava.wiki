@@ -1,4 +1,6 @@
-# What is it
+* [What is it (not)](#what-is-it-(not))
+
+# What is it (not)
 ASAP is a [routing protocol](https://en.wikipedia.org/wiki/Routing_protocol) on [ISO/OSI layer 3](https://en.wikipedia.org/wiki/OSI_model#Layer_3:_Network_Layer). ASAP uses and requires a layer 2 protocol but differs fundamentaly from IP. ASAP is explicitly defined and implemented to work on unreliable, even short-time connections, especially **Ad-hoc networks**. 
 
 If you want to implement a mobile app for smartphones using e.g. Bluetooth, Wifi-direct - ASAP will most probably fit. IoT systems that harvest data from a bunch of sensors can be an efficient ASAP application, see [ASAP examples apps](./asapProjects).
@@ -8,6 +10,12 @@ ASAP supports address but even more _content based routing_. IP routing is addre
 **ASAP supports large scale but loosely coupled mobile networks**. It is assumed that devices establish a connection from time to time. It is not assumed that those connections are stable or can be re-established. ASAP apps run on mobile devices which _cannot_ guide its bearer (probably a human) in any direction.
 
 ASAP _is not_ an ad-hoc routing protocol like DSDV or DSR. Those protocols refuse routing whenever no connecting between nodes exists in a given moment of time. ASAP is a [store and forward protocol](https://en.wikipedia.org/wiki/Store_and_forward) instead. It can run as pure [gossip protocol](https://en.wikipedia.org/wiki/Gossip_protocol).
+
+ASAP has some little similarities to [software agents](https://en.wikipedia.org/wiki/Software_agent). ASAP is not an agent language nor protocol. ASAP would be a suitable basis of an agent protocol for mobile decentralized ad-hoc networks, though.
+
+ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focus on ad-hoc communication and mobile networks, though. ASAP is not only a overlay network of an IP network.
+
+# Concepts
 
 The most important element this library is the **ASAP Peer**. 
 

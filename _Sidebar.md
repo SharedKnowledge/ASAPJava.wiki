@@ -4,9 +4,9 @@
 # ASAP - this library
 * [What is ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol)
     * [P2P / P4P](./Asynchronous-Semantic-Ad-hoc-Protocol#peer-to-peer--peer-for-peer)
-* [Using this library](./Asynchronous-Semantic-Ad-hoc-Protocol)
-    * [Build Applications with ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#peer-to-peer--peer-for-peer)
-    * [Platform support for ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#peer-to-peer--peer-for-peer)
+* [Using this library](./Asynchronous-Semantic-Ad-hoc-Protocol#working-with-this-library)
+    * [Build Applications with ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#application-development)
+    * [Platform support for ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#platform-support)
 # App Developer Guide
 * [ASAP Peer and Message Exchange](./Implement-an-ASAP-application)
 * [Environment Changes](./EnvironmentChanges)

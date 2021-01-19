@@ -17,6 +17,15 @@ ASAP has some little similarities to [software agents](https://en.wikipedia.org/
 ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focus on ad-hoc communication and mobile networks, though. ASAP is not only a overlay network of an IP network.
 
 ## Peer-to-Peer
+ASAP is not a P2P protocol nor is it planned to understand ASAP applications as P2P systems. There are close similarities, though.
+
+P2P systems have a well-defined structure. Peers can join and leave the system. Peers know at least one peer in the system. Nearly all P2P systems are IP overlay networks. P2P are meant to implement decentralized Internet application. Temporary loss of Internet access can usually be tolerated but not for a long time. Peers are joint together in a strict defined way to make up an overall system – the P2P system, e.g. a blockchain. Mobile P2P applications still rely on stable Internet access.
+
+
+I prefer the term **peer for peer (P4P)** systems to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P systems are (nearly always) Internet overlay networks. P2P systems have a pre-defined structure. Peer can join and leave but the structure remains. Peers have to know other peers and require the underlying Internet to function. 
+
+ASAP peers are different. The can start without knowing other peers. Your application code describes what peer have to do during an encounter. Your code make a peer react. Your code is **for** the peer instead using an existing P2P network. ASAP peer do not simply reply **to** peers or offers services **to** peers. ASAP peer can show different reactions depending on the encountered peer. An ASAP peer reaction is created **for** this peer in this given context. It is more a **for** than a **to** - a **P4P system**.
+
 
 # Concepts
 
@@ -28,9 +37,6 @@ Peers can meet. We call it an [encounter](../ASAP-Session). In technical terms: 
 
 Application developers do not have to care about session management or establishing connections. Projects like [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) support different platforms. This little developer guide is mean to support you in writing an ASAP based application. It will also explain how to test and finally to deploy it.
 
-I prefer the term **peer for peer (P4P)** systems to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P systems are (nearly always) Internet overlay networks. P2P systems have a pre-defined structure. Peer can join and leave but the structure remains. Peers have to know other peers and require the underlying Internet to function. 
-
-ASAP peers are different. The can start without knowing other peers. Your application code describes what peer have to do during an encounter. Your code make a peer react. Your code is **for** the peer instead using an existing P2P network. ASAP peer do not simply reply **to** peers or offers services **to** peers. ASAP peer can show different reactions depending on the encountered peer. An ASAP peer reaction is created **for** this peer in this given context. It is more a **for** than a **to** - a **P4P system**.
 
 P2P systems already define a structure, a protocol and require Internet access. P4P ASAP applications can define their own structure (or even non) and choose their own network. They can even switch networks. That makes them more flexible. ASAP app using ad-hoc networks only do not need any further communication infrastructure. The only apps that would instantly work when we set foot on e.g. Mars.
 

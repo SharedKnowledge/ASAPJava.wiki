@@ -21,7 +21,9 @@ ASAP is not a P2P protocol nor should an ASAP applications understood as P2P sys
 
 P2P systems have a well-defined structure. Peers can join and leave the system. Peers know at least one peer in the system. Nearly all P2P systems are IP overlay networks. P2P are meant to implement decentralized Internet application. Temporary loss of Internet access can usually be tolerated but not for a long time. Peers are joint together in a strictly defined way to make up an overall system – the P2P system, e.g. a blockchain. Mobile P2P applications still rely on stable Internet access.
 
-ASAP does _not_ define a structure. ASAP does _not_ assume that a peer knows any other peer before startup. ASAP does _not_ expect or require a stable layer 3 protocol as basis like IP and the world-wide Internet. ASAP is layer 3 protocol instead. ASAP peer try to establish a connections to any peer in it surrounding whenever possible (and granted). We call it a peer encounter. ASAP peers take messages from applications and keep it. They deliver those messages as soon as possible during an encounter. Peers have (semantic) routing features. 
+ASAP does _not_ define a structure. ASAP does _not_ assume that a peer knows any other peer before startup. ASAP does _not_ expect or require a stable layer 3 protocol as basis like IP and the world-wide Internet. ASAP is layer 3 protocol instead. ASAP peers try to establish a connection to others in their surrounding whenever possible (and granted) and with any protocol available. We call it a peer _encounter_. 
+
+ASAP peers take messages from applications and keep it. They deliver those messages as soon as possible. Peers can route messages based on  semantic routing descriptions. That semantic routing can be a powerful feature but also fully ignored - depending on application requirements.
 
 Those features can (and shall) be (re-)defined by ASAP applications. On app might find it useful to spread all messages to any peer available. Others might define a closed group of peers which route data. ASAP apps can be gossip chats but also high secure information systems.
 

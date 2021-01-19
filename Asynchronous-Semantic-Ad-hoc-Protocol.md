@@ -57,9 +57,15 @@ There are at least two different message types in a chat application: One is to 
 You should read the little [Application Developer Guide](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application) if your reached this point.
 
 ## Platform support
-ASAP peers met. We talk about an encounter. It is very prosaic from a technical point of view. It is just one method:
+ASAP peers met. We talk about an encounter. Hugh word for a quite prosaic thing from a technical point of view. It is just one method which is defined in an interface [ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html)
 
-http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html
+```java
+ASAPPeerService peer = ..;// see developers guide
+InputStream is = ..; // comes from somewhere
+OutputStream os = ..; // comes from somewhere
+peer.handleConnection(is, os);
+```
+That is the only relation between this library that implements a layer 3 protocol and the underlying point-to-point protocol, most probably on layer 2.
 
 An ASAP peer implements this methode. It uses this connection to run the ASAProtocol. 
 

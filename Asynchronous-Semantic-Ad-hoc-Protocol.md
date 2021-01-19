@@ -14,7 +14,7 @@ ASAP _is not_ an ad-hoc routing protocol like DSDV or DSR. Those protocols refus
 
 ASAP has some little similarities to [software agents](https://en.wikipedia.org/wiki/Software_agent). ASAP is not an agent language nor protocol. ASAP would be a suitable basis of an agent protocol for mobile decentralized ad-hoc networks, though.
 
-ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focus on ad-hoc communication and mobile networks, though. ASAP is not only a overlay network of an IP network.
+ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focus on decentralized communication but in mobile ad-hoc networks. ASAP is not an overlay network of an IP network. It has less requirements.
 
 ## Peer-to-Peer / Peer-for-Peer
 ASAP is not a P2P protocol nor should an ASAP applications understood as P2P systems. 

@@ -6,6 +6,8 @@
   * [Examples](#examples)
 * [Implement an Android ASAP application](https://github.com/SharedKnowledge/ASAPAndroid/wiki/Implement-an-Android-ASAP-application)
 
+You should be familiar with the [general idea of ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol) before you study this little developer guide.
+
 # ASAP Peer
 An [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html) can send and receive messages. Message exchange is performed asynchronously. You application can produce a message which is delivered as-soon-as-possible – in other words: Whenever a peer encounter happens.
 

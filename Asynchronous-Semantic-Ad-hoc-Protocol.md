@@ -37,6 +37,24 @@ This libary can be used to solve two general different tasks: Building applicati
 I think, that platform support is more our task but you are very welcome to proof me wrong. 
 
 ## Application development
+You plan to implement an ASAP application. That’s great. You biggest challenge is not programming but of conceptual nature. What is a distributed peer-based application? It is software that runs on different entities / devices / what-ever-you-want-to-call-it simultaneously. Let also call the sum of your hard- and software and that library a peer. It is your application peer that uses ASAP to exchange data.
+
+The overall system is made up of a number your application peer who communicate. Here is the challenge: Any communication between peers must be broken down to asynchronous message exchange. 
+
+There is no server, no centralized data base, nothing of that kind. Any communication is message exchange. No exceptions. 
+
+Implementing an ASAP application is very simple from that perspective and should follow those steps:
+
+1. Are there different message types?
+There are at least two different message types in a chat application: One is to create a new chat-room. Another type would be used to exchange actual messages within such a room. 
+
+2. Decide if those different types suggest to have even different sub applications within your app. Maintaining a contact list in a chat application is better seen as another application than only another message type. But that is up to you.
+
+3. Define message structure for each message type.
+
+4. Define a protocol. Are their dependencies between message. Must e.g. one message of some kind be sent before another one?
+
+You should read the little [Application Developer Guide](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application) if your reached this point.
 
 ## Platform support
 

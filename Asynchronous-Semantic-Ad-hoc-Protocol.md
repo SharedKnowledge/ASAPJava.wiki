@@ -54,7 +54,7 @@ There are at least two different message types in a chat application: One is to 
 
 4. Define a protocol. Are their dependencies between message. Must e.g. one message of some kind be sent before another one?
 
-You should read the little [Application Developer Guide](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application) if your reached this point.
+You should read the little [Application Developer Guide](./Implement-an-ASAP-application) if your reached this point.
 
 ## Platform support
 ASAP peers met. We talk about an encounter. Hugh word for a quite prosaic thing from a technical point of view. It is just one method which is defined in an interface [ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html)
@@ -71,15 +71,8 @@ The question is: Where do both objects (InputStream and OutputStream) come from?
 
 On pure Java, both streams could be created by e.g. setting up a TCP connection. That's what we do in [the test support](Implement-an-ASAP-application#asaptestpeerfs).
 
-[TODO]
-The most important element this library is the **ASAP Peer**. 
+The [ASAPAndroid project](https://github.com/SharedKnowledge/ASAPAndroid/wiki) supports and Android environment. This library helps to set up Bluetooth, Wifi-direct and LoRa connections and initiates a peer encounter. It does anything what is necessary for the management of layer 2 protocols but not more.
 
-Peers can meet. We call it an [encounter](../ASAP-Session). In technical terms: Both peers get a communication channel which can be based on Bluetooth, Wifi-direct, LoRa or I2P or whatsoever. A peer will run an ASAP session on this channel.
+ASAP Android applications can (and shall) use interfaces which are already defined in this library. See [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) and this [developer guide](./Implement-an-ASAP-application) for details.
 
-**ASAP does not require Internet access** as (nearly any) P2P network. It has even less requirements on the underlying protocol. Any connection will do. ASAP can be used to implement P2P applications, even a digital currency. We work on that in other projects.
-
-Application developers do not have to care about session management or establishing connections. Projects like [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) support different platforms. This little developer guide is mean to support you in writing an ASAP based application. It will also explain how to test and finally to deploy it.
-
-
-P2P systems already define a structure, a protocol and require Internet access. P4P ASAP applications can define their own structure (or even non) and choose their own network. They can even switch networks. That makes them more flexible. ASAP app using ad-hoc networks only do not need any further communication infrastructure. The only apps that would instantly work when we set foot on e.g. Mars.
-
+You can support ASAP support for your own environment. I have no plans to write a developers guide for this task. In it not difficult, though. Actually, it is quite simple if your are familiar with your target platform. Do not hestitate to contact me for any questions.

@@ -27,7 +27,7 @@ Those features can (and shall) be (re-)defined by ASAP applications. On app migh
 
 Application code defines ASAP peers’ behaviour and their reaction when encountering another peer. ASAP is a gossip protocol for ad-hoc networks without additional application code. The API and the semantic filter mechanisms allows implementing far more complex applications.
 
-I prefer the term **peer for peer (P4P)** to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P peers already know each other. Their behaviour is clearly defined. ASAP peer are adaptiv, context-aware. They not only transfer data peer **to** peer but perform actions: One peer **for** another.
+I prefer the term **peer for peer (P4P)** to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P peers already know each other. Their behaviour is clearly defined. ASAP peer are adaptiv, context-aware. They do not only transfer data peer **to** peer but perform actions: One peer **for** another.
 
 # Concepts
 

@@ -16,19 +16,18 @@ ASAP has some little similarities to [software agents](https://en.wikipedia.org/
 
 ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focus on ad-hoc communication and mobile networks, though. ASAP is not only a overlay network of an IP network.
 
-## Peer-to-Peer
+## Peer-to-Peer / Peer-for-Peer
 ASAP is not a P2P protocol nor should an ASAP applications understood as P2P systems. 
 
 P2P systems have a well-defined structure. Peers can join and leave the system. Peers know at least one peer in the system. Nearly all P2P systems are IP overlay networks. P2P are meant to implement decentralized Internet application. Temporary loss of Internet access can usually be tolerated but not for a long time. Peers are joint together in a strict defined way to make up an overall system – the P2P system, e.g. a blockchain. Mobile P2P applications still rely on stable Internet access.
 
-ASAP does _not_ define a structure. ASAP does _not_ assume that a peer knows any other peer before startup. ASAP application can add structures and pre-defined peers, though. ASAP does _not_ expect or require a stable layer 3 protocol as basis like IP and the world-wide Internet. ASAP is layer 3 protocol instead. ASAP peer try to establish a connections to any peer in it surrounding whenever possible (and granted). 
+ASAP does _not_ define a structure. ASAP does _not_ assume that a peer knows any other peer before startup. ASAP does _not_ expect or require a stable layer 3 protocol as basis like IP and the world-wide Internet. ASAP is layer 3 protocol instead. ASAP peer try to establish a connections to any peer in it surrounding whenever possible (and granted). We call it a peer encounter. ASAP peers take messages from applications and keep it. They deliver those messages as soon as possible during an encounter. Peers have (semantic) routing features. 
 
+Those features can (and shall) be (re-)defined by ASAP applications. On app might find it useful to spread all messages to any peer available. Others might define a closed group of peers which route data. ASAP apps can be gossip chats but also high secure information systems.
 
-[TODO]
-I prefer the term **peer for peer (P4P)** systems to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P systems are (nearly always) Internet overlay networks. P2P systems have a pre-defined structure. Peer can join and leave but the structure remains. Peers have to know other peers and require the underlying Internet to function. 
+Application code defines ASAP peers’ behaviour and their reaction when encountering another peer. ASAP is a gossip protocol for ad-hoc networks without additional application code. The API and the semantic filter mechanisms allows implementing far more complex applications.
 
-ASAP peers are different. The can start without knowing other peers. Your application code describes what peer have to do during an encounter. Your code make a peer react. Your code is **for** the peer instead using an existing P2P network. ASAP peer do not simply reply **to** peers or offers services **to** peers. ASAP peer can show different reactions depending on the encountered peer. An ASAP peer reaction is created **for** this peer in this given context. It is more a **for** than a **to** - a **P4P system**.
-
+I prefer the term **peer for peer (P4P)** to describe ASAP applications in particular and decentralized ad-hoc based applications in general. P2P peers already know each other. Their behaviour is clearly defined. ASAP peer are adaptiv, context-aware. They not only transfer data peer **to** peer but perform actions: One peer **for** another.
 
 # Concepts
 

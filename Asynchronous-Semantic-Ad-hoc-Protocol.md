@@ -17,7 +17,7 @@ ASAP has some little similarities to [software agents](https://en.wikipedia.org/
 ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focus on ad-hoc communication and mobile networks, though. ASAP is not only a overlay network of an IP network.
 
 ## Peer-to-Peer
-ASAP is not a P2P protocol nor is it planned to understand ASAP applications as P2P systems. There are close similarities, though.
+ASAP is not a P2P protocol nor should an ASAP applications understood as P2P systems. 
 
 P2P systems have a well-defined structure. Peers can join and leave the system. Peers know at least one peer in the system. Nearly all P2P systems are IP overlay networks. P2P are meant to implement decentralized Internet application. Temporary loss of Internet access can usually be tolerated but not for a long time. Peers are joint together in a strict defined way to make up an overall system – the P2P system, e.g. a blockchain. Mobile P2P applications still rely on stable Internet access.
 

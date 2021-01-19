@@ -1,5 +1,4 @@
 * [Concepts (P4P versus P2P)](#concepts)
-# Concepts
 The most important element this library is the **ASAP Peer**. 
 
 Peers can meet. We call it an [encounter](../ASAP-Session). In technical terms: Both peers get a communication channel which can be based on Bluetooth, Wifi-direct, LoRa or I2P or whatsoever. A peer will run an ASAP session on this channel.

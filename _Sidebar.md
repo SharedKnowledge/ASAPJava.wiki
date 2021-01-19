@@ -1,5 +1,6 @@
-# Motivation
+# Introduction
 * [Why ASAP](./Home)
+* [Building Applications with ASAP](./Home)
 # ASAP - the protocol
 * [What is it](./WhatISASAP)
 # App Developer Guide

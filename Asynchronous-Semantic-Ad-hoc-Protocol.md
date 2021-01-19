@@ -19,7 +19,7 @@ ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focus o
 ## Peer-to-Peer / Peer-for-Peer
 ASAP is not a P2P protocol nor should an ASAP applications understood as P2P systems. 
 
-P2P systems have a well-defined structure. Peers can join and leave the system. Peers know at least one peer in the system. Nearly all P2P systems are IP overlay networks. P2P are meant to implement decentralized Internet application. Temporary loss of Internet access can usually be tolerated but not for a long time. Peers are joint together in a strict defined way to make up an overall system – the P2P system, e.g. a blockchain. Mobile P2P applications still rely on stable Internet access.
+P2P systems have a well-defined structure. Peers can join and leave the system. Peers know at least one peer in the system. Nearly all P2P systems are IP overlay networks. P2P are meant to implement decentralized Internet application. Temporary loss of Internet access can usually be tolerated but not for a long time. Peers are joint together in a strictly defined way to make up an overall system – the P2P system, e.g. a blockchain. Mobile P2P applications still rely on stable Internet access.
 
 ASAP does _not_ define a structure. ASAP does _not_ assume that a peer knows any other peer before startup. ASAP does _not_ expect or require a stable layer 3 protocol as basis like IP and the world-wide Internet. ASAP is layer 3 protocol instead. ASAP peer try to establish a connections to any peer in it surrounding whenever possible (and granted). We call it a peer encounter. ASAP peers take messages from applications and keep it. They deliver those messages as soon as possible during an encounter. Peers have (semantic) routing features. 
 

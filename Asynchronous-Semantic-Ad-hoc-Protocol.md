@@ -30,7 +30,7 @@ ASAP peers take messages from applications and keep it. They deliver those messa
 
 Those features can (and shall) be (re-)defined by ASAP applications. On app might find it useful to spread all messages to any peer available. Others might define a closed group of peers which route data. ASAP apps can be gossip chats but also high secure information systems.
 
-ASAP applications are no P2P applications. P2P peers already know each other. Their behaviour is clearly defined. ASAP peers are context-aware and adaptiv. They do not only transfer data peer **to** peer but perform actions: One peer **for** another. It is a **Peer-for-Peer (P4P)** system.
+ASAP applications are no P2P applications. P2P peers already know each other. Their behaviour is clearly defined. ASAP peers are context-aware and adaptiv. They do not only transfer data peer **to** peer but perform actions: One peer **for** another. I prefer to call it a **Peer-for-Peer (P4P)** system.
 
 # Working with this Library
 Our goal is providing a library that makes implementing ASAP applications as easy as possible. This [ASAPJava project](https://github.com/SharedKnowledge/ASAPJava/releases) comprises the protocol implementation and any relevant application logic. 

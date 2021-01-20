@@ -4,6 +4,8 @@ missing / re-write:
 * access Certificates and Keys
 * how to use Cryptoclasses in this lib
 * see [crypto package](http://sharksystem.net/asap/javadoc/net/sharksystem/crypto/package-summary.html)
+* there are changes in v0.6 and higher that have impact on parts of this documentation.
+* Point-to-point encryption fits better to behaviour management. 
 
 [/TODO]
 

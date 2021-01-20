@@ -1,3 +1,8 @@
+[TODO]missing: 
+* access Certificates and Keys
+* how to use Cryptoclasses in this lib
+* see [crypto package](http://sharksystem.net/asap/javadoc/net/sharksystem/crypto/package-summary.html)
+
 This library helps to encrypt / decrypt and sign and verify your data. It supports both, point-to-point-encryption and end-to-end-encryption. This is not a introduction to cryptography. 
 
 * [Point-to-point security](#point-to-point-security)

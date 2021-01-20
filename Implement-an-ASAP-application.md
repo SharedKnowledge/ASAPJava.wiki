@@ -91,7 +91,7 @@ public void asapMessagesReceived(ASAPMessages messages) throws IOException {
 
             // example: read time
             long time = dais.readLong();
-            // write peer name
+            // read peer name
             String otherPeer = dais.readUTF();
             // read your message content
             String message = dais.readUTF();

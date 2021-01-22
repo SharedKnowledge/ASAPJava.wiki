@@ -44,7 +44,7 @@ There is a little movie that explains in 10 minutes the [core concepts on a basi
 ## Application development
 You plan to implement an ASAP application. That’s great. You biggest challenge is not programming but of conceptual nature. What is a distributed peer-based application? It is software that runs on different entities / devices / _what-ever-you-want-to-call-it_ simultaneously. Let also call the sum of your hard- and software and that library a peer. It is **your application peer** that uses ASAP to exchange data. You are about implementing **your own P4P application**.
 
-The overall system is made up of a number your application peer who communicate. Here is the challenge: Any communication between peers must be broken down to asynchronous message exchange. 
+The overall system is made up of a number your mobile application peers which meet from time to time and exchange data. Here is the challenge: Any communication between peers must be broken down to asynchronous message exchange. 
 
 There is no server, no centralized data base, nothing of that sort. Any communication is message exchange. No exceptions. 
 

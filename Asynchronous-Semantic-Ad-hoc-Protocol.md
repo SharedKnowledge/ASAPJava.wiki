@@ -46,7 +46,7 @@ You plan to implement an ASAP application. That’s great. You biggest challenge
 
 The overall system is made up of a number your application peer who communicate. Here is the challenge: Any communication between peers must be broken down to asynchronous message exchange. 
 
-There is no server, no centralized data base, nothing of that kind. Any communication is message exchange. No exceptions. 
+There is no server, no centralized data base, nothing of that sort. Any communication is message exchange. No exceptions. 
 
 Implementing an ASAP application is very simple from that perspective and should follow those steps:
 

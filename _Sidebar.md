@@ -8,11 +8,12 @@
     * [Build Applications with ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#application-development)
     * [Platform support for ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#platform-support)
 # App Developer Guide
+* [ASAP Java Doc](http://sharksystem.net/asap/javadoc/index.html?net/sharksystem/asap)
 * [ASAP Peer and Message Exchange](./Implement-an-ASAP-application)
 * [Environment Changes](./EnvironmentChanges)
 * [Behaviour Management](./BehaviourManagement)
+## Cryptography
 * [Cryptography](./Cryptography)
-* [ASAP Java Doc](http://sharksystem.net/asap/javadoc/index.html?net/sharksystem/asap)
 # Examples
 * [ASAP projects](./asapProjects)
 

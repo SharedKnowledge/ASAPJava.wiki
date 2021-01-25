@@ -157,4 +157,4 @@ public class SharkCertificateComponentFactory implements SharkComponentFactory {
     }
 }
 ```
-An object is created but nothing is initialized. Initialization is requires an ASAPPeer and is made in ```void onStart(ASAPPeer)``` instead.
+An object is created but nothing is initialized. Initialization requires an ASAPPeer and is made in ```void onStart(ASAPPeer)``` instead.

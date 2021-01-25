@@ -141,7 +141,7 @@ public class SharkCertificateComponent implements SharkComponent, ASAPKeyStore, 
 ```
 Details of the algorithm in the ```onStart``` method are not relevant but one fact is: 
 
-The actual creation of this component is made in this ```onStart``` method and **not in the factory method**. Calling any method before the SharkPeer was started would produce a ```SharkStatusException ```, see line ```this.checkStatus();``` in ```getPublicKey```.  This pattern separates the creation of the component object from setting up its functions. This class follows the [Wrapper pattern](https://en.wikipedia.org/wiki/Adapter_pattern).
+The actual creation of this component is made in this ```onStart``` method and **not in the factory method**. Calling any method before the SharkPeer was started would produce a ```SharkStatusException ```, see line ```this.checkStatus();``` in ```getPublicKey```.  This pattern separates the creation of the component object from setting up its functions. This class follows the [Delegation pattern](https://en.wikipedia.org/wiki/Delegation_pattern).
 
 Here is the factory implementation:
 

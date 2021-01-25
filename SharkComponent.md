@@ -1,4 +1,8 @@
 * [Concepts](#what-is-to-be-coordinated)
+* [Shark Component](#shark-component)
+* [Shark Component Factory](#shark-component-factory)
+* [Setup Shark Peer](#setup-shark-peer)
+   * [Shark Peer startup](#shark-peer-startup)
 
 Your apps would most probably be helpful in other applications. We need components. We need a way to put them together and produce a nice application. 
 

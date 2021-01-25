@@ -15,7 +15,7 @@
 ## Cryptography
 * [Cryptography](./Cryptography)
 ## Shark Components
-* [Multiple ASAP App = Shark App](./SharkComponent)
+* [Shark App == Many ASAP Apps](./SharkComponent)
 # Examples
 ## ASAP Apps
 * [ASAP projects](./asapProjects)

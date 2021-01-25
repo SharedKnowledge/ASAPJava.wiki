@@ -1,8 +1,10 @@
+* [Concepts](#what-is-to-be-coordinated)
+
 Your apps would most probably be helpful in other applications. We need components. We need a way to put them together and produce a nice application. 
 
 That is what we call **Shark – Shared Knowledge**. It is a concept: Implement decentralized apps (based on ASAP) and make them interoperable.
 
-## What is to be coordinated?
+# What is to be coordinated?
 It is not even difficult. Each ASAP application uses an ASAPPeer to communicate with others. Applications can be distinguished by a format. Obviously: 
 
 1. _Different applications must not use the same format_. ASAP itself uses some internal format for management purposes. The must not be used either.
@@ -15,7 +17,7 @@ Those applications will share a single ASAPPeer. It must know all formats within
 
 3. _Setting up such an united applications is a two step process_: First, all components have to be initialized and have to announce their formats. Second, the ASAPPeer can be started.
 
-## Shark Component
+# Shark Component
 Your ASAP application has to become a SharkComponent to become a part of such a united ASAP Application – a Shark Application.
 
 Here is an example:
@@ -33,7 +35,7 @@ There must be a single interface (or class) that describes your ASAP application
 
 The ```@ASAPFormats``` annotation is mandatory. All supported format must be declared with the ```formats``` parameter. That's it. You have successfully declared your ASAP application as Shark Component. Other example(s): [CertificateExchange](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)
 
-## Shark Component Factory
+# Shark Component Factory
 Who could better describe the creation of your application then you? You do not want to explain other how to do this? Even if you would: Would you like to read lengthy explanations of others? I do not think so.
 
 Fortunately, there is design pattern for that: [Factory pattern](https://en.wikipedia.org/wiki/Factory_method_pattern). You provide code that sets up your applications. That code is in a factory object.
@@ -49,7 +51,7 @@ public class YourComponentFactory implements SharkComponentFactory {
 }
 ```
 
-## Setup Shark Peer
+# Setup Shark Peer
 Finally, we need to explain how to set up a united application. The [SharkPeer](http://sharksystem.net/asap/javadoc/net/sharksystem/SharkPeer.html) represents this unification. It represents the collection of more than one ASAP application. There is one implementation of this interface now: 
 [SharkPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/SharkPeerFS.html).
 
@@ -96,7 +98,7 @@ public class YourComponentFactory implements SharkComponentFactory {
 
 3. Note: Components can only be added and removed until the Shark peer is started
 
-### Shark Peer startup
+## Shark Peer startup
 The startup process it very simple: An ASAPPeer is created with the collection of all supported formats. Each component is informed about this action: The ```void onStart(ASAPPeer peer)``` is called. You component, your ASAP application has access to the ASAPPeer and can act as usual. This is the second a preferred way to access peer parameter, like peer name.
 
 The following code is from the [ASAP Certificate project](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)

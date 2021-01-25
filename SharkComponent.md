@@ -103,7 +103,7 @@ public class YourComponentFactory implements SharkComponentFactory {
 3. Note: Components can only be added and removed until the Shark peer is started
 
 ## Shark Peer startup
-The startup process it very simple: An ASAPPeer is created with the collection of all supported formats. Each component is informed about this action: The ```void onStart(ASAPPeer peer)``` is called. You component, your ASAP application has access to the ASAPPeer and can act as usual. This is the second a preferred way to access peer parameter, like peer name.
+The startup process it very simple: An ASAPPeer is created with the collection of all supported formats. Each component is informed about this action: The ```void onStart(ASAPPeer peer)``` is called. Your component, your ASAP application has got access to the ASAPPeer object and can act as usual. This is the second and preferred way to get access to peer parameters, like its name.
 
 The following code is from the [ASAP Certificate project](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)
 
@@ -139,6 +139,22 @@ public class SharkCertificateComponent implements SharkComponent, ASAPKeyStore, 
     ...
 }
 ```
-Details of the constrution are not relevant but one fact is: The actual creation of this component is in the ```onStart``` method. Calling another method would create a ```SharkStatusException ``` before Shark Peer was started, see line ```this.checkStatus();``` in ```getPublicKey```. This pattern is helpful if component setup requires information from the ASAPPeer.
+Details of the algorithm in the ```onStart``` method are not relevant but one fact is: 
 
-This pattern separates the creation of the component object from setting up its functions. This class follows the [Wrapper pattern](https://en.wikipedia.org/wiki/Adapter_pattern).
+The actual creation of this component is made in this ```onStart``` method and **not in the factory method**. Calling any method before the SharkPeer was started would produce a ```SharkStatusException ```, see line ```this.checkStatus();``` in ```getPublicKey```.  This pattern separates the creation of the component object from setting up its functions. This class follows the [Wrapper pattern](https://en.wikipedia.org/wiki/Adapter_pattern).
+
+Here is the factory implementation:
+
+```java
+public class SharkCertificateComponentFactory implements SharkComponentFactory {
+    private SharkCertificateComponent instance = null;
+    @Override
+    public SharkComponent getComponent() {
+        if(this.instance == null) {
+            this.instance = new SharkCertificateComponent();
+        }
+        return this.instance;
+    }
+}
+```
+An object is created but nothing is initialized. Initialization is requires an ASAPPeer and is made in ```void onStart(ASAPPeer)``` instead.

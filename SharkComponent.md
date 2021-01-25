@@ -34,7 +34,7 @@ public class YourComponent implements SharkComponent, YourFacade {
 }
 ```
 
-There must be a single interface (or class) that describes your ASAP application. All methods must be summed up within a single interface (```YourFacade``` in the example above). [Facade](https://en.wikipedia.org/wiki/Facade_pattern) a common design pattern.
+There must be a single interface (or class) that describes your ASAP application (```YourComponent```). It must implement ```SharkComponent``` but also offer all methods of your application (symbolized by ```YourFacade```. There could be more). In general, it is good idea to follow the [Facade Pattern](https://en.wikipedia.org/wiki/Facade_pattern) when sharing a software component.
 
 The ```@ASAPFormats``` annotation is mandatory. All supported formats must be declared with the ```formats``` parameter. That's it. You have successfully declared your ASAP application as Shark Component. Other example(s): [CertificateExchange](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)
 

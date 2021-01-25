@@ -135,7 +135,7 @@ public class SharkCertificateComponent implements SharkComponent, ASAPKeyStore, 
     @Override
     public PublicKey getPublicKey(CharSequence charSequence) throws ASAPSecurityException {
         this.checkStatus(); // it would produce an exception if called before the Shark Peer was started
-        return this.asapPKIStorage.getPublicKey(charSequence);
+        return this.asapPKIStorage.getPublicKey(charSequence); // delegate call
     }
     ...
 }

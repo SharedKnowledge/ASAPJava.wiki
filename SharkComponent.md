@@ -77,4 +77,24 @@ sharkPeer.addComponent(factory, YourComponent.class);
 sPeer.start();
 ```
 
+SharkPeerFS works with ASAPPeerFS. It requires a peer name and folder name to keep data. Components can be added. Users of your application should only need to read and understand your ```YourFacade``` and must be able to create a factory object of yours ```YourComponentFactory```.
 
+1. Note: Your application cannot choose peer name and rootfolder by itself any longer. Those parameters are defined by the user of your application. If you need them: There are two ways to get them.
+
+Here is the first way – not the preferred one, though: Define you factory constructor in that way, like
+
+```java
+public class YourComponentFactory implements SharkComponentFactory {
+    YourComponentFactory(CharSequence peerName, CharSequence folder) {
+        // keep it
+    }
+     ...
+}
+```
+
+2. Note: Components which are required from others could and should be parameter of the factory as illustrated with ```DependendComponentFactory```.
+
+3. Note: Components can only be added and removed until the Shark peer is started
+
+### Shark Peer startup
+The startup process it very simple: An ASAPPeer is created with the collection of all supported formats. Each component is informed about this action: The ```void onStart(ASAPPeer peer)``` is called. You component, your ASAP application has access to the ASAPPeer and can act as usual. This is the second a preferred way to access peer parameter, like peer name.

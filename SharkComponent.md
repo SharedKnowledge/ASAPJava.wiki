@@ -48,3 +48,33 @@ public class YourComponentFactory implements SharkComponentFactory {
     }
 }
 ```
+
+## Setup Shark Peer
+Finally, we need to explain how to set up a united application. The [SharkPeer](http://sharksystem.net/asap/javadoc/net/sharksystem/SharkPeer.html) represents this unification. It represents the collection of more than one ASAP application. There is one implementation of this interface now: 
+[SharkPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/SharkPeerFS.html).
+
+```java
+static final CharSequence ALICE = "Alice";
+static final CharSequence ROOTFOLDER = "sharkComponent";
+static final CharSequence ALICE_ROOTFOLDER = ROOTFOLDER + "/" + ALICE;
+...
+SharkPeerFS sharkPeer = new SharkPeerFS(ALICE, ALICE_ROOTFOLDER);
+
+// add another application
+AnotherComponentFactory factory = new AnotherComponentFactory();
+sharkPeer.addComponent(factory, AnotherComponent.class);
+
+// add your application
+YourComponentFactory factory = new YourComponentFactory();
+sharkPeer.addComponent(factory, YourComponent.class);
+
+// add an additional one with dependencies
+AnotherComponent requiredComponent = sharkPeer.getComponent(AnotherComponent.class);
+DependendComponentFactory factory = new DependendComponentFactory(requiredComponent);
+sharkPeer.addComponent(factory, YourComponent.class);
+
+// launch Shark peer
+sPeer.start();
+```
+
+

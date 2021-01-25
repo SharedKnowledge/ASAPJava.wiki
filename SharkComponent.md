@@ -133,4 +133,6 @@ public class SharkCertificateComponent implements SharkComponent, ASAPKeyStore, 
     ...
 }
 ```
-Details of the constrution are not relevant but one fact is: The actual creation of this component is in the ```onStart``` start method. Any attempt of calling another method before Shark Peer was started would create a ```SharkStatusException ```, see line ```this.checkStatus();``` in ```getPublicKey```. This pattern is helpful if component setup requires information from the ASAPPeer.
+Details of the constrution are not relevant but one fact is: The actual creation of this component is in the ```onStart``` method. Calling another method would create a ```SharkStatusException ``` before Shark Peer was started, see line ```this.checkStatus();``` in ```getPublicKey```. This pattern is helpful if component setup requires information from the ASAPPeer.
+
+This pattern separates the creation of the component object from setting up its functions. This class follows the [Wrapper pattern](https://en.wikipedia.org/wiki/Adapter_pattern).

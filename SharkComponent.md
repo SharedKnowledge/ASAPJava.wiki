@@ -10,7 +10,7 @@ That is what we call **Shark – Shared Knowledge**. It is a concept: Implement 
 # What is to be coordinated?
 It is not even difficult. Each ASAP application uses an ASAPPeer to communicate with others. Applications can be distinguished by a format. Obviously: 
 
-1. _Different applications must not use the same format_. ASAP itself uses some internal format for management purposes. The must not be used either.
+1. _Different applications must not use the same format_. ASAP itself uses some formats for internal management purposes. They must not be used either.
 
 Applications might have dependencies. There is for instance an ASAP application that manages certificates. It is strongly recommended to use it instead implementing your own. This application must be initialized before an application that uses it.
 

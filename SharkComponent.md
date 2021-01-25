@@ -37,10 +37,10 @@ public class YourComponent implements SharkComponent, YourFacade {
 
 There must be a single interface (or class) that describes your ASAP application. All methods must be summed up within a single interface (```YourFacade``` in the example above). [Facade](https://en.wikipedia.org/wiki/Facade_pattern) a common design pattern.
 
-The ```@ASAPFormats``` annotation is mandatory. All supported format must be declared with the ```formats``` parameter. That's it. You have successfully declared your ASAP application as Shark Component. Other example(s): [CertificateExchange](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)
+The ```@ASAPFormats``` annotation is mandatory. All supported formats must be declared with the ```formats``` parameter. That's it. You have successfully declared your ASAP application as Shark Component. Other example(s): [CertificateExchange](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)
 
 # Shark Component Factory
-Who could better describe the creation of your application then you? You do not want to explain other how to do this? Even if you would: Would you like to read lengthy explanations of others? I do not think so.
+Who could better describe the creation of your application then you? You do not want to explain others how to do this? Even if you would: Would you like to read lengthy explanations of others? I do not think so.
 
 Fortunately, there is design pattern for that: [Factory pattern](https://en.wikipedia.org/wiki/Factory_method_pattern). You provide code that sets up your applications. That code is in a factory object.
 

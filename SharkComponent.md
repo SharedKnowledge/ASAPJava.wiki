@@ -102,11 +102,12 @@ public class YourComponentFactory implements SharkComponentFactory {
 3. Note: Components can only be added and removed until the Shark peer is started
 
 ## Shark Peer startup
-The startup process it very simple: An ASAPPeer is created with the collection of all supported formats. Each component is informed about this action: The ```void onStart(ASAPPeer peer)``` is called. Your component, your ASAP application has got access to the ASAPPeer object and can act as usual. This is the second and preferred way to get access to peer parameters like its name.
+The startup process is very simple: An ASAPPeer is created with the collection of all supported formats. Each component is informed about this action: The ```void onStart(ASAPPeer peer)``` is called. Your component, your ASAP application has got access to the ASAPPeer object and can act as usual. This is the second and preferred way to get access to peer parameters like its name.
 
 The following code is from the [ASAP Certificate project](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)
 
 ```java
+@ASAPFormats(formats = {ASAPCertificateStore.CREDENTIAL_APP_NAME, ASAPCertificateStorage.CERTIFICATE_APP_NAME})
 public class SharkCertificateComponent implements SharkComponent, ASAPKeyStore, ASAPCertificateStore {
     private FullAsapPKIStorage asapPKIStorage = null;
 

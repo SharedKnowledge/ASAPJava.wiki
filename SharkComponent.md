@@ -4,9 +4,8 @@
 * [Setup Shark Peer](#setup-shark-peer)
    * [Shark Peer startup](#shark-peer-startup)
 
-Your apps would most probably be helpful in other applications. We need components. We need a way to put them together and produce a nice application. 
-
-That is what we call **Shark – Shared Knowledge**. It is a concept: Implement decentralized apps (based on ASAP) and make them interoperable.
+Your apps would most probably be helpful in other applications. We need components. We need a way to put them together.
+That is what we call **Shark – Shared Knowledge**. It is a concept: Implement decentralized apps (based on ASAP) and make them work together.
 
 # What is to be coordinated?
 It is not even difficult. Each ASAP application uses an ASAPPeer to communicate with others. Applications can be distinguished by a format. Obviously: 
@@ -80,12 +79,12 @@ DependendComponentFactory factory = new DependendComponentFactory(requiredCompon
 sharkPeer.addComponent(factory, YourComponent.class);
 
 // launch Shark peer
-sPeer.start();
+sharkPeer.start();
 ```
 
-SharkPeerFS works with ASAPPeerFS. It requires a peer name and folder name to keep data. Components can be added. Users of your application should only need to read and understand your ```YourFacade``` and must be able to create a factory object of yours ```YourComponentFactory```.
+SharkPeerFS works with ASAPPeerFS. It requires a peer name and folder name to keep data. Components can be added. Users of your application should only need to read and understand your ```YourFacade``` and must be able to create a factory object of yours (```YourComponentFactory```).
 
-1. Note: Your application cannot choose peer name and rootfolder by itself any longer. Those parameters are defined by the user of your application. If you need them: There are two ways to get them.
+1. Note: Your application cannot choose peer name and rootfolder by itself any longer. Those parameters are defined with SharkPeer creation. If you need them: There are two ways to get them.
 
 Here is the first way – not the preferred one, though: Define you factory constructor in that way, like
 
@@ -103,7 +102,7 @@ public class YourComponentFactory implements SharkComponentFactory {
 3. Note: Components can only be added and removed until the Shark peer is started
 
 ## Shark Peer startup
-The startup process it very simple: An ASAPPeer is created with the collection of all supported formats. Each component is informed about this action: The ```void onStart(ASAPPeer peer)``` is called. Your component, your ASAP application has got access to the ASAPPeer object and can act as usual. This is the second and preferred way to get access to peer parameters, like its name.
+The startup process it very simple: An ASAPPeer is created with the collection of all supported formats. Each component is informed about this action: The ```void onStart(ASAPPeer peer)``` is called. Your component, your ASAP application has got access to the ASAPPeer object and can act as usual. This is the second and preferred way to get access to peer parameters like its name.
 
 The following code is from the [ASAP Certificate project](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)
 
@@ -142,7 +141,7 @@ public class SharkCertificateComponent implements SharkComponent, ASAPKeyStore, 
 ```
 Details of the algorithm in the ```onStart``` method are not relevant but one fact is: 
 
-The actual creation of this component is made in this ```onStart``` method and **not in the factory method**. Calling any method before the SharkPeer was started would produce a ```SharkStatusException ```, see line ```this.checkStatus();``` in ```getPublicKey```.  This pattern separates the creation of the component object from setting up its functions. This class also follows the [Delegation pattern](https://en.wikipedia.org/wiki/Delegation_pattern).
+The actual creation of this component is made in the ```onStart``` method and **not in the factory method**. Calling any method before the SharkPeer was started would produce a ```SharkStatusException ```, see line ```this.checkStatus();``` in ```getPublicKey```.  This pattern separates the creation of the component object from setting up its functions. This class also follows the [Delegation pattern](https://en.wikipedia.org/wiki/Delegation_pattern).
 
 Here is the factory implementation:
 

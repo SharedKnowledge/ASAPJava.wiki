@@ -98,3 +98,39 @@ public class YourComponentFactory implements SharkComponentFactory {
 
 ### Shark Peer startup
 The startup process it very simple: An ASAPPeer is created with the collection of all supported formats. Each component is informed about this action: The ```void onStart(ASAPPeer peer)``` is called. You component, your ASAP application has access to the ASAPPeer and can act as usual. This is the second a preferred way to access peer parameter, like peer name.
+
+The following code is from the [ASAP Certificate project](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)
+
+```java
+public class SharkCertificateComponent implements SharkComponent, ASAPKeyStore, ASAPCertificateStore {
+    private FullAsapPKIStorage asapPKIStorage = null;
+    @Override
+    public void onStart(ASAPPeer asapPeer) throws SharkException {
+        try {
+            ASAPStorage asapStorage = asapPeer.getASAPStorage(asapPeer.getPeerName());
+            ASAPCertificateStorage asapAliceCertificateStorage =
+                new ASAPAbstractCertificateStore(asapStorage, asapPeer.getPeerName(), asapPeer.getPeerName());
+            InMemoASAPKeyStore inMemoASAPKeyStore = new InMemoASAPKeyStore(asapPeer.getPeerName());
+            this.asapPKIStorage = new FullAsapPKIStorage(asapAliceCertificateStorage, inMemoASAPKeyStore);
+        } catch (IOException | ASAPException e) {
+            throw new SharkException(e);
+        }
+    }
+    …
+
+    private void checkStatus() throws SharkStatusException {
+        if(this.asapPKIStorage == null) {
+            throw new SharkStatusException("ASAP peer not started component not yet initialized");
+        }
+    }
+
+    // just an example of a interface implementation
+    @Override
+    public PublicKey getPublicKey(CharSequence charSequence) throws ASAPSecurityException {
+        this.checkStatus(); // it would produce an exception if called before the Shark Peer was started
+        return this.asapPKIStorage.getPublicKey(charSequence);
+    }
+    ...
+}
+```
+Details of the constrution are not relevant but one fact is: The actual creation of this component is in the ```onStart``` start method. Any attempt of calling another method before Shark Peer was started would create a ```SharkStatusException ```, see line ```this.checkStatus();``` in ```getPublicKey```. This pattern is helpful if component setup requires information from the ASAPPeer.

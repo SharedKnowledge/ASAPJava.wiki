@@ -1,0 +1,34 @@
+Your apps would most probably be helpful in other applications. We need components. We need a way to put them together and produce a nice application. 
+
+That is what we call **Shark – Shared Knowledge**. It is a concept: Implement decentralized apps (based on ASAP) and make them interoperable.
+
+## What is to be coordinated?
+It is not even difficult. Each ASAP application uses an ASAPPeer to communicate with others. Applications can be distinguished by a format. Obviously: 
+
+1. _Different applications must not use the same format_. ASAP itself uses some internal format for management purposes. The must not be used either.
+
+Applications might have dependencies. There is for instance an ASAP application that manages certificates. It is strongly recommended to use it instead implementing your own. This application must be initialized before an application that uses it.
+
+2. _Applications must be initialized / created in a well-defined order_. There must be a way to get a reference to applications we want to use in our own.
+
+Those applications will share a single ASAPPeer. It must know all formats within that larger application before it is started. There is no way around: 
+
+3. _Setting up such an united applications is a two step process_: First, all components have to be initialized and have to announce their formats. Second, the ASAPPeer can be started.
+
+## Shark Component
+Your ASAP application has to become a SharkComponent to become a part of such a united ASAP Application – a Shark Application.
+
+Here is an example:
+
+```java
+@ASAPFormats(formats = {YourComponent.FORMAT_A, YourComponent.FORMAT_B})
+public class YourComponent implements SharkComponent, YourFacade {
+    public static final String FORMAT_A = "myApp://formatA";
+    public static final String FORMAT_B = "myApp://formatB";
+    ...
+}
+```
+
+There must be a single interface (or class) that describes your ASAP application. All methods must be summed up within a single interface (```YourFacade``` in the example above). [Facade](https://en.wikipedia.org/wiki/Facade_pattern) a common design pattern.
+
+The ```@ASAPFormats``` annotation is mandatory

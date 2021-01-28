@@ -4,7 +4,7 @@ There is not need for ASAP application to access those storages at all. On the c
 
 Nevertheless, messages are stored. And sometimes it might be easier or requires less resource to just access those messages instead of keeping a copy in an application specific database. We cannot make that decision but provide a documentation. The general concept of ASAP message storing is explained. Some specifics and deeper insights into the API come later. 
 
-[Application can send and receive messages with the ASAPPeer interface](.Implement-an-ASAP-application#send-a-message). A message is sent with a specific [format](./Implement-an-ASAP-application#message-structure#message-structure).
+[Application can send and receive messages with the ASAPPeer interface](./Implement-an-ASAP-application#send-a-message). A message is sent with a specific [format](./Implement-an-ASAP-application#message-structure#message-structure).
 
 There is an ASAPStorage for each format. An ASAPStorage keeps all messages of an ASAP application. It can be seen as an in- and outbox in an e-mail system. 
 

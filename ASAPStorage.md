@@ -48,10 +48,22 @@ while(messages.hasNext()) {
     // do something useful
 }
 ```
+# Era counting
+Each storage has its own era. There is no peer wide era. An era is only incremented if a message was added _and_ peers are encountered.
+As more an application produces message as faster grows the era. 
+
+Era is of type Integer. The initial era is zero. It grows until it reaches the maximum value that can be represented with an integer. The next era ist zero again. Yes, message are removed after a while when an era comes back. This will usually take quite a while.
+
+You do not have to bother with era arithmetic, though. If you have the need to calculate a previous or following era use the appropriate method:
+
+```java
+int era = asapStorage.getEra(); // current era
+int previousEra = asapStorage.getPreviousEra(era);
+int nextEra = asapStorage.getNextEra(era);
+int oldestEra = asapStorage.getOldestEra(); // era of the oldest chunk in this storage
+```
+
 # ASAPChannel
 
-
 # Incoming Messages
-
-# Era counting
 

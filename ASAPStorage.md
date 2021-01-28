@@ -50,7 +50,7 @@ while(messages.hasNext()) {
 ```
 # Era counting
 Each storage has its own era. There is no peer wide era. An era is only incremented if a message was added _and_ peers are encountered.
-As more an application produces message as faster grows the era. 
+As more messages an application produces message as faster grows the era. 
 
 Era is of type Integer. The initial era is zero. It grows until it reaches the maximum value that can be represented with an integer. The next era ist zero again. Yes, message are removed after a while when an era comes back. This will usually take quite a while.
 

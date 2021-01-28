@@ -31,5 +31,7 @@ ASAPPeer asapPeer = ..; // got an object reference from somewhere else
 ASAPStorage  asapStorage = asapPeer.getASAPStorage(FORMAT);
 ASAPChunkStorage chunkStorage = asapStorage.getChunkStorage();
 ```
+There is one other thing to understand before we get access to our message again: It is the **era**.
 
+Each ASAPStorage has got an era. It is initialized with zero. The era can be changed whenever _a) the peer encounters another one or loses a connection_. The era is changed if _b) also at least one new message was added to this storage_ by calling [yourPeer.sendMessage()](sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html).
 

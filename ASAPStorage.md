@@ -72,6 +72,8 @@ Iterator<byte[]> messages = channel.getMessages();
 ```
 A channel object provides e.g an interator of message not only from one chunk but from all chunks in the right order.
 
+[TODO: recipients and extraData]
+
 # Incoming Messages
 Message can be retrieved during a peer encounter. Those message are kept in an incoming storage.
 

@@ -75,4 +75,9 @@ A channel object provides e.g an interator of message not only from one chunk bu
 # Incoming Messages
 Message can be retrieved during a peer encounter. Those message are kept in an incoming storage.
 
-
+```java
+// get a (maybe empty) list of all peers we received message from
+List<CharSequence> sender = asapStorage.getSender();
+// get storage that contains message of this application from "Alice"
+ASAPStorage aliceIncomingStorage = asapStorage.getExistingIncomingStorage("Alice");
+```

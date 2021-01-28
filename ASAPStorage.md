@@ -64,6 +64,15 @@ int oldestEra = asapStorage.getOldestEra(); // era of the oldest chunk in this s
 ```
 
 # ASAPChannel
+Message are seen as a more or less constant flow. Message with the same URI are kept in same chunk until era changes. There are a number of algorithms which do not care about era but a list of message in their original order. That feature is provided by [ASAPChannel](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPChannel.html).
+
+```java
+ASAPChannel channel = asapStorage.getChannel(MESSAGE_URI); // current era
+Iterator<byte[]> messages = channel.getMessages();
+```
+A channel object provides e.g an interator of message not only from one chunk but from all chunks in the right order.
 
 # Incoming Messages
+Message can be retrieved during a peer encounter. Those message are kept in an incoming storage.
+
 

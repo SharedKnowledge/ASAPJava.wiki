@@ -1,4 +1,4 @@
-Each ASAP application keeps its data in an [ASAPStorage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPStorage.html).
+Each ASAP application keeps its data in an [ASAPStorage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPStorage.html). There are as many ASAPStorage in a peer as applications.
 
 There is not need for ASAP application to access those storages at all. On the contrary, it is a really good idea to build an ASAP application that uses this library only as it was planned to be: a message routing protocol.
 

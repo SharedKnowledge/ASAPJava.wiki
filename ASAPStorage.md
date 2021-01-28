@@ -9,7 +9,7 @@ Nevertheless, messages are stored. And sometimes it might be easier or requires 
 There is an ASAPStorage for each format. An ASAPStorage keeps all messages of an ASAP application. It can be seen as an in- and outbox in an e-mail system. 
 
 Each [ASAPStorage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPStorage.html) has got an 
-[ASAPChunkStorage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPChunkStorage.html) which holds a number of [ASAPChunk](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPChunk.html)s. A chunk is a collection of ASAP message with the same uri. There are at least as many different chunks different uris in our application. This code snippet is from was used to explain [how to send a message(./Implement-an-ASAP-application#send-a-message).
+[ASAPChunkStorage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPChunkStorage.html) which holds a number of [ASAPChunk](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPChunk.html)s. A chunk is a collection of ASAP message with the same uri. There are at least as many different chunks different uris in our application. This code snippet is from was used to explain [how to send a message](./Implement-an-ASAP-application#send-a-message).
 
 ```java
 public static final String FORMAT = "application/x-YOUR_APP_FORMAT";

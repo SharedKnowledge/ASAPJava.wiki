@@ -36,9 +36,16 @@ There is one other thing to understand before we get access to our message again
 Each ASAPStorage has got an era. It is initialized with zero. The era can be changed whenever _a) the peer encounters another one or loses a connection_. The era is changed if _b) also at least one new message was added to this storage_ by calling [yourPeer.sendASAPMessage()](sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html).
 
 We have anything we need to find our message in the storage:
+
 ```java
 int era = asapStorage.getEra(); // current era
 ASAPChunk asapChunk = chunkStorage.getChunk(MESSAGE_URI, era);
-
+int numberMsg = asapChunk.getNumberMessage(); // how many are there?
+// get messages
+Iterator<byte[]> messages = asapChunk.getMessages();
+while(messages.hasNext()) {
+    byte[] message = messages.next();
+    // do something useful
+}
 ```
 

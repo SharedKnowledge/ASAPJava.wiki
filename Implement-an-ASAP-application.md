@@ -79,7 +79,7 @@ public void asapMessagesReceived(ASAPMessages messages) throws IOException {
     CharSequence uri = messages.getURI();
 
     // get message iterator
-    Iterator<byte[]> msgIter = message.getMessages();
+    Iterator<byte[]> msgIter = messages.getMessages();
 
     switch(uri) {
     case MESSAGE_URI: // do whatever necessary for this message type

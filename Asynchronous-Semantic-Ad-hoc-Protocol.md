@@ -20,6 +20,8 @@ ASAP has some little similarities to [software agents](https://en.wikipedia.org/
 ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focus on decentralized communication but in mobile ad-hoc networks. ASAP is not an overlay network of an IP network. It has less requirements.
 
 ## Peer-to-Peer / Peer-for-Peer
+This section becomes somewhat philosophical. It can be ignored without harm. It would not harm to read it either :)
+
 ASAP is not a P2P protocol nor should an ASAP applications understood as P2P systems. 
 
 P2P systems have a well-defined structure. Peers can join and leave the system. Peers know at least one peer in the system. Nearly all P2P systems are IP overlay networks. P2P are meant to implement decentralized Internet application. Temporary loss of Internet access can usually be tolerated but not for a long time. Peers are joint together in a strictly defined way to make up an overall system – the P2P system, e.g. a blockchain. Mobile P2P applications still rely on stable Internet access.
@@ -28,7 +30,7 @@ ASAP does _not_ define a structure. ASAP does _not_ assume that a peer knows any
 
 ASAP peers take messages from applications and keep it. They deliver those messages as soon as possible. Peers can route messages based on  semantic routing descriptions. That semantic routing can be a powerful feature but also fully ignored - depending on application requirements.
 
-Those features can (and shall) be (re-)defined by ASAP applications. On app might find it useful to spread all messages to any peer available. Others might define a closed group of peers which route data. ASAP apps can be gossip chats but also high secure information systems.
+Those features can (and shall) be (re-)defined by ASAP applications. One app might find it useful to spread all messages to any peer available. Others might define a closed group of peers which route data. ASAP apps can be gossip chats but also high secure information systems.
 
 ASAP applications are no P2P applications. P2P peers already know each other. Their behaviour is clearly defined. ASAP peers are context-aware and adaptiv. They do not only transfer data peer **to** peer but perform actions: One peer **for** another. I prefer to call it a **Peer-for-Peer (P4P)** system.
 

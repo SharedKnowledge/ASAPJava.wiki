@@ -9,9 +9,24 @@ The later is simple: A server has data and runs algorithms on it. Clients access
 Make yourself familiar with: [What is ASAP](./WhatIsASAP) and read [section ASAP Peer](./Implement-an-ASAP-application#asap-peer). Come back here when your are done.
 
 ### Step 1.2 - use cases
-Welcome back. ASAP apps are solely based on a series of message exchanges. 
+Welcome back. A core element of your ASAP application will be an ASAP peer. Most applications have to deal with two general incidents: 
 
-### Step 1.3 - interface and data structures
+1) App users interact with your application.
+2) You application (with a ASAP peer in it) encounters another one.
+
+That is the most essential difference between centralized and decentralized applications. A user interaction in the former on client side usually triggers an immediate action on server side which often leads to an action on another client. 
+
+Let’s assume a centralized messenger app: User Alice types something in her app (client side). A send action would deliver data to the central server. Applications logic runs on server side which could inform other client application. Another client side could retrieve data from server and present it to its user, e.g. Bob. 
+
+A decentralized messenger is (slightly) different: User Alice would also type something in her app. No difference. This app would store those data locally, though. That is different. Data exchange is made during a peer encounter. (This can be in ad-hoc networks. An encounter can also happen via Internet, see e.g. ASAPHub. ASAP applications are not more slowly be design! The are free to chose their infrastructure by design, though – a slow or fast one).
+
+Here is what you have to do:
+
+**Describe use cases**: What are users meant to do with you applications? The essential use cases will come to you immediately. Write them down. Think briefly about it but do not over- engineer this step. You will miss some use cases most probably. You come back later to this point. No harm done. We are still designing the application.
+
+### Step 1.3 - programmers interface
+2) Derive a set of methods which have to offered by your application to users. (like sendMessage(String message) for a broadcast messenger app.)
+
 
 ### Step 1.4 - protocol
 Designing an ASAP app is designing a protocol – your protocol. A protocol is made up of a few elements: 

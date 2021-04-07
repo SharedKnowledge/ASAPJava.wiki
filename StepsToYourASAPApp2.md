@@ -6,9 +6,10 @@ It might look a bit outlandish first. It will be very simple in retrospect, thou
 
 Most algorithms will very very small and require just a few lines of code. Also promised. Take you time in this step. You have it.
 
-* [2.1 - use cases](#step-11---use-cases)https://github.com/SharedKnowledge/ASAPJava/wiki/StepsToYourASAPApp2#21
-* [2.2 - programmers interface](#step-12---programmers-interface)
-* [2.3 - data structures](#step-13---data-structures)
+* [2.1 - use cases](#21-become-familiar-with-asap)
+* [2.2 - programmers interface](#22-get-a-big-picture)
+* [2.3 - User actions](#23-describe-api-algorithms)
+* [2.4 - Receive Messages](#24-describe-received-messages-algorithms)
 * [Results](#results)
 
 ### 2.1 Become familiar with ASAP

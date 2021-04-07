@@ -52,9 +52,20 @@ It would be no surprise if you would change your API in the process. Do it. You 
 But as always: No over-engineering. Stop it if your thoughts start circling. Start the next step and become more specific. You can come back here anytime. Most will which is ok and normal.
 
 [TODO]
-### 2.3 Describe API Algorithms
+### 2.3 How man ASAP applications - choose a format
+We are going to become more specific now. You can also start implementing algorithms.  Even in technical terms you start an implementation of your API. You are, of course familiar with concepts like facade and delegate and we do not discuss those software engineering things here but only ASAP specifics.
 
-### 2.4 Describe Received Messages Algorithms
+Now, go through your API and decide for any method: Requires any call of this method a data transfer to another peer? Games have often an initialization phase. Play stones are set up. In chess, there is no communication required because the initial setup is clearly defined. It is the same with games like battleship – the initial setup has to remain a secret to the other party. 
+
+Thanks to the previous steps, you have a fairly good idea what method call results in sending an ASAP message. Some questions remain. The most crucial on is: **How many applications are you about to build**.
+
+You might answer: One of course. What a stupid question. Maybe it is but not in any case. 
+
+A messenger application has often two facets: Message exchange but also exchange of contact information. Both parts are clearly separated and have different goals: One is to learn about people and addresses. The other exchanges messages. I looks like two different ASAP apps with different format which run together in your application.
+
+### 2.4 Describe API Algorithms
+
+### 2.5 Describe Received Messages Algorithms
 
 ## Results
 You have produced an API that will allow you to implement a user interface. You also have a clear understanding how you could (de-) serialize data which come a go through your API.

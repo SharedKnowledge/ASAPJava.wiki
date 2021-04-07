@@ -6,15 +6,15 @@ It might look a bit outlandish first. It will be very simple in retrospect, thou
 
 Most algorithms will very very small and require just a few lines of code. Also promised. Take you time in this step. You have it.
 
-* [2.1 - use cases](#step-11---use-cases)
+* [2.1 - use cases](#step-11---use-cases)https://github.com/SharedKnowledge/ASAPJava/wiki/StepsToYourASAPApp2#21
 * [2.2 - programmers interface](#step-12---programmers-interface)
 * [2.3 - data structures](#step-13---data-structures)
 * [Results](#results)
 
-### 2.1 
+### 2.1 Become familiar with ASAP
 First step: Make yourself familiar with if you have not yet: [What is ASAP](./WhatIsASAP) and read [section ASAP Peer](./Implement-an-ASAP-application#asap-peer). Go ahead with 2.2 afterwards.
 
-### 2.2 
+### 2.2 Get a big picture
 Welcome back. A core element of your ASAP application will be an ASAP peer. Most applications have to deal with two general incidents: 
 
 1. App users interact with your application.
@@ -43,6 +43,9 @@ The other set has to deal with received messages. How can you extract you applic
 Make a sketch, get the big picture. That is the task of this step. The algorithms have to be described in detail in the next steps.
 
 [TODO]
+### 2.3 Describe API Algorithms
+
+### 2.4 Describe Received Messages Algorithms
 
 ## Results
 You have produced an API that will allow you to implement a user interface. You also have a clear understanding how you could (de-) serialize data which come a go through your API.

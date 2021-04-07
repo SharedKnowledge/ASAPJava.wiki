@@ -41,7 +41,11 @@ There are two sets of algorithms: One has to deal with user interactions on your
 
 The other set has to deal with received messages. How can you extract you application data from messages? Are messages to be re-sent to other peers? 
 
-Make a sketch, get the big picture. That is the task of this step. The algorithms have to be described in detail in the next steps.
+**Make a sketch, get the big picture.** That is the task of this step. The algorithms have to be described in detail in the next steps.
+
+Some other thoughs: ASAP can be compared to oral communication. Think it that way. Alice says something (to Bob). What would Alice (had to) do if she would hear a message? You could describe even more complex scenarios like a kind of [digital money](https://github.com/SharedKnowledge/SharkCreditMoney/wiki). Alice would issue a bond to Bob. Alice would remember that fact - in IT terms: Alice peer would be in a status that remember the fact of an issued bond. Bob would receive a message that contains a bond of Alice. Would to do with it? Maybe he decides to sign and sends it back. Alice would receive a signed bond from Bob issued by here. What would she do? Etc. pp. Think you application as a series of messages. Your application can remember sent messages. You application must not expect a reply (in a given time frame). Your application is free to ignore a message that returns not within an expected time frame, though. You application must not stop working. 
+
+It is probably the most complicated step on the whole trail. Think your whole app. Gosh. Take your time. It can be fun.
 
 [TODO]
 ### 2.3 Describe API Algorithms

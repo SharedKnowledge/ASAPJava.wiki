@@ -1,16 +1,49 @@
 # Build you own ASAP app in _n_ steps
 
 ## Step 2: Designing two sets algorithms
+This steps brings your application closer to be a decentralized ASAP application. We are going to design (not yet implement) algorithms. There are actually to sets of algorithms to be implemented. 
+It might look a bit outlandish first. It will be very simple in retrospect, though. Promised.  
 
-* [1.1 - use cases](#step-11---use-cases)
-* [1.2 - programmers interface](#step-12---programmers-interface)
-* [1.3 - data structures](#step-13---data-structures)
+Most algorithms will very very small and require just a few lines of code. Also promised. Take you time in this step. You have it.
+
+* [2.1 - use cases](#step-11---use-cases)
+* [2.2 - programmers interface](#step-12---programmers-interface)
+* [2.3 - data structures](#step-13---data-structures)
 * [Results](#results)
 
-```java
-class MessageSerializer implements Message {
-}
-```
+### 2.1 
+First step: Make yourself familiar with if you have not yet: [What is ASAP](./WhatIsASAP) and read [section ASAP Peer](./Implement-an-ASAP-application#asap-peer). Go ahead with 2.2 afterwards.
+
+### 2.2 
+Welcome back. A core element of your ASAP application will be an ASAP peer. Most applications have to deal with two general incidents: 
+
+1. App users interact with your application.
+2. Your application (with a ASAP peer in it) encounters another one.
+
+That is the most essential difference between centralized and decentralized applications. Let’s assume a centralized messenger app: User Alice types something in her app (client side). A send action would deliver serialized data to the central server. Applications logic runs on server side which could inform other client applications. Another client side could retrieve data from server and presents it after de-serialization to its user, e.g. Bob.
+
+A decentralized messenger is (slightly) different: User Alice would also type something in her app. No difference. This app would store those data locally, though. That is different. Data exchange is made during a peer encounter. (This can be in ad-hoc networks. An encounter can also happen via Internet, see e.g. ASAPHub. ASAP applications are not more slowly be design! The are free to chose their infrastructure by design, though – a slow or fast one. But we do not have to deal with those details yet).
+
+We have to deal with to sets of algorithms:
+1. How to implement your API? What happens if a user interacts with your application.
+2. What has to be done during a peer encounter?
+
+You do not have to write done much in this step. You do not have to implement anything. Take you use cases. Take some paper, a pencil and a tea (of whatever make you relaxed) and think it over. Play out the scenarios. 
+
+Let's take our messenger as examples and use case send a message. What happens? User Alice interacts with your API and enters a message. What would you do with it? It must be stored with the ASAP peer. That’s right. But become more specific and remember ASAP message structure.
+
+Make a (mental) note here. What is next. Well, actually nothing. Nothing would happen if there is no other peer nearby.
+
+What would happen if there is a peer encounter. Both peer would exchange messages. Algorithms are required that deals with incoming messages. Messages can be ignored, can be presented to users. Messages can be re-sent or not.
+
+There are two sets of algorithms: One has to deal with user interactions on your applications. What of you application data are to be sent to other peers. How would ASAP messages look like.
+
+The other set has to deal with received messages. How can you extract you application data from messages? Are messages to be re-sent to other peers? 
+
+Make a sketch, get the big picture. That is the task of this step. The algorithms have to be described in detail in the next steps.
+
+[TODO]
+
 ## Results
 You have produced an API that will allow you to implement a user interface. You also have a clear understanding how you could (de-) serialize data which come a go through your API.
 

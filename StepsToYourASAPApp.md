@@ -1,7 +1,11 @@
 # Build you own ASAP app in _n_ steps
 
 ## Step 1: Designing your API
-This first step does not concerns us with any communication architecture whatsoever. This first steps brings us to an application programmers interface (API) for you app.
+This first step does not concerns us with any communication architecture whatsoever. This first steps brings us to an application programmers interface (API) for you app. There are the following sub steps:
+
+[1.1 - use cases](#use_cases)
+[1.2 - programmers interface](#programmers_interface)
+[1.3 - data structures](#data_structures)
 
 ### Step 1.1 - use cases
 Users will interact with your application.

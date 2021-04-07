@@ -52,7 +52,6 @@ It would be no surprise if you would change your API in the process. Do it. You 
 
 But as always: No over-engineering. Stop it if your thoughts start circling. Start the next step and become more specific. You can come back here anytime. Most will which is ok and normal.
 
-[TODO]
 ### 2.3 How man ASAP applications - choose a format
 We are going to become more specific now. You can also start implementing algorithms.  Even in technical terms you start an implementation of your API. You are, of course familiar with concepts like facade and delegate and we do not discuss those software engineering things here but only ASAP specifics.
 

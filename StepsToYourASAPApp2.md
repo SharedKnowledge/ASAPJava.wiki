@@ -10,7 +10,7 @@ Most algorithms will very very small and require just a few lines of code. Also 
 * [2.2 - programmers interface](#22-get-a-big-picture)
 * [2.3 - User actions](#23-how-man-asap-applications---choose-a-format)
 * [2.4 - User actions](#24-describe-api-algorithms)
-* [2.4 - Receive Messages](#24-describe-received-messages-algorithms)
+* [2.5 - Receive Messages](#25-describe-received-messages-algorithms)
 * [Results](#results)
 
 ### 2.1 Become familiar with ASAP

@@ -10,6 +10,8 @@
 # App Developer Guide
 * [ASAP Java Doc](http://sharksystem.net/asap/javadoc/index.html?net/sharksystem/asap)
 * [Build an app in _n_ steps](./StepsToYourASAPApp)
+     * [Step 1: your API](./StepsToYourASAPApp)
+     * [Step 2: ??](./StepsToYourASAPApp2)
 * [ASAP Peer and Message Exchange](./Implement-an-ASAP-application)
 * [Environment Changes](./EnvironmentChanges)
 * [Behaviour Management](./BehaviourManagement)

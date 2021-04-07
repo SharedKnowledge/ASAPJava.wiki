@@ -91,5 +91,7 @@ class MessageSerializer implements Message {
 }
 ```
 ## Results
+You have produced an API that will allow you to implement a user interface. You also have a clear understanding how you could (de-) serialize data which come a go through your API.
 
+Congratulations. [Next step](./StepsToYourASAPApp2) awaits you.
 

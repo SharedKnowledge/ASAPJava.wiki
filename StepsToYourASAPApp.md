@@ -31,9 +31,12 @@ Now you have to **derive a programmers interface from your use cases** that will
 
 Write it down. Do not seek perfection. A 80 % draft will do. You need to get a _feeling_ of your application in this stage of design.
 
-Note: Some applications have a status. Round based games have. Chess players for instance are either active or passive. Some stati are set from outside, some are triggered from you application logic. Messenger applications rarely have a status.
+Note: Some applications have a status. Round based games have. Chess players for instance are either active or passive. Some statuses are set from outside, some are changed by application logic from inside. Messenger applications rarely have a status.
 
-### Step 1.4 - protocol
+### Step 1.4 - data structures and storage
+
+
+### Step 1.5 - encounter actions
 Designing an ASAP app is designing a protocol – your protocol. A protocol is made up of a few elements: 
 
 * Messages and their structures

@@ -43,3 +43,47 @@ interface MessengerB {
 ...
 }
 ```
+Both variants will do. We prefer the later not only due to ASAP, though. Why? We focus on data structures. Data are transmitted in any distributed application, no matter if centralized or decentralized. Sooner or later, programmers have to define data structures. 
+
+There are frameworks which help you with that, like hibernate, Room to name just a few. They help to write data into a data base. That is no help here. We need code that allows sending structured data from you application to another one – regardless if it is a server or peer.
+
+We need code for serialization and de-serialization of structured data. We do not need it in this step but very soon. API design has an impact in data structures. It is a good time to think about it.
+
+This code must convert structured data into a byte array and vice versa. Java offers object serialisation. That’s good but binds you to this programming language. That’s not a huge drawback. You can be on the safe side and use [ASAPSerialization](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/utils/ASAPSerialization.html).
+
+We could define a message interfaces:
+```java
+class MessageSerializer implements Message {
+    private String recipient, message;
+    byte[] serializedMessage;
+    MessageSerializer(String recipient, String message) {
+        this.recipient = recipient;
+        this.message = message;
+        this.serialize();
+    }
+
+    MessageSerializer(byte[] serializedMessage) {
+        this.serializedMessage = serializedMessage;
+        this.deserialize();
+    }
+
+    private void serialize() {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        ASAPSerialization.writeCharSequenceParameter(this.recipient, baos);
+        ASAPSerialization.writeCharSequenceParameter(this.message, baos);
+        this.serializedMessage = baos.toByteArray();
+    }
+
+    private void deserialize() {
+        InputStream is = new ByteArrayInputStream(this.serializedMessage);
+        this.recipient = ASAPSerialization.readCharSequenceParameter(is);
+        this.message = ASAPSerialization.readCharSequenceParameter(is);
+    }
+
+    String getRecipient() { return this.recpient;}
+    String getMessage() { return this.message;}
+    byte[] getSerializedMessage() { return this.serializedMessage;}
+}
+```
+
+

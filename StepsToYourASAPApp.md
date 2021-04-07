@@ -55,6 +55,7 @@ This code must convert structured data into a byte array and vice versa. Java of
 class MessageSerializer implements Message {
     private String recipient, message;
     byte[] serializedMessage;
+
     MessageSerializer(String recipient, String message) {
         this.recipient = recipient;
         this.message = message;

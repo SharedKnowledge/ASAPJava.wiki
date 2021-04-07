@@ -47,6 +47,8 @@ Some other thoughs: ASAP can be compared to oral communication. Think it that wa
 
 It is probably the most complicated step on the whole trail. Think your whole app. Gosh. Take your time. It can be fun.
 
+But as always: No over-engineering. Stop it if your thoughts start circling. Start the next step and become more specific. You can come back here anytime.
+
 [TODO]
 ### 2.3 Describe API Algorithms
 

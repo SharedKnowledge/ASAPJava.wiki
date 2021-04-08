@@ -95,8 +95,8 @@ Now, go through your API and decide for any method: Requires any call of this me
 
 From an ASAP point of few, there are two relevant method types: a) Methods which require sending information and b) methods which require received data. 
 
-**a) Sending**
-Let's come back to our [previous example](./StepsToYourASAPApp#step-13---data-structures): ``````. 
+Let's discuss a) first and come back to our [previous example](./StepsToYourASAPApp#step-13---data-structures). That would be 
+an implementation.
 ```java
     void sendMessage(Message message) {
         // need to send a message
@@ -107,16 +107,16 @@ Let's come back to our [previous example](./StepsToYourASAPApp#step-13---data-st
 
         byte[] serializedMessage = serializer.getSerializedMessage();
 
-        // define a uri 
+        // define a uri if you like
         String uri = "yourChat://chatRoomA";
         // 2nd: send it with ASAP peer
         this.peer.sendASAPMessage(APP_FORMAT, uri, serializedMessage);
     } 
 }
 ```
+Note, there is an alternative method: [peer.sendOnlineASAPMessage(..)](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendOnlineASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) which brings us to persistency.
 
 
-[TODO: send message]
 
 [TODO: access storage]
 

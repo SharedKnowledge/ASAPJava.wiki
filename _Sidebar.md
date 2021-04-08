@@ -13,6 +13,7 @@
      * [Step 1: Your API](./StepsToYourASAPApp)
      * [Step 2: Your Algorithms](./StepsToYourASAPApp2)
      * [Step 3: Implement and Test](./StepsToYourASAPApp3)
+     * [Step n: Shark Component](./StepsToYourASAPApp4)
 * [ASAP Peer and Message Exchange](./Implement-an-ASAP-application)
 * [Environment Changes](./EnvironmentChanges)
 * [Behaviour Management](./BehaviourManagement)

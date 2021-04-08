@@ -10,7 +10,7 @@
 # App Developer Guide
 * [ASAP Java Doc](http://sharksystem.net/asap/javadoc/index.html?net/sharksystem/asap)
 * [In a nutshell](./Implement-an-ASAP-application)
-* [Build an app in five steps](./StepsToYourASAPApp)
+* Build an app in five steps
      * [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))
      * [Step 2: Start Implementing](./Implement-your-own-Shark-ASAP-application-(2-of-5))
      * [Step 3: Shark Component](./Implement-your-own-Shark-ASAP-application-(3-of-5))

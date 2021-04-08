@@ -1,4 +1,4 @@
-# Build you own ASAP app in _n_ steps
+# Build you own ASAP app in five steps
 
 ## Step 2: Designing two sets algorithms
 This steps brings your application closer to be a decentralized ASAP application. We are going to design (not yet implement) algorithms. There are actually to sets of algorithms to be implemented. 

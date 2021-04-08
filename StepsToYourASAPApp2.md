@@ -81,7 +81,7 @@ public interface YourApplicationAPI {
 Your are ready to start implementing your API.
 
 ```java
-public interface YourApplicationAPIImplementation implements YourApplicationAPI {
+public class YourApplicationAPIImplementation implements YourApplicationAPI {
     void method1(String parameter) {/*TODO*/}
     void method2(String parameter) {/*TODO*/}
     void method3(String parameter) {/*TODO*/}
@@ -92,6 +92,11 @@ You are, of course familiar with concepts like facade and delegate and we do not
 
 Now, go through your API and decide for any method: Requires any call of this method a data transfer to another peer? Games have often an initialization phase. Play stones are set up. In chess, there is no communication required because the initial setup is clearly defined. It is the same with games like battleship – the initial setup has to remain a secret to the other party. 
 
+From ASAP point of few, there are two relevant method types: a) Methods which require sending information and b) methods which require received data.
+
+[TODO: send message]
+
+[TODO: access storage]
 
 ### 2.5 Describe Received Messages Algorithms
 [TODO]

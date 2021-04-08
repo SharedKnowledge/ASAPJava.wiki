@@ -9,3 +9,5 @@ What need others to know when using your application?
 
 That’s it. Follow [section Shark Component](./SharkComponent) in our developer guide and make your application a Shark Component.
 
+Once you are finished, you are ready [to test your component](Implement-your-own-Shark-ASAP-application-(4-of-5)).
+

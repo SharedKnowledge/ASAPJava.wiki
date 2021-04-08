@@ -114,11 +114,16 @@ an implementation.
     } 
 }
 ```
-Note, there is an alternative method: [peer.sendOnlineASAPMessage(..)](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendOnlineASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) which brings us to persistency.
+Note, there is an alternative method: [peer.sendOnlineASAPMessage(..)](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendOnlineASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) which brings us to persistency. The later variant would send a message only to peers which have are connected right now. Handle this variant with great care. Major advantages of ASAP get lost. 
 
+[peer.sendASAPMessage(..)](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) keeps this message with the peer. This message is transmitted whenever 
+possible during an encounter. It is the better choice in most cases.
 
+[TODO: behaviour settings, channel.]
 
+A messenger application would also like offer users a list of received
 [TODO: access storage]
+
 
 ### 2.5 Describe Received Messages Algorithms
 [TODO]

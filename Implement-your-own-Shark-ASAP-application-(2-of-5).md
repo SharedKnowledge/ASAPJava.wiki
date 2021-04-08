@@ -1,4 +1,4 @@
-## Step 2: Designing two sets algorithms
+# Step 2: Designing two sets algorithms
 This steps brings your application closer to be a decentralized ASAP application. We are going to design (not yet implement) algorithms. There are actually to sets of algorithms to be implemented. 
 It might look a bit outlandish first. It will be very simple in retrospect, though. Promised.  
 
@@ -11,10 +11,10 @@ Most algorithms will very very small and require just a few lines of code. Also 
 * [2.5 - Handle Received Messages](#25-describe-received-messages-algorithms)
 * [Results](#results)
 
-### 2.1 Become familiar with ASAP
+## 2.1 Become familiar with ASAP
 First step: Make yourself familiar with if you have not yet: [What is ASAP](./WhatIsASAP) and read [section ASAP Peer](./Implement-an-ASAP-application#asap-peer). Go ahead with 2.2 afterwards.
 
-### 2.2 Get a big picture
+## 2.2 Get a big picture
 Welcome back. A core element of your ASAP application will be an ASAP peer. Most applications have to deal with two general incidents: 
 
 1. App users interact with your application.
@@ -50,7 +50,7 @@ It would be no surprise if you would change your API in the process. Do it. You 
 
 But as always: No over-engineering. Stop it if your thoughts start circling. Start the next step and become more specific. You can come back here anytime. Most will which is ok and normal.
 
-### 2.3 How man ASAP applications - choose a format
+## 2.3 How man ASAP applications - choose a format
 Thanks to the previous steps, you have a fairly good idea what method call results in sending an ASAP message. Some questions remain. The most crucial on is: **How many applications are you about to build?**.
 
 You might answer: One of course. What a stupid question. Maybe it is but not in any case. 
@@ -75,7 +75,7 @@ public interface YourApplicationAPI {
 }
 ```
 
-### 2.4 Describe API Algorithms
+## 2.4 Describe API Algorithms
 Your are ready to start implementing your API.
 
 ```java
@@ -128,11 +128,11 @@ Most application want to present receive data. A messenger application does barl
 
 Choice is yours. You should seriously consider using ASAPStorage. Con: You have to learn this little API. Pro: There is no other parallel persistent data management. You do not have to implement it.
 
-### 2.5 Describe Received Messages Algorithms
+## 2.5 Describe Received Messages Algorithms
 Nearly any application is interested in receiving messages. It is time to remember [section receive message](./Implement-an-ASAP-application#receive-messages). You have to register a listener for any supported format. This is a good thing. It helps to clarify your code. It also helps to separate your code from other components.
 
 There is not much to explain. There are no further hidden tricks and hints. You must general choice is already made: Do you have your own data management or do you use ASAPStorage instead, see previous section.
 
-## Results
+# Results
 Congratulations. You have (started) implementing your API. That is very good. Because there are only two remaining steps: Test your software and implement a user interface. There is one intermediary step, though. It can be skipped but we strongly suggest to make your application a Shark Component. It takes less than an hour but allows your application to become part of a larger one. It is worth the time. [Next step](./Implement-your-own-Shark-ASAP-application-(3-of-5)) - make it a component.
 

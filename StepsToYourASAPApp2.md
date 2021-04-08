@@ -57,12 +57,23 @@ We are going to become more specific now. You can also start implementing algori
 
 Now, go through your API and decide for any method: Requires any call of this method a data transfer to another peer? Games have often an initialization phase. Play stones are set up. In chess, there is no communication required because the initial setup is clearly defined. It is the same with games like battleship – the initial setup has to remain a secret to the other party. 
 
-Thanks to the previous steps, you have a fairly good idea what method call results in sending an ASAP message. Some questions remain. The most crucial on is: **How many applications are you about to build**.
+Thanks to the previous steps, you have a fairly good idea what method call results in sending an ASAP message. Some questions remain. The most crucial on is: **How many applications are you about to build?**.
 
 You might answer: One of course. What a stupid question. Maybe it is but not in any case. 
 
 A messenger application has often two facets: Message exchange but also exchange of contact information. Both parts are clearly separated and have different goals: One is to learn about people and addresses. The other exchanges messages. I looks like two different ASAP apps with different format which run together in your application.
 
+Read [section Message structure](./Implement-an-ASAP-application#message-structure) (again). 
+
+Choosing a format or multiple formats has some impact on you software design. Implement clearly different tasks as own modules. Treat them as different ASAP applications and give each its own format.
+
+You could also think of mail boxes. You are about implementing a distributed application. Your are about implementing code. Instances of the same code are going to run on different machines. Your instances will communicate by message exchange only. The format helps to separate incoming messages. Code becomes less complex. Choose different formats if you identify separated tasks in your application. If not – there is just one.
+
+Now define a format like:
+
+```java
+public static final String APP_FORMAT = “yourOrganisationName/yourAppFormatName”;
+```
 ### 2.4 Describe API Algorithms
 
 ### 2.5 Describe Received Messages Algorithms

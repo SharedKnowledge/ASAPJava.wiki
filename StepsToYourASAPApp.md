@@ -18,20 +18,38 @@ Let’s assume a messenger app: User Alice types something in her app e.g. to se
 ### Step 1.2 - programmers interface
 Uses cases define user actions performed on your application. You have to design and implement a (graphical) user interfaces later. Later, not now.
 
-Now you have to **derive a programmers interface from your use cases** that will serve the later GUI. A send message use case will require a method like ```sendMessage(String message);``` in your GUI-API.
+Now you have to **derive a programmers interface from your use cases** that will serve the later GUI. 
+Create a project and define your interface like
+```java
+public interface YourApplicationAPI {
+}
+```
 
-Write it down. Do not seek perfection. A 80 % draft will do. You need to get a _feeling_ of your application in this stage of design.
+Now, read your use cases and find required methods in your API.
+A send message use case will require a method like ```sendMessage(String message);```. Add it.
+```java
+public interface YourApplicationAPI {
+    void sendMessage(String message);
+}
+```
 
-Note: Some applications have a status. Round based games have. Chess players for instance are either active or passive. Some statuses are set from outside, some are changed by application logic from inside. Messenger applications rarely have a status.
+Go ahead with all use case and write it down. Do not seek perfection. It is still a sketch and we are still in
+design phase. A 80 % draft will do. You need to get a _feeling_ of your application in this stage of design.
+
+Note: Some applications have a status. Round based games have. Chess players for instance are either active or passive. Some statuses are set from outside, some are changed by application logic from inside. Messenger applications rarely have a status except blocking. Maybe you have like that:
+
+```java
+public interface YourApplicationAPI {
+    void sendMessage(String message);
+    void blockUser(String userID);
+}
+```
 
 ### Step 1.3 - data structures
 An object-oriented API usually comprises data structures described by interfaces. A message in a messenger application could have two parts: message an recipient. There are two ways to describe a send method in the interface.
 
 ```java
-interface MessengerA {
-...
-    void sendMessage(String recipient, String message) throws Exception;
-...
+void sendMessage(String recipient, String message) throws Exception;
 }
 ```
 
@@ -42,7 +60,6 @@ interface Message {
     String getMessage();
 }
 
-interface MessengerB {
 ...
     void sendMessage(Message message) throws Exception;
 ...
@@ -90,8 +107,9 @@ class MessageSerializer implements Message {
     byte[] getSerializedMessage() { return this.serializedMessage;}
 }
 ```
+
 ## Results
-You have produced an API that will allow you to implement a user interface. You also have a clear understanding how you could (de-) serialize data which come a go through your API.
+You have produced an first sketch of your API that allows implementing a user interface. You also have a clear understanding how you could (de-) serialize data which come a go through your API.
 
 Congratulations. [Next step](./StepsToYourASAPApp2) awaits you.
 

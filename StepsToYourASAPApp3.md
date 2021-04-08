@@ -1,4 +1,4 @@
-# Build you own ASAP app in _n_ steps
+# Build you own ASAP app in five steps
 
 ## Step 3: Make you application a Shark Component
 You application will do something useful and is an application by its own right. A messenger e.g. is also an application by itself no doubt about it. But a messenger could also be a part of a bigger application who knows. It would be such a good feeling to know that others could use your software and be happy.

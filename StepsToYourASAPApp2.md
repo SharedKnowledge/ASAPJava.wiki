@@ -6,11 +6,11 @@ It might look a bit outlandish first. It will be very simple in retrospect, thou
 
 Most algorithms will very very small and require just a few lines of code. Also promised. Take you time in this step. You have it.
 
-* [2.1 - use cases](#21-become-familiar-with-asap)
-* [2.2 - programmers interface](#22-get-a-big-picture)
+* [2.1 - Recall ASAP](#21-become-familiar-with-asap)
+* [2.2 - The Big Picture](#22-get-a-big-picture)
 * [2.3 - Choose ASAP format](#23-how-man-asap-applications---choose-a-format)
-* [2.4 - User actions](#24-describe-api-algorithms)
-* [2.5 - Receive Messages](#25-describe-received-messages-algorithms)
+* [2.4 - Implement API methods](#24-describe-api-algorithms)
+* [2.5 - Handle Received Messages](#25-describe-received-messages-algorithms)
 * [Results](#results)
 
 ### 2.1 Become familiar with ASAP

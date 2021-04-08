@@ -123,14 +123,18 @@ You might need to encrypt or sign your messages. Read section [Cryptography](./C
 
 Peers store messages and make at least one delivery attempt to any other peer. This default behaviour can be changed, read [section behaviour management](./BehaviourManagement) in our develoder guide.
 
-A messenger application would also like offer users a list of received
-[TODO: access storage]
+Most application want to present receive data. A messenger application does barley do anything else. We need access to received messages. There are two general ways: 
 
+* You program your own data management. You would add received messages to your persistent storage and implement methods to receive them.
+* ASAP peers store both kinds of messages - sent and received. Read [section ASAPStorage](./ASAPStorage) for details. This option is a good choice for any messenger like application. Our PKI has also no own persistency management.
+
+Choice is yours. You should seriously consider using ASAPStorage. Con: You have to learn this little API. Pro: There is no other parallel persistent data management. You do not have to implement it.
 
 ### 2.5 Describe Received Messages Algorithms
-[TODO]
+Nearly any application is interested in receiving messages. It is time to remember [section receive message](./Implement-an-ASAP-application#receive-messages). You have to register a listener for any supported format. This is a good thing. It helps to clarify your code. It also helps to separate your code from other components.
+
+There is not much to explain. There are no further hidden tricks and hints. You must general choice is already made: Do you have your own data management or do you use ASAPStorage instead, see previous section.
 
 ## Results
-[TODO]
-Congratulations. [Next step](./StepsToYourASAPApp3) awaits you.
+Congratulations. You have (started) implementing your API. That is very good. Because there are only two remaining steps: Test your software and implement a user interface. [Next step](./StepsToYourASAPApp3) is testing.
 

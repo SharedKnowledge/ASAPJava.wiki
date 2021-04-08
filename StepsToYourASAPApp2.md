@@ -53,10 +53,6 @@ It would be no surprise if you would change your API in the process. Do it. You 
 But as always: No over-engineering. Stop it if your thoughts start circling. Start the next step and become more specific. You can come back here anytime. Most will which is ok and normal.
 
 ### 2.3 How man ASAP applications - choose a format
-We are going to become more specific now. You can also start implementing algorithms.  Even in technical terms you start an implementation of your API. You are, of course familiar with concepts like facade and delegate and we do not discuss those software engineering things here but only ASAP specifics.
-
-Now, go through your API and decide for any method: Requires any call of this method a data transfer to another peer? Games have often an initialization phase. Play stones are set up. In chess, there is no communication required because the initial setup is clearly defined. It is the same with games like battleship – the initial setup has to remain a secret to the other party. 
-
 Thanks to the previous steps, you have a fairly good idea what method call results in sending an ASAP message. Some questions remain. The most crucial on is: **How many applications are you about to build?**.
 
 You might answer: One of course. What a stupid question. Maybe it is but not in any case. 
@@ -75,16 +71,30 @@ It is now time to start coding. Add your format(s)
 public interface YourApplicationAPI {
     String APP_FORMAT = “yourOrganisationName/yourAppFormatName”;
     // your methods follow here e.g.
-    void sendMessage(String message);
+    void method1(String parameter1);
 }
 ```
 
 ### 2.4 Describe API Algorithms
+Your are ready to start implementing your API.
+
+```java
+public interface YourApplicationAPIImplementation implements YourApplicationAPI {
+    void method1(String parameter1) {
+        // TODO
+    }
+}
+```
+
+You are, of course familiar with concepts like facade and delegate and we do not discuss those software engineering things here but only ASAP specifics.
+
+Now, go through your API and decide for any method: Requires any call of this method a data transfer to another peer? Games have often an initialization phase. Play stones are set up. In chess, there is no communication required because the initial setup is clearly defined. It is the same with games like battleship – the initial setup has to remain a secret to the other party. 
+
 
 ### 2.5 Describe Received Messages Algorithms
+[TODO]
 
 ## Results
-You have produced an API that will allow you to implement a user interface. You also have a clear understanding how you could (de-) serialize data which come a go through your API.
-
+[TODO]
 Congratulations. [Next step](./StepsToYourASAPApp3) awaits you.
 

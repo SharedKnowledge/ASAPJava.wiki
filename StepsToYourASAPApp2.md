@@ -71,7 +71,9 @@ It is now time to start coding. Add your format(s)
 public interface YourApplicationAPI {
     String APP_FORMAT = “yourOrganisationName/yourAppFormatName”;
     // your methods follow here e.g.
-    void method1(String parameter1);
+    void method1(String parameter);
+    void method2(String parameter);
+    void method3(String parameter);
 }
 ```
 
@@ -80,9 +82,9 @@ Your are ready to start implementing your API.
 
 ```java
 public interface YourApplicationAPIImplementation implements YourApplicationAPI {
-    void method1(String parameter1) {
-        // TODO
-    }
+    void method1(String parameter) {/*TODO*/}
+    void method2(String parameter) {/*TODO*/}
+    void method3(String parameter) {/*TODO*/}
 }
 ```
 

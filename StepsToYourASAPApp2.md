@@ -69,11 +69,13 @@ Choosing a format or multiple formats has some impact on you software design. Im
 
 You could also think of mail boxes. You are about implementing a distributed application. Your are about implementing code. Instances of the same code are going to run on different machines. Your instances will communicate by message exchange only. The format helps to separate incoming messages. Code becomes less complex. Choose different formats if you identify separated tasks in your application. If not – there is just one.
 
-It is now time to start coding. Create an interface and define your format(s)
+It is now time to start coding. Add your format(s)
 
 ```java
 public interface YourApplicationAPI {
     String APP_FORMAT = “yourOrganisationName/yourAppFormatName”;
+    // your methods follow here e.g.
+    void sendMessage(String message);
 }
 ```
 

@@ -136,5 +136,5 @@ Nearly any application is interested in receiving messages. It is time to rememb
 There is not much to explain. There are no further hidden tricks and hints. You must general choice is already made: Do you have your own data management or do you use ASAPStorage instead, see previous section.
 
 ## Results
-Congratulations. You have (started) implementing your API. That is very good. Because there are only two remaining steps: Test your software and implement a user interface. [Next step](./StepsToYourASAPApp3) is testing.
+Congratulations. You have (started) implementing your API. That is very good. Because there are only two remaining steps: Test your software and implement a user interface. There is one intermediary step, though. It can be skipped but we strongly suggest to make your application a Shark Component. It takes less than an hour but allows your application to become part of a larger one. It is worth the time. [Next step](./StepsToYourASAPApp3) - make it a component.
 

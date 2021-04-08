@@ -101,8 +101,11 @@ Let's come back to our [previous example](./StepsToYourASAPApp#step-13---data-st
     void sendMessage(Message message) {
         // need to send a message
         // 1st: serialize it:
-        byte[] serializedMessage = 
-            (new MessageSerializer(message.getRecipient(), message.getMessage))).getSerializedMessage();
+        MessageSerializer serializer = new MessageSerializer(
+                                 message.getRecipient(), 
+                                 message.getMessage));
+
+        byte[] serializedMessage = serializer.getSerializedMessage();
 
         // define a uri 
         String uri = "yourChat://chatRoomA";

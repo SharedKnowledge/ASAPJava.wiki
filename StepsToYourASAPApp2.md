@@ -114,12 +114,14 @@ an implementation.
     } 
 }
 ```
-Note, there is an alternative method: [peer.sendOnlineASAPMessage(..)](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendOnlineASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) which brings us to persistency. The later variant would send a message only to peers which have are connected right now. Handle this variant with great care. Major advantages of ASAP get lost. 
-
 [peer.sendASAPMessage(..)](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) keeps this message with the peer. This message is transmitted whenever 
 possible during an encounter. It is the better choice in most cases.
 
-[TODO: behaviour settings, channel.]
+There is an alternative method: [peer.sendOnlineASAPMessage(..)](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageSender.html#sendOnlineASAPMessage-java.lang.CharSequence-java.lang.CharSequence-byte:A-) would send this ASAP message only to peers which have are connected right now. This message is neither stored nor will their be any other attempt to re-transmit this message.
+
+You might need to encrypt or sign your messages. Read section [Cryptography](./Cryptography) in our developer guide. There is a full [Public Key Infrastructure (PKI) Component](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki). The PKI is based on ASAP and can run as parallel Shark Component in your application.
+
+Peers store messages and make at least one delivery attempt to any other peer. This default behaviour can be changed, read [section behaviour management](./BehaviourManagement) in our develoder guide.
 
 A messenger application would also like offer users a list of received
 [TODO: access storage]

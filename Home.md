@@ -17,7 +17,7 @@ Let's think apps decentralized. There are just a few apps which really require a
 
 We (IT folks) should start thinking about decentralized systems instead of working on pattern recognization stuff that squeezes out the last piece of information from communications which are meant to be private and which should be handled like this. We should think about systems which really work anywhere and not only in an area with perfect (wireless) Internet availability. We should think of systems which do not have to consider any law regarding privacy because they do not collect private data in the first place.
 
-We should write real _Internet_ apps - decentralized. Users and not only a few experts should be crystal clear about where their data is and over what networks it is transmitted. Transparency can and should be the goal of the 21st century.
+We should write real _Internet_ apps - decentralized. Users and not only a few experts should be crystal clear about where their data are and over what networks they are transmitted. Transparency can and should be the goal of the 21st century.
 
 That is what ASAP is for: A protocol and programmers framework that allows building decentralized systems using Internet but also ad-hoc networks.
 

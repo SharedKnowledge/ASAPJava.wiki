@@ -9,7 +9,7 @@
 You should be familiar with the [general idea of ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol) before you study this little developer guide.
 
 # ASAP Peer
-An [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html) can send and receive messages. Message exchange is performed asynchronously. You application can produce a message which is delivered as-soon-as-possible – in other words: Whenever a peer encounter happens.
+An [ASAPPeer](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html) can send and receive messages. Message exchange is performed asynchronously. Your application can produce a message which is delivered as-soon-as-possible – in other words: Whenever a peer encounter happens.
 
 You application logic will mostly rely on two methods only: send and receive a message.
 
@@ -22,18 +22,18 @@ An ASAP message has up to four parameters:
 
 Content is solely your responsibility. Your application runs in more than one peer. Your peers exchange messages during their encounter. You can sent whatever you like. 
 
-There s a growing number of ASAP applications. Have a look for inspirations in e.g.
+Ther is a growing number of ASAP applications. Have a look for inspirations in e.g.
 
 - end-to-end secure chat (SharkNet2 - working on that now)
 - [public key infrastructure](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 
-The **format** distinguishes messages from you application from others. E.g. smartphones met and establish a Bluetooth connection. There could be an ASAP app on both devices but not necessarily the same. An ASAP peer would simply drop ASAP messages with an unknown format unless you explicitly declare otherwise. Two different ASAP app would briefly exchanges messages just to find out that they have nothing to say to each other and cease communicating.
+The **format** distinguishes messages from you application from others. E.g. smartphones meet and establish a Bluetooth connection. There could be an ASAP app on both devices but not necessarily the same. An ASAP peer would simply drop ASAP messages with an unknown format unless you explicitly declare otherwise. Two different ASAP apps would briefly exchanges messages just to find out that they have nothing to say to each other and cease communicating.
 
-A **uri** helps to separate different message types within your application from each other. In a chat, there are message to set up a new discussion topic. Another message is used to post a message. A PKI will exchange certificates but also public key in the first place. This parameter is optional and there is not need if your application has only one message type.
+A **uri** helps to separate different message types within your application from each other. In a chat, there are message to set up a new discussion topic. Another message is used to post a message. A PKI will exchange certificates but also public keys in the first place. This parameter is optional and there is not need if your application has only one message type.
 
 **Recipient list** is to be seen as a filter at layer 2. A peer would only deliver a message to peers in the list if that option is used. In most cases, that is not what we need. ASAP is meant to work on ad-hoc networks. ASAP is a routing protocol. ASAP can route message over several other peers to its destination. 
 
-A recipient list limits this routing to a dedicated number of peers. Even more painful. You had to synchronize this list of possible peers within your peer network. This could be a very powerful feature, though. Compared with Internet: You would define a list of trusted IP routers. Your data packages would only be routed over known devices. Evesdropping becomes close to impossible when you do it right. A lot of maintainance is the price for such high security application. (I think, it is worth the effort but we are not yet on it.)
+A recipient list limits this routing to a dedicated number of peers. Even more painful. You have to synchronize this list of possible peers within your peer network. This could be a very powerful feature, though. Compared with Internet: You would define a list of trusted IP routers. Your data packages would only be routed over known devices. Evesdropping becomes close to impossible when you do it right. A lot of maintainance is the price for such high security applications. (I think, it is worth the effort but we are not on it yet.)
 
 Encrypting and signing messages is a better choice in most cases.
 
@@ -65,10 +65,10 @@ byte[] yourMessageContent = baos.toByteArray();
 // send message
 yourPeer.sendASAPMessage(FORMAT , MESSAGE_URI , yourMessageContent);
 ```
-This message is now stored with your peer on it local machine (e.g. smartphone). It will delivered to any other peer that uses the same format. This message is only sent once to each peer. ASAP application developers have not to bother when and over what communication channel that message exchange is actually done.
+This message is now stored with your peer on its local machine (e.g. smartphone). It will be delivered to any other peer that uses the same format. This message is only sent once to each peer. ASAP application developers dont have to bother when and over what communication channel that message exchange is actually done.
 
 ## receive messages
-One _A_ in ASAP stands for _asynchronous_. Message are sent and received asynchronously. You application has to implement an [ASAPMessageReceivedListener](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageReceivedListener.html) which has to be registered with a peer. Here is an example.
+One _A_ in ASAP stands for _asynchronous_. Messages are sent and received asynchronously. Your application has to implement an [ASAPMessageReceivedListener](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageReceivedListener.html) which has to be registered with a peer. Here is an example.
 
 ```java
 YourASAPMessageReceivedListener implements ASAPMessageReceivedListener {
@@ -142,14 +142,14 @@ Two mock objects are created. Your application logic can work with those objects
 ## ASAPPeerFS
 [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) fully implements ASAPPeer. It is the _real_ peer implementation that uses the whole ASAP protocol stack etc. It is used on both service and application side in the [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) library.
 
-You can and should test your application with this class. It would test the overall protocol stack. We strongly suggest to make intensiv testing on Java before running tests on e.g. Android. This will spare a lot of time. Promised.
+You can and should test your application with this class. It tests the overall protocol stack. We strongly suggest to make intensive testing on Java before running tests on e.g. Android. This will spare a lot of time. Promised.
 
-There are native support of ad-hoc networks in Java, though. We can simulate an encounter with TCP, though. We provide a helper class for that task.
+There is native support of ad-hoc networks in Java, though. We can simulate an encounter with TCP, though. We provide a helper class for that task.
 
 ## ASAPTestPeerFS
 [ASAPTestPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) extends [ASAPPeerFS](http://www.sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) by adding simulation of an encounter based on TCP. 
 
-Well, simulation sounds to much like mocking. It is not. A TCP connection provides Input and OutputStream as a Bluetooth connection e.g. on an Android phone. There is no difference. A TCP connection from and to localhost is maybe the most stable connection, though. But that is what we need for testing. This class brings together the whole ASAP library with your application code and a most reliable connection.
+Well, simulation sounds too much like mocking. It is not. A TCP connection provides Input and OutputStream as a Bluetooth connection e.g. on an Android phone. There is no difference. A TCP connection from and to localhost is maybe the most stable connection, though. But that is what we need for testing. This class brings together the whole ASAP library with your application code and the  most reliable connection.
 
 Failure in those tests have their reasons either in your code or in a bug in this library. We can rule out the TCP connection. It is a good situation for testing. The job is clear: Make your code stable. Proof it with tests and then move on to the more complex world of real Ad-hoc networks.
 
@@ -169,7 +169,7 @@ alicePeer.sendASAPMessage(YOUR_APP_NAME, YOUR_URI, serializedData);
 // perform TCP encounter
 aliceSimplePeer.startEncounter(7654, bobSimplePeer);
 ```
-Two objects are create labelled Alice and Bob. Again, we make clear that those object implement the ASAPPeer interface which should be used by your application. An ASAP message is sent which is just an example. Finally, an encounter is performed.
+Two objects are created labelled Alice and Bob. Again, we make clear that those objects implement the ASAPPeer interface which should be used by your application. Here an ASAP message is sent as an example. Finally, an encounter is performed.
 
 That is not a mock. It is real test. A TCP connection is created. Both peers get access to this connection and perform an ASAP session. It uses the full ASAProtocol stack. Nothing is mocked.
 
@@ -178,10 +178,10 @@ We strongly suggest:
 * Test your code with the Mock class (that’s optional)
 * Test your code with ASAPTestPeerFS (that’s a must again)
 
-Your code can easily used in environments supporting Bluetooth etc. (like Android) if you follow those rules. You can be sure, that any further problem would be caused by the layer 2 protocols like Bluetooth if you tested your application thoroughly with  ASAPTestPeerFS.
+Your code can be used in environments supporting Bluetooth etc. (like Android) easily, if you follow those rules. You can be sure, that any further problem would be caused by the layer 2 protocols like Bluetooth if you tested your application thoroughly with ASAPTestPeerFS.
 
 ## Examples
 Test examples and template code for usual peer behaviour can be found in the [mockAndTemplates package](https://github.com/SharedKnowledge/ASAPJava/tree/master/test/net/sharksystem/asap/mockAndTemplates). Read the code before you start implementing. Will spare you a lot of time. Promised!
 
 # Implement an Android ASAP app
-Follow the instruction on [Implement an Android ASAP application](https://github.com/SharedKnowledge/ASAPAndroid/wiki/Implement-an-Android-ASAP-application) if you want to use your ASAP code on Android.
+Follow the instructions on [Implement an Android ASAP application](https://github.com/SharedKnowledge/ASAPAndroid/wiki/Implement-an-Android-ASAP-application) if you want to use your ASAP code on Android.

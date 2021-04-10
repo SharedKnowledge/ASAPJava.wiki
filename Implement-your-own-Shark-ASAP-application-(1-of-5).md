@@ -107,7 +107,7 @@ class MessageSerializer implements Message {
 ```
 
 ## Results
-You have produced an first sketch of your API that allows implementing a user interface. You also have a clear understanding how you could (de-) serialize data which come a go through your API.
+You have produced a first sketch of your API that allows for implementation of user interfaces. You also have a clear understanding of how you could (de-) serialize data which come and go through your API.
 
 Congratulations. [Next step](./Implement-your-own-Shark-ASAP-application-(2-of-5)) awaits you.
 

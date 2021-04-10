@@ -22,7 +22,7 @@ An ASAP message has up to four parameters:
 
 Content is solely your responsibility. Your application runs in more than one peer. Your peers exchange messages during their encounter. You can sent whatever you like. 
 
-Ther is a growing number of ASAP applications. Have a look for inspirations in e.g.
+There is a growing number of ASAP applications. Have a look for inspirations in e.g.
 
 - end-to-end secure chat (SharkNet2 - working on that now)
 - [public key infrastructure](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)

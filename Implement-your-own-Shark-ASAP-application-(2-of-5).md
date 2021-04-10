@@ -1,5 +1,5 @@
 # Step 2: Start Implementation
-This steps brings your application closer to be a decentralized ASAP application. We are going to design (not yet implement) algorithms. There are actually to sets of algorithms to be implemented. 
+This steps brings your application closer to be a decentralized ASAP application. We are going to design (not yet implement) algorithms. There are actually two sets of algorithms to be implemented. 
 It might look a bit outlandish first. It will be very simple in retrospect, though. Promised.  
 
 Most algorithms will very very small and require just a few lines of code. Also promised. Take you time in this step. You have it.

@@ -1,5 +1,5 @@
 ## Step 1: Designing your API
-This first step does not concerns us with any communication architecture whatsoever. This first steps brings us to an application programmers interface (API) for you app. There are the following sub steps:
+This first step does not concern us with any communication architecture whatsoever. This first steps brings us to an application programmers interface (API) for you app. These are the following sub steps:
 
 * [1.1 - use cases](#step-11---use-cases)
 * [1.2 - programmers interface](#step-12---programmers-interface)
@@ -34,7 +34,7 @@ public interface YourApplicationAPI {
 Go ahead with all use case and write it down. Do not seek perfection. It is still a sketch and we are still in
 design phase. A 80 % draft will do. You need to get a _feeling_ of your application in this stage of design.
 
-Note: Some applications have a status. Round based games have. Chess players for instance are either active or passive. Some statuses are set from outside, some are changed by application logic from inside. Messenger applications rarely have a status except blocking. Maybe you have like that:
+Note: Some applications have a status. Round based games have. Chess players for instance are either active or passive. Some statuses are set from outside, some are changed by application logic from inside. Messenger applications rarely have a status except blocking. Maybe you have something like this:
 
 ```java
 public interface YourApplicationAPI {
@@ -44,7 +44,7 @@ public interface YourApplicationAPI {
 ```
 
 ### Step 1.3 - data structures
-An object-oriented API usually comprises data structures described by interfaces. A message in a messenger application could have two parts: message an recipient. There are two ways to describe a send method in the interface.
+An object-oriented API usually comprises data structures described by interfaces. A message in a messenger application could have two parts: message and recipient. There are two ways to describe a send method in the interface.
 
 ```java
 void sendMessage(String recipient, String message) throws Exception;
@@ -63,9 +63,9 @@ interface Message {
 ...
 }
 ```
-Both variants will do. We prefer the later not only due to ASAP, though. Why? We focus on data structures. Data are transmitted in any distributed application, no matter if centralized or decentralized. Sooner or later, programmers have to define data structures. 
+Both variants will do. We prefer the latter not only due to ASAP, though. Why? We focus on data structures. Data are transmitted in any distributed application, no matter if centralized or decentralized. Sooner or later, programmers have to define data structures. 
 
-There are frameworks which help you with that, like hibernate, Room to name just a few. They help to write data into a data base. That is no help here. We need code that allows sending structured data from you application to another one – regardless if it is a server or peer.
+There are frameworks which help you with that, like hibernate, Room to just name a few. They help to write data into a data base. That is no help here. We need code that allows sending structured data from you application to another one – regardless if it is a server or peer.
 
 We need code for serialization and de-serialization of structured data. We do not need it in this step but very soon. API design has an impact in data structures. It is a good time to think about it.
 

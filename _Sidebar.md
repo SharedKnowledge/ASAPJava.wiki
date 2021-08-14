@@ -12,6 +12,7 @@
 * [ASAPPeer](./ASAPPeer)
 * [ASAPStorage](./ASAPStorage)
 * [Serialize your message](./SerializedMessages)
+* [Cryptography](./Cryptography)
 * [In a nutshell](./Implement-an-ASAP-application)
 * Build an app in five steps
      * [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))
@@ -21,8 +22,6 @@
      * [Step 5: GUI](./Implement-your-own-Shark-ASAP-application-(5-of-5))
 * [Environment Changes](./EnvironmentChanges)
 * [Behaviour Management](./BehaviourManagement)
-## Cryptography
-* [Cryptography](./Cryptography)
 ## Shark Components
 * [Shark App == Many ASAP Apps](./SharkComponent)
 # Examples

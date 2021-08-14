@@ -33,10 +33,7 @@ Each message is sent with a URI. (Uri ```null``` is considers a uri as well - th
 ```java
 List<CharSequence> uriList = aliceStorage.getChannelURIs(YOUR_URI);
 ```
-
-
-
-Each message is also sent (and tagged) with an era. An ASAPChannel hides eras and produces a sorted chain of messages. Developers only need a uri but do not have to care about an era.
+Each message is sent (and tagged) with an era. An ASAPChannel hides eras and produces a sorted chain of messages. Developers only need a uri but do not have to care about an era.
 
 The following code produces list of message sent by your application:
 ```java

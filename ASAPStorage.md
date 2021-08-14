@@ -30,6 +30,20 @@ ASAPChannel channel = aliceStorage.getChannel(YOUR_URI);
 ```
 Each message is sent with a URI. (Uri ```null``` is considers a uri as well - the null-uri if you will). Each message is also sent (and tagged) with an era. An ASAPChannel hides eras and produces a sorted chain of messages. Developers only need a uri but do not have to care about an era.
 
+The following code produces list of message sent by your application:
+```java
+ASAPMessages messages = channel.getMessages(true);
+int size = messages.size();
+Iterator<byte[]> messIter = messages.getMessages()
+```
+You already know [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) from the message received listener example. Number of messages are relevant in most cases. Application can get an iterator the process any message, e.g. to present it in a GUI.
+
+# access send and received messages
+```java
+ASAPMessages messages = channel.getMessages();
+```
+This code would produce a list messages including sent _and received_ messages. Sent messages would come first, followed by received messages in an arbitrary order.
+
 
 
 Each ASAP application keeps its data in an [ASAPStorage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPStorage.html). There are as many ASAPStorage in a peer as applications.

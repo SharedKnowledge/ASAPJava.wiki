@@ -30,6 +30,29 @@ public class YourMessage {
     public byte[] serialize() { .. }
 }
 ```
+Now, we have got a structure. How would we serialize those two message parts into a byte array. You might think of libraries which produce e.g. a JSON String which can be transformed into byte[]. Any JSON like format has git an overhead, though. XML is worse. There is a very simple way which produces a very compact byte array.
+
+## byte array streams
+```java
+public class YourMessage {
+...
+    public byte[] serialize() { 
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        DataOutputStream daos = new DataOutputStream(baos);
+        daos.writeUTF(this.message.toString());
+        daos.writeLong(this.timestamp);
+        return baos.toByteArray();
+    }
+    public static YourMessage produceYourMessage(byte[] serializedMessage) { 
+        ByteArrayInputStream bais = new ByteArrayInputStream(serializedMessage);
+        DataInputStream dais = new DataInputStream (bais);
+        String message = dais.readUTF();
+        long timeStamp = dais.readLong();
+        return new YourMessage(message, timeStamp);
+    }
+}
+```
+
 
 
 

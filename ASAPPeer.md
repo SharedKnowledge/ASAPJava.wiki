@@ -19,7 +19,7 @@ The **format** distinguishes messages from you application from others. E.g. sma
 
 A **uri** helps to separate different message types within your application from each other. In a chat, there are message to set up a new discussion topic. Another message is used to post a message. A PKI will exchange certificates but also public keys in the first place. This parameter is optional and there is not need if your application has only one message type.
 
-# Encounter
+# ASAP encounter
 Peers can establish a point-to-point connection. We talk about an _ASAP Encounter_. 
 Peers exchange messages during each encounter. Peers remember their encounter. Message are only sent one time to another peer. 
 This memory is based on the era concept. Developers do not have to deal with this era concept. The following section can be read as _just for your information_

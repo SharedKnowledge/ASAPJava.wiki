@@ -11,7 +11,8 @@ Application get informed about any received message and can store it e.g. in a l
 Messenger like applications should consider using the storage. ASAP comes very close to a messenger by design. ASAPStorage offers methods which
 make implementing a messenger app very simple.
 
-# access sent messages
+This code show how to get an object reference to peers' storage:
+
 ```java
 static final CharSequence YOUR_APP_NAME = "application/x-yourAppName";
 static final CharSequence YOUR_URI = "yourSchema://example";
@@ -19,6 +20,18 @@ static final CharSequence YOUR_URI = "yourSchema://example";
 ASAPPeer alicePeer = ...;
 ASAPStorage aliceStorage = alicePeer.getASAPStorage(appName)
 ```
+Each application, each format, has got its own storage. You need you application name (e.g. ```YOUR_APP_NAME```) to access a storage.
+
+# access sent messages
+ASAPStorage has different methods to access messages. We highly recomment using [ASAPChannel](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPChannel.html)
+
+
+
+```java
+ASAPChannel channel = aliceStorage.getChannel(YOUR_URI);
+```
+
+
 
 
 

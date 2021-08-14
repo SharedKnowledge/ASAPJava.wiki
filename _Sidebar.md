@@ -14,16 +14,15 @@
 * [Serialize your message](./SerializedMessages)
 * [Cryptography](./Cryptography)
 * [In a nutshell](./Implement-an-ASAP-application)
-* Build an app in five steps
-     * [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))
-     * [Step 2: Start Implementing](./Implement-your-own-Shark-ASAP-application-(2-of-5))
-     * [Step 3: Shark Component](./Implement-your-own-Shark-ASAP-application-(3-of-5))
-     * [Step 4: Testing](./Implement-your-own-Shark-ASAP-application-(4-of-5))
-     * [Step 5: GUI](./Implement-your-own-Shark-ASAP-application-(5-of-5))
 * [Environment Changes](./EnvironmentChanges)
-* [Behaviour Management](./BehaviourManagement)
 ## Shark Components
 * [Shark App == Many ASAP Apps](./SharkComponent)
+# Build an app in five steps
+* [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))
+* [Step 2: Start Implementing](./Implement-your-own-Shark-ASAP-application-(2-of-5))
+* [Step 3: Shark Component](./Implement-your-own-Shark-ASAP-application-(3-of-5))
+* [Step 4: Testing](./Implement-your-own-Shark-ASAP-application-(4-of-5))
+* [Step 5: GUI](./Implement-your-own-Shark-ASAP-application-(5-of-5))
 # Examples
 ## ASAP Apps
 * [ASAP projects](./asapProjects)

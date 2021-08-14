@@ -10,6 +10,7 @@
 # App Developer Guide
 * [ASAP Java Doc](http://sharksystem.net/asap/javadoc/index.html?net/sharksystem/asap)
 * [ASAPPeer](./ASAPPeer)
+* [ASAPStorage](./ASAPStorage)
 * [In a nutshell](./Implement-an-ASAP-application)
 * Build an app in five steps
      * [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))
@@ -19,7 +20,6 @@
      * [Step 5: GUI](./Implement-your-own-Shark-ASAP-application-(5-of-5))
 * [Environment Changes](./EnvironmentChanges)
 * [Behaviour Management](./BehaviourManagement)
-* [ASAPStorage](./ASAPStorage)
 ## Cryptography
 * [Cryptography](./Cryptography)
 ## Shark Components

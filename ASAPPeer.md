@@ -36,8 +36,8 @@ Peer on Bobs’ side would receive a message from Alice. It would know that this
 Applications are notified about received messages have to subscribe a listener.
 
 ```java
-ASAPMessageReceivedListenerExample aliceMessageReceivedListenerExample =
+ASAPMessageReceivedListener aliceMessageReceivedListener =
                 new ASAPMessageReceivedListenerExample();
 
-alicePeer.addASAPMessageReceivedListener(YOUR_APP_NAME, aliceMessageReceivedListenerExample);
+alicePeer.addASAPMessageReceivedListener(YOUR_APP_NAME, aliceMessagaliceMessageReceivedListener);
 ```

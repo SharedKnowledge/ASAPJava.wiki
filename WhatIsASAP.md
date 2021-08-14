@@ -7,7 +7,7 @@ All P2P systems are about data. There are at least to classes of P2P systems, th
 
 Both classes of P2P systems are based on an IP network, most likely the **Internet**. Those systems do not run without Internet access. That's an interesting fact since P2P is often associated with resilience. That is only partly true. A blockchain can work if a number of peers go offline. DHT would not. No blockchain based application would work without Internet access, though.
 
-## Internet makes communication resilient
+## Internet makes communication resilient but..
 
 Internet was build to avoid a loss of communication after a large scale nuclear strike. Internet is a decentralized networks that adopts to changing communication paths. It is not about data. It is about relaying data over a changing network over greater distances. 
 

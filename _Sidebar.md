@@ -9,8 +9,8 @@
     * [Platform support for ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#platform-support)
 # App Developer Guide
 * [ASAP Java Doc](http://sharksystem.net/asap/javadoc/index.html?net/sharksystem/asap)
-* [ASAPPeer](./ASAPPeer)
-* [ASAPStorage](./ASAPStorage)
+1. [ASAPPeer](./ASAPPeer)
+2. [ASAPStorage](./ASAPStorage)
 * [Serialize your message](./SerializedMessages)
 * [Cryptography](./Cryptography)
 * [In a nutshell](./Implement-an-ASAP-application)

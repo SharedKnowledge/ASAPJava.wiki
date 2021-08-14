@@ -2,7 +2,7 @@ From developers perspective, there are just two relevant methods offered by an A
 * an ASAP peer can be asked to deliver a message
 * a listener can be informed about incomming messages
 
-# send a message
+# send a message into your P2P world
 
 ```java
 static final CharSequence YOUR_APP_NAME = "application/x-yourAppName";

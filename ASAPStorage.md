@@ -25,13 +25,10 @@ Each application, each format, has got its own storage. You need you application
 # access sent messages
 ASAPStorage has different methods to access messages. We highly recomment using [ASAPChannel](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPChannel.html)
 
-
-
 ```java
 ASAPChannel channel = aliceStorage.getChannel(YOUR_URI);
 ```
-
-
+Each message is sent with a URI. (Uri ```null``` is considers a uri as well - the null-uri if you will). Each message is also sent (and tagged) with an era. An ASAPChannel hides eras and produces a sorted chain of messages. Developers only need a uri but do not have to care about an era.
 
 
 

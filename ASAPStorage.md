@@ -11,7 +11,11 @@ Application get informed about any received message and can store it e.g. in a l
 Messenger like applications should consider using the storage. ASAP comes very close to a messenger by design. ASAPStorage offers methods which
 make implementing a messenger app very simple.
 
-TODO
+# access sent messages
+```java
+
+alicePeer.getASAPStorage(appName)
+```
 
 
 

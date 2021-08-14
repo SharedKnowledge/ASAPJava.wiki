@@ -54,7 +54,7 @@ You could produce an ordered list of messages received from all peers including 
 ```java
 ASAPMessageCompare yourMessageCompare = ...;
 // produce an ordered list of messages
-ASAPMessages messages = channel.getMessages(yourMessageCompare );
+ASAPMessages messages = channel.getMessages(yourMessageCompare);
 ```
 # access received messages
 Received messages are stored in an ASAPStorage. Each peer gets its own sub-storage. The following code produces a list of peers from which messages arrived:

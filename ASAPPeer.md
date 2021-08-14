@@ -48,7 +48,7 @@ ASAP peers also deliver received messages which makes any ASAP peer a router. (E
 
 Bob received e.g. a message from Alice (produced in her era 0). Lets assume an encounter of Bob and Clara. Clara would receive Alice’ message. Clara would be in sync with Alice up to her era 0.
 
-## set up the system
+## start your project and test
 Implementing an ASAP based app is pretty simple. Create a Java project in your prefered IDE. Add [ASAPJava.jar](https://github.com/SharedKnowledge/ASAPJava/releases) to your library path. 
 
 Working example can be found in this [mock and template package](https://github.com/SharedKnowledge/ASAPJava/tree/master/test/net/sharksystem/asap/mockAndTemplates). 
@@ -57,8 +57,3 @@ We use [ASAPPeerTestFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap
 is the only implementation right now. It runs in any Java environment including Android and on Raspberry.
 
 We recommend to copy [UseThisAsTemplate4YourAppTests](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/mockAndTemplates/UseThisAsTemplate4YourAppTests.java) into your project and get familiar with this opportunistic mobile P2P system.
-
-
-
-
-

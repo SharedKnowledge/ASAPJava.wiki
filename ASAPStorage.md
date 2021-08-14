@@ -56,6 +56,16 @@ ASAPMessageCompare yourMessageCompare = ...;
 // produce an ordered list of messages
 ASAPMessages messages = channel.getMessages(yourMessageCompare );
 ```
+# access received messages
+Received messages are stored in an ASAPStorage. Each peer gets its own sub-storage. The following code produces a list of peers from which messages arrived:
+
+```java
+List<CharSequence> peerIDs = aliceStorage.getSender;
+CharSequence firstPeerID = peerID.get(0); // assumed list is not empty
+ASAPStorage sendersStorage = aliceStorage.getExistingIncomingStorage(firstPeerID);
+```
+The last line produces an object reference of this storage. This object reference is of type ASAPStorage again and provides means to get 
+access to a channel. Those channel object would only contain messages received from the peer. The won't be any sender within that storage.
 
 
 

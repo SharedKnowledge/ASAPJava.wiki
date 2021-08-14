@@ -13,8 +13,11 @@ make implementing a messenger app very simple.
 
 # access sent messages
 ```java
-
-alicePeer.getASAPStorage(appName)
+static final CharSequence YOUR_APP_NAME = "application/x-yourAppName";
+static final CharSequence YOUR_URI = "yourSchema://example";
+...
+ASAPPeer alicePeer = ...;
+ASAPStorage aliceStorage = alicePeer.getASAPStorage(appName)
 ```
 
 

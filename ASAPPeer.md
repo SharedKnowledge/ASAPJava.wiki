@@ -41,14 +41,23 @@ ASAPMessageReceivedListener aliceMessageReceivedListener =
 
 alicePeer.addASAPMessageReceivedListener(YOUR_APP_NAME, aliceMessagaliceMessageReceivedListener);
 ```
-## opportunistic / ASAP routing
-Developers do not have to deal with any communication detail. ASAP peers will send messages whenever possible. This behaviour is called opportunistic. ASAP is an opportunistic protocol. 
+## opportunistic / ASAP routing 
+Developers do not have to deal with any communication detail. ASAP peers will send messages whenever possible. This behaviour is called _opportunistic_. ASAP is an _opportunistic protocol_. 
 
-Developers do not have to deal with any communication detail. ASAP peers will send messages whenever possible. This behaviour is called opportunistic. ASAP is an opportunistic protocol. 
-
-ASAP peers also deliver received messages which makes any ASAP peer a router. This behaviour can be switched off in an upcoming version of this library. 
+ASAP peers also deliver received messages which makes any ASAP peer a router. (End-to-end encryption is strongly suggested for sensitive data, [see crypto package](https://github.com/SharedKnowledge/ASAPJava/wiki/Cryptography))
 
 Bob received e.g. a message from Alice (produced in her era 0). Lets assume an encounter of Bob and Clara. Clara would receive Alice’ message. Clara would be in sync with Alice up to her era 0.
+
+## set up the system
+Implementing an ASAP based app is pretty simple. Create a Java project in your prefered IDE. Add [ASAPJava.jar](https://github.com/SharedKnowledge/ASAPJava/releases) to your library path. 
+
+Working example can be found in this [mock and template package](https://github.com/SharedKnowledge/ASAPJava/tree/master/test/net/sharksystem/asap/mockAndTemplates). 
+
+We use [ASAPPeerTestFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html). It extends [ASAPPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) which is an ASAPPeer-Implementation based on file system. Actually, it 
+is the only implementation right now. It runs in any Java environment including Android and on Raspberry.
+
+We recommend to copy [UseThisAsTemplate4YourAppTests](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/mockAndTemplates/UseThisAsTemplate4YourAppTests.java) into your project and get familiar and get familiar with this opportunistic mobile P2P system.
+
 
 
 

@@ -3,7 +3,14 @@ From developers perspective, there are just two relevant methods offered by an A
 * a listener can be informed about incomming messages
 
 ```java
-XX
+static final CharSequence YOUR_APP_NAME = "application/x-yourAppName";
+static final CharSequence YOUR_URI = "yourSchema://example";
+...
+ASAPPeer alicePeer = ...;
+byte[] serializedData = "VerySimpleExampleData".getBytes();
+// send data
+alicePeer.sendASAPMessage(YOUR_APP_NAME, YOUR_URI, serializedData);
+// peer will send this message during each next encounter
 ```
 
 

@@ -14,6 +14,6 @@ alicePeer.sendASAPMessage(YOUR_APP_NAME, YOUR_URI, serializedData);
 // message is stored in the peer
 ```
 
-Peers can establish a point-to-point connection. We talk about an _ASAP Encounter_
+Peers can establish a point-to-point connection. We talk about an _ASAPEncounter_
 
 

@@ -52,6 +52,10 @@ public class YourMessage {
     }
 }
 ```
+The result is very compact. Take care to write and read all parts of your message in the same order. (We talk from experience. Finding those kinds of bugs is time consuming and frustrating if found.)
+
+## ASAPSerialization
+ASAP is a protocol. We also had to serialize and deserialize messages. There is a public class [ASAPSerialization](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/utils/ASAPSerialization.html). It works very similar to this previous examples. There are write and read methods for different data types. There is always an InputStream or OutputStream expected. Use an ByteArrayInputStream and ByteArrayOutputStream and replace e.g. ```dais.readUTF()``` with ```readCharSequenceParameter(bais);```
 
 
 

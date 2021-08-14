@@ -18,4 +18,4 @@ We like to think human society as a P2P system. Humans share their thoughts, inf
 
 That is another kind of P2P network. It is a system of autonomous peers. Peers can maybe move. In any case, peers can have information. Peers can meet. Peers can share information. Peer can decide to relay information. This kind of P2P system can use Internet but does not rely on it. 
 
-That is what we do. That is ASAP. That is Shark (SharedKnowledge).
+**That is what we do. That is ASAP. That is Shark (SharedKnowledge).**

@@ -49,6 +49,9 @@ Your applications defines your message structure. Your application can define an
 ```java
 boolean earlier(byte[] messageA, byte[] messageB);
 ```
+
+We use this option in the [SharkMessenger project](https://github.com/SharedKnowledge/SharkMessenger/wiki): [SharkMessageComparison](https://github.com/SharedKnowledge/SharkMessenger/blob/master/src/net/sharksystem/messenger/SharkMessageComparison.java)
+
 You could now produce an ordered list of all received and sent messages.
 ```java
 ASAPMessageCompare yourMessageCompare = ...;

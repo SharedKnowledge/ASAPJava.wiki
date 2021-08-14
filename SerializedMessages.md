@@ -57,7 +57,28 @@ The result is very compact. Take care to write and read all parts of your messag
 ## ASAPSerialization
 ASAP is a protocol. We also had to serialize and deserialize messages. There is a public class [ASAPSerialization](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/utils/ASAPSerialization.html). It works very similar to this previous examples. There are write and read methods for different data types. There is always an InputStream or OutputStream expected. Use an ByteArrayInputStream and ByteArrayOutputStream and replace e.g. ```dais.readUTF()``` with ```readCharSequenceParameter(bais);```
 
+```java
+public class YourMessage {
+...
+    public byte[] serialize() { 
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        ASAPSerialization.writeCharSequenceParameter(this.message, baos);
+        ASAPSerialization.writeLongParameter(this.timestamp, baos);
+        return baos.toByteArray();
+    }
+    public static YourMessage produceYourMessage(byte[] serializedMessage) { 
+        ByteArrayInputStream bais = new ByteArrayInputStream(serializedMessage);
+        CharSequence message = ASAPSerialization.readCharSequenceParameter(bais);
+        long timeStamp = ASAPSerialization.readLongParameter(bais);
+        return new YourMessage(message, timeStamp);
+    }
+}
+```
+Our ASAPSerialization class also offers methods to handle sets of CharSequences (```Set<java.lang.CharSequence>```) and two-dimensional byte arrays (```byte[][]```).
 
+Whatever you decide - please do not even think of using XML and produce a byte array. The overhead is immense.
 
+## complex example
+A more complex example can be found in our SharkMessenger component: [SharkMessage](https://github.com/SharedKnowledge/SharkMessenger/blob/master/src/net/sharksystem/messenger/InMemoSharkMessage.java) makes the described job. It also provides end-to-end encryption and signing. 
 
-[SharkMessage](https://github.com/SharedKnowledge/SharkMessenger/blob/master/src/net/sharksystem/messenger/InMemoSharkMessage.java)
+It is a good point to talk about cryptography. This library supports E2E encryption.

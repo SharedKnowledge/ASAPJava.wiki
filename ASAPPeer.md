@@ -19,7 +19,7 @@ Peers can establish a point-to-point connection. We talk about an _ASAP Encounte
 Peers exchange messages during each encounter. Peers remember their encounter. Message are only sent one time to another peer. 
 This memory is based on the era concept. Developers do not have to deal with this era concept. The following section can be read as _just for your information_
 
-## Era
+## era
 Era is a non-negative integer value. The initial era is 0 (zero). The era is kept persistent. Era is incremented each time an ASAP encounter is performed _and_ your application sent a new message _after_ a previous encounter.
 
 Example: There might be two persons using your ASAP based application: Alice and Bob. Your application runs e.g. on their mobile phones. Maybe, you application is a kind of messenger. 
@@ -29,3 +29,6 @@ Let’s also assume, that user Alice has produced a message. Your application wo
 Now, the ASAP peers on both devices establish a connection (e.g. Bluetooth, an Internet connection via an _ASAPHub_). Era on Alice side would be increased to 1 (one). Era in Bob side remains unchanged: No new message was created.
 
 Peer on Bobs’ side would receive a message from Alice. It would know that this message was create in Alice era 0. Both peers would remember that encounter. Alice would remember that it sent any message up to era 0.
+
+## message received listener
+[ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) is an example of a message received listener. It does not to anything useful but illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/index.html?net/sharksystem/asap) object.

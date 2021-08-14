@@ -9,7 +9,7 @@
     * [Platform support for ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#platform-support)
 # App Developer Guide
 * [ASAP Java Doc](http://sharksystem.net/asap/javadoc/index.html?net/sharksystem/asap)
-* [ASAPPeer](./Concept)
+* [ASAPPeer](./ASAPPeer)
 * [In a nutshell](./Implement-an-ASAP-application)
 * Build an app in five steps
      * [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))

@@ -44,6 +44,20 @@ ASAPMessages messages = channel.getMessages();
 ```
 This code would produce a list messages including sent _and received_ messages. Sent messages would come first, followed by received messages in an arbitrary order.
 
+Your applications define message structure. Your application would be able to define an order between message if their is one. You could implement a [ASAPMessageCompare](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageCompare.html) object. It must only implement a single method: 
+
+```java
+boolean earlier(byte[] messageA, byte[] messageB);
+```
+
+You could produce an ordered list of messages received from all peers including the local one.
+```java
+ASAPMessageCompare yourMessageCompare = ...;
+// produce an ordered list of messages
+ASAPMessages messages = channel.getMessages(yourMessageCompare );
+```
+
+
 
 
 Each ASAP application keeps its data in an [ASAPStorage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPStorage.html). There are as many ASAPStorage in a peer as applications.

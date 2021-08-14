@@ -14,6 +14,8 @@ alicePeer.sendASAPMessage(YOUR_APP_NAME, YOUR_URI, serializedData);
 // message is stored in the peer
 ```
 
-Peers can establish a point-to-point connection. We talk about an _ASAP Encounter_
+Peers can establish a point-to-point connection. We talk about an _ASAP Encounter_. 
+Peers exchange messages during each encounter. Peers remember their encounter. Message are only sent one time to another peer. 
+This memory is based on the era concept. Developers do not have to deal with this era concept. The following section can be read as _just for your information_
 
-
+## Era

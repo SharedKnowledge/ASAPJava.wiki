@@ -1,3 +1,20 @@
+ASAP peers received message from to sources:
+
+* applications use their local peers to deliver messages
+* peers receive message during an encounter and notify their listeners
+
+All messages are stored in a local [ASAPStorage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPStorage.html).
+
+Developers are free to use this storage. Developers can also choose to ignore this storage an implement their own data management. 
+Application get informed about any received message and can store it e.g. in a local data base. You can ignore this chapter in that case.
+
+Messenger like applications should consider using the storage. ASAP comes very close to a messenger by design. ASAPStorage offers methods which
+make implementing a messenger app very simple.
+
+TODO
+
+
+
 Each ASAP application keeps its data in an [ASAPStorage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPStorage.html). There are as many ASAPStorage in a peer as applications.
 
 There is not need for ASAP application to access those storages at all. On the contrary, it is a really good idea to build an ASAP application that uses this library only as it was planned to be: a message routing protocol.

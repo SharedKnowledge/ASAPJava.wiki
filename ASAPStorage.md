@@ -1,4 +1,4 @@
-There are two ASAP messages source.
+There are two ASAP message sources.
 
 * applications use their local peers to deliver messages
 * peers receive message during an encounter and notify their listeners

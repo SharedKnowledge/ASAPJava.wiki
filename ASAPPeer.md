@@ -41,3 +41,15 @@ ASAPMessageReceivedListener aliceMessageReceivedListener =
 
 alicePeer.addASAPMessageReceivedListener(YOUR_APP_NAME, aliceMessagaliceMessageReceivedListener);
 ```
+## opportunistic / ASAP routing
+Developers do not have to deal with any communication detail. ASAP peers will send messages whenever possible. This behaviour is called opportunistic. ASAP is an opportunistic protocol. 
+
+Developers do not have to deal with any communication detail. ASAP peers will send messages whenever possible. This behaviour is called opportunistic. ASAP is an opportunistic protocol. 
+
+ASAP peers also deliver received messages which makes any ASAP peer a router. This behaviour can be switched off in an upcoming version of this library. 
+
+Bob received e.g. a message from Alice (produced in her era 0). Lets assume an encounter of Bob and Clara. Clara would receive Alice’ message. Clara would be in sync with Alice up to her era 0.
+
+
+
+

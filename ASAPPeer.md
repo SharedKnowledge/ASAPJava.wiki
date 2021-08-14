@@ -56,7 +56,7 @@ Working example can be found in this [mock and template package](https://github.
 We use [ASAPPeerTestFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html). It extends [ASAPPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) which is an ASAPPeer-Implementation based on file system. Actually, it 
 is the only implementation right now. It runs in any Java environment including Android and on Raspberry.
 
-We recommend to copy [UseThisAsTemplate4YourAppTests](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/mockAndTemplates/UseThisAsTemplate4YourAppTests.java) into your project and get familiar and get familiar with this opportunistic mobile P2P system.
+We recommend to copy [UseThisAsTemplate4YourAppTests](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/mockAndTemplates/UseThisAsTemplate4YourAppTests.java) into your project and get familiar with this opportunistic mobile P2P system.
 
 
 

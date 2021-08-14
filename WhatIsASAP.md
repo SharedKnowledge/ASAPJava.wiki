@@ -12,3 +12,10 @@ Both classes of P2P systems are based on an IP network, most likely the **Intern
 Internet was build to avoid a loss of communication after a large scale nuclear strike. Internet is a decentralized networks that adopts to changing communication paths. It is not about data. It is about relaying data over a changing network over greater distances. 
 
 Internet as its whole can hardly be shut down. Internet traffic is watched, though. Internet access can get lost or can be deliberately restricted. A natural disaster that destroys local communication infrastructure has the same effect as a dictatorial regime that cuts connection.
+
+## Humanity as most resilient P2P
+We like to think human society as a P2P system. Humans share their thoughts, information and many more when they meet. Each encounter is a chance to share something. Internet brought people together over great distances. But human interaction worked great without a centralized network over thousands of years and still works fine of no communication infrastructure is available.
+
+That is another kind of P2P network. It is a system of autonomous peers. Peers can maybe move. In any case, peers can have information. Peers can meet. Peers can share information. Peer can decide to relay information. This kind of P2P system can use Internet but does not rely on it. 
+
+That is what we do. That is ASAP. That is Shark (SharedKnowledge).

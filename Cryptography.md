@@ -31,7 +31,7 @@ byte[] signedContent = baos.toByteArray();
 
 // send signedContent as ASAP message..
 ```
-
+There is nothing really new in this code, except the signing: ```ASAPCryptoAlgorithms.sign(content, asapKeyStore)```. It is as simple as that. ```sign``` is a static method. It requires the content which is to be signed and a reference to our key store. It produces a signature. Signature and your content are combined and voilá - you can send a signed message into your ASAP based P2P network.
 
 
 missing / re-write: 

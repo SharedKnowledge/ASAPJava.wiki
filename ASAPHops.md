@@ -9,5 +9,10 @@ ASAP is different. It is an opportunistic protocol and takes any (point-to-point
 ASAP provides your application with the trace of each single message. Why? We do not know. But if your app is interested – this library provides the means. If not, ignore it.
 
 # message received
+Let's have again a look into our [ASAPMessageReceivedListener](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessageReceivedListener.html).
+
+```java
+void asapMessagesReceived(ASAPMessages messages, String senderE2E, List<ASAPHop> asapHops) throws IOException;
+```
 
 [ASAPHop](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPHop.html)

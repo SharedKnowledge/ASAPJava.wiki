@@ -14,6 +14,8 @@ There are two classes that help: [ASAPCryptoAlgorithms](http://sharksystem.net/a
 # Signing / Verifying
 Your application messages will most probably have several parts, see [chapter about message serialization](./SerializedMessages). A signatur is just an additional part of your message.
 
+## signing
+
 ```java
 byte[] yourMessage = ... // already created with all parts
 ASAPKeyStore asapKeyStore = ... // we see later how to get this reference.
@@ -31,7 +33,26 @@ byte[] signedContent = baos.toByteArray();
 
 // send signedContent as ASAP message..
 ```
-There is nothing really new in this code, except the signing: ```ASAPCryptoAlgorithms.sign(content, asapKeyStore)```. It is as simple as that. ```sign``` is a static method. It requires the content which is to be signed and a reference to our key store. It produces a signature. Signature and your content are combined and voilá - you can send a signed message into your ASAP based P2P network.
+There is nothing really new in this code, except the signing: ```ASAPCryptoAlgorithms.sign(content, asapKeyStore)```. It is as simple as that. ```sign``` is a static method. It requires the content which is to be signed and a reference to our key store. It produces a signature. Signature and your content are combined and voilà - you can send a signed message into your ASAP based P2P network.
+
+## verifying
+Peer receive messages. Signed message can be verified. The following code illustrates how:
+
+```java
+byte[] signedContent = .. // took content it out from received ASAP message
+
+// split message and signature
+ByteArrayInputStream bais = new ByteArrayInputStream(tmpMessage);
+byte[] yourMessage = ASAPSerialization.readByteArray(bais);
+byte[] signature = ASAPSerialization.readByteArray(bais);
+
+// sender - a peerID
+String senderID = ..; // discussion - see text below
+
+// verify
+boolean verified = ASAPCryptoAlgorithms.verify(
+    signedContent , signature, senderID, ASAPKeyStore);
+```
 
 
 missing / re-write: 

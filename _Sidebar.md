@@ -19,9 +19,9 @@
 6. [Utils](./Utils)
 7. [Shark App == Many ASAP Apps](./SharkComponent)
 9. [Go Android](./Android)
-9. [Implement Encounter](./ConnectionHandler)
 # ASAP insides
-[ASAP Procotol](./ASAP-Session)
+* [ASAP Procotol](./ASAP-Session)
+* [Implement Encounter](./ConnectionHandler)
 # Build an app in five steps
 * [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))
 * [Step 2: Start Implementing](./Implement-your-own-Shark-ASAP-application-(2-of-5))

@@ -32,10 +32,7 @@
 * [Step 3: Shark Component](./Implement-your-own-Shark-ASAP-application-(3-of-5))
 * [Step 4: Testing](./Implement-your-own-Shark-ASAP-application-(4-of-5))
 * [Step 5: GUI](./Implement-your-own-Shark-ASAP-application-(5-of-5))
-# Examples
-## ASAP Apps
-* [ASAP projects](./asapProjects)
-## Shark Apps
+# Shark Apps
 * [SharkMessenger](https://github.com/SharedKnowledge/SharkMessenger/wiki)
 * [SharkNet2](https://github.com/SharedKnowledge/SharkNet2Android/wiki)
 

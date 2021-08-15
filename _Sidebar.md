@@ -14,10 +14,10 @@
 3. [Serialize your message](./SerializedMessages)
 4. [E2E Security](./Cryptography)
 5. [ASAPHops](./ASAPHops)
+6. [More setting](./settings)
 6. [Environment Changes](./EnvironmentChanges)
 6. [Utils](./Utils)
 7. [Shark App == Many ASAP Apps](./SharkComponent)
-8. [More setting](./settings)
 9. [Go Android](./Android)
 9. [Implement Encounter](./ConnectionHandler)
 # Build an app in five steps

@@ -7,7 +7,7 @@
 * [Using this library](./Asynchronous-Semantic-Ad-hoc-Protocol#working-with-this-library)
     * [Build Applications with ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#application-development)
     * [Platform support for ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#platform-support)
-# Docs and relevant projects
+# Docs & components
 * [ASAPJava - Java Doc](http://sharksystem.net/asap/javadoc/index.html)
 * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)
 * [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/wiki)

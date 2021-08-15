@@ -4,7 +4,7 @@ There are two kind of communication in distributed systems like ASAP. Two ASAP p
 
 Those two peers are not necessarily creator or receiver of a message. Your application on another (third) peer might have created that message which is meant to reach an additional (forth) peer or even a number of peers. The first two peers do the routing (for which they deserve thankfulness.)
 
-We call the connection between the first two peers a _point-to-point connection_. (We avoid the abbreviation P2P to avoid confusion with Peer-to-Peer). This message exchange can be encrypted and signed to prevent eavesdropping, ensures peers’ identity and prevents message change. You do not have to anything but switch it on, see chapter settings.
+We call the connection between the first two peers a _point-to-point connection_. (We avoid the abbreviation P2P to avoid confusion with Peer-to-Peer). This message exchange can be encrypted and signed to prevent eavesdropping, ensures peers’ identity and prevents message change. You do not have to anything but switch it on, see chapter [setting](./settings).
 
 Message exchange between our third and forth peer is called _end-to-end (E2E) communication_. A sender creates a message and can sign it. Any receiver can verify (or not) senders identity. A sender can also encrypt the whole message. In that case, no peer but the receiver would be able to read this message. You have to do this. This chapter shows how.
 
@@ -51,7 +51,7 @@ String senderID = ..; // discussion - see text below
 
 // verify
 boolean verified = ASAPCryptoAlgorithms.verify(
-    signedContent , signature, senderID, asapKeyStore);
+    signedContent, signature, senderID, asapKeyStore);
 ```
 The first lines are no surprise: We split out message again into your actual message and its signature. We are on receivers’ side now. There is a message from another peer and we plan to verify that signature. We need to now who the sender was. We need its id.
 

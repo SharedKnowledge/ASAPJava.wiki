@@ -17,6 +17,6 @@ void asapMessagesReceived(ASAPMessages messages, String senderE2E, List<ASAPHop>
 
 This method is called each time a new new chunk of messages are received from another peer. We already discussed [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) but not the other two parameters.
 
-
-
+Second parameter provides peer ID of message originator. This peer created this message in the first place. The third parameter is a list of all steps (hops) from this orignal sender to this receiving peer. Each step is described in some details with an object of 
 [ASAPHop](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPHop.html)
+

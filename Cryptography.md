@@ -8,7 +8,12 @@ We call the connection between the first two peers a _point-to-point connection_
 
 Message exchange between our third and forth peer is called _end-to-end (E2E) communication_. A sender creates a message and can sign it. Any receiver can verify (or not) senders identity. A sender can also encrypt the whole message. In that case, no peer but the receiver would be able to read this message. You have to do this. This chapter shows how.
 
+# Helping classes
+There are two classes that help: [ASAPCryptoAlgorithms](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/crypto/ASAPCryptoAlgorithms.html) provides cryptographic algorithms. [ASAPKeyStore](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/crypto/ASAPKeyStore.html) provide the necessary keys. We discuss usage first. Setting up an ASAPKeyStore is discussed later.
+
 # Signing / Verifying
+Your application messages will most probably [chapter SerializedMessages](./SerializedMessages)
+
 
 
 missing / re-write: 

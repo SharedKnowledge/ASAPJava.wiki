@@ -9,7 +9,7 @@
     * [Platform support for ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol#platform-support)
 # Docs and relevant projects
 * [ASAPJava - Java Doc](http://sharksystem.net/asap/javadoc/index.html)
-* [ASAP Hub](https://github.com/SharedKnowledge/ASAPHub/wiki)
+* [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)
 * [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/wiki)
 * [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 # App Developer Guide

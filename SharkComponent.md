@@ -1,7 +1,7 @@
 # Setup
 Before you anything else: Add two additional libraries to your project: [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/releases) and [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/releases).
 
-This is out of the way. Let's talk about our component model. 
+This is out of the way now. Let's talk about our component model. 
 
 # Table of content
 * [Concepts](#what-is-to-be-coordinated)

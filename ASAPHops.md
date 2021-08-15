@@ -27,8 +27,8 @@ DAVID_ID:
 E2E|P2P: BOB_ID | ALICE_ID | uri: sn2://all | era: 0 | appFormat: shark/messenger
 hop#0: sender: BOB_ID | verified: false | encrypted: false | connectionType: Internet
 hop#1: sender: ALICE_ID | verified: false | encrypted: false | connectionType: Internet
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++```
-
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+```
 A peer with id (```DAVID_ID```) received a message. Originator was ```BOB_ID```. It came during an encounter with ```ALICE_ID```. This message took two hops: It was sent from Bob to Alice over an encounter via Internet. This point-to-point connection was neither encrypted nor signed. The seconds hop brought it to David. This encounter had the same quality: Internet, no security at all.
 
 We have no information about E2E security of course. That is part of your application. Assumed you have not provided E2E security, this message was vulnerable. This message was sent in clear text over an Internet connection. It would be quite easy for interested parties to read it.

@@ -76,65 +76,54 @@ Receivers' key store can provide senders' public key or not. With a public key, 
 
 The situation is clear if ```verify``` produces ```true```. Senders' identity is verified.
 
-## Encrypting
-Encrypting a message for a specific recipient is not difficult with an asymmetric key pair. We encrypt the message with recipients’ public key. Unfortunately, Asymmetric cryptographic algorithms are slowly and work only on small data sets. Of course, a data set can be split into encrypt-able parts. We choose another – common – solution.
+# encrypting / decrypting
+Encryption is an algorithm that takes an array of bytes (e.g. your message) and a key.  It produces an array of bytes. That product does not give any hint of the original message. Decryption is another algorithm takes that array of bytes and a key. It produces the original message.
 
-We generate a symmetric key. This key is used to encrypt the data. This key is encrypted with recipients’ public key. We produce now, what we call the _encrypted package_: Recipient name (not encrypted), encrypted symmetric key, encrypted data. 
+The key is interesting. In this context, we can distinguish two general encryption classes: symmetric and asymmetric. The first needs only one key, the later requires two. Both have their pros and cons. 
 
+Symmetric encryption is a lot faster and easier to program. We have to find a way to transmit the key from sender to receiver in a secure way. Asymmetric encryption requires two key: One (receivers’ public key) is taken for encryption. Receiver takes its private key to decrypt the message. We need some kind of public key infrastructure (PKI) to disseminate public key. Good new: We have got one in the ASAP universe: See our [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki) component.
+
+It proofed useful to combine both technologies: We produce a symmetric key for message encryption. This symmetric key is encrypted by receivers’ public key. We call this an encrypted message package. It can easily be produced.
+
+## encrypting
 ```java
 byte[] yourMessage = ... // produced from your application
-CharSequence recipient = "Bob"; // message recipient - "Bob" shall get message
+CharSequence receiverID = ... // message is encrypted for a receiver
 // produce encrypted package
 byte[] yourEncryptedMessage = 
-    ASAPCryptoAlgorithms.produceEncryptedMessagePackage(message, recipient, basicCryptoParameters);
+    ASAPCryptoAlgorithms.produceEncryptedMessagePackage(message, receiverID, asapKeyStore);
 
-yourEngine.add(yourURI, yourEncryptedMessage);
+// send signedContent as ASAP message..
 ```
-Producing that encrypted package is not actually rocket science. We find it useful, to hide this code in [ASAPCryptoAlgorithms](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/ASAPCryptoAlgorithms.java). Keeps application code shorter.
+Any details are hidden from you. You can [check the code](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/crypto/ASAPCryptoAlgorithms.java) if you like. It is free and open.
 
-## Decrypting
-ASAP makes no difference between encrypted message or message in plain text. They are just byte arrays. You can decrypt you message if you know, that the received bytes are actually a serialized encryption package.
+## decrypting
+A receiver can (try to) decrypt such a package.
 
 ```java
-byte[] receivedMessage = ... // received a message which is actually a serialized encryption package
-// put it into an input stream
-ByteArrayInputStream bais = new ByteArrayInputStream(receivedMessage);
-// parse it
+byte[] receivedMessage = ... // got this from another peer
+// produce a package object from received message
 ASAPCryptoAlgorithms.EncryptedMessagePackage
-    encryptedMessagePackage = ASAPCryptoAlgorithms.parseEncryptedMessagePackage(bais);
+    encryptedMessagePackage = ASAPCryptoAlgorithms.parseEncryptedMessagePackage(receivedMessage);
 
-// I am Bob. For me?
-if(encryptedMessagePackage.getRecipient().equals("Bob")) {
-    // encrypt
-    byte[] decryptedMessage = 
-        ASAPCryptoAlgorithms.decryptPackage(encryptedMessagePackage, basicCryptoParameters);
-} // else: not for me - cannot decrypt it
-
+// decrypt it
+byte[] yourMessage = 
+        ASAPCryptoAlgorithms.decryptPackage(encryptedMessagePackage, asapKeyStore);
 ```
-Method ```ASAPCryptoAlgorithms.parseEncryptedMessagePackage()``` separates recipient, encrypted symmetric key and encrypted message from the byte array. Recipient is transmitted in plain text. Any peer can check, if it is recipient. Peer in our examples goes apparently by Bob. The ```ASAPCryptoAlgorithms.decryptPackage()```call will not fail if peer is recipient and has the fitting private key. It returns the decrypted message.
+Decryption fails if this peer is not receiver of the package. It can also fail if sender did not used to public key associated with receivers’ private key. We discuss those topic in our PKI project.
 
+A package can tell its expected receiver, though.
+```java
+CharSequence receiver = encryptedMessagePackage.getRecipient();
+```
 ## Combine signing and encryption
-Signing and encryption can be combined of course. Be sure that you sign first and encrypt afterwards.
+Messages can be signed an encrypted. We strongly suggest to sign first and encrypt this signed message afterwards. Receivers would decrypt first and verify senders’ identity in a second step.
 
-An example of producing and parsing a signed _and_ encrypted message can be found in [SharkNetMessage](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/sharknet/SharkNetMessage.java)
+It is the same code. An running example can be found in our [InMemoSharkMessage class](https://github.com/SharedKnowledge/SharkMessenger/blob/master/src/net/sharksystem/messenger/InMemoSharkMessage.java).
 
+# TODO
 
-missing / re-write: 
-* access Certificates and Keys
-* how to use Cryptoclasses in this lib
-* see [crypto package](http://sharksystem.net/asap/javadoc/net/sharksystem/crypto/package-summary.html)
-* there are changes in v0.6 and higher that have impact on parts of this documentation.
-* Point-to-point encryption fits better to behaviour management. 
-
-[/TODO]
-
-This library helps to encrypt / decrypt and sign and verify your data. It supports both, point-to-point-encryption and end-to-end-encryption. This is not a introduction to cryptography. 
-
-* [Point-to-point security](#point-to-point-security)
-* [End-to-end security](#end-to-end-security)
-* [Setup security environment](#setup-security-environment)
-
-# Point-to-point security
+## Point-to-point security
 An [ASAP session](./ASAP-Session) is initiated when ASAP peers encounter each other. ASAP protocol data units are transmitted during that session from one peer to another. We call it a _point-to-point_ connection. PDUs are not encrypted or signed per default. Maybe it is not even necessary. It depends on the used protocol. If you find you protocol safe enough, you can avoid any additional security settings.
 
 Switching signing and encryption on is simple:
@@ -159,119 +148,3 @@ Encryption works anytime if the security environment had been setup accordingly 
 
 ```alicePeer``` would only process PDUs which encrypted and the signature can be verified. Verifying can fail for two reasons: ```alicePeer``` has a public key of the encountered peer but cannot verify the signature. In that case, the sender cheats about its identity or ```alicePeer``` has a wrong public key. Second reason is a missing public key on ```alicePeer``` side. Either way, the PDU is not processed.
 
-# End-to-end security
-ASAP is a routing protocol. Messages can be send over an arbitrary number of peers (we call those exchanges _hops_) to its recipient. There are lot of good reasons to ensure end-to-end-security: Sender encrypts data for a dedicated recipient. Peer in between would transfer messages but without being able to read the content.
-
-**End-to-end-security is about your application data** - the content in your ASAP message. Peers in between cannot read messages. **Point-to-point-security is about signing the whole PDU.** Each peer can read the message - it works against eavesdropping on the network.
-
-It is also quite often a good idea to sign an application message. If you find it useful keep reading.
-
-## BasicCryptoParameters
-We defined an interface [BasicCryptoParameters](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/BasicCryptoParameters.java). Here is a part of the interface:
-
-```java
-public interface BasicCryptoParameters {
-    PrivateKey getPrivateKey() throws ASAPSecurityException; // get peers' private key
-    PublicKey getPublicKey(CharSequence subjectID) throws ASAPSecurityException; // get public key of a peer
-    PublicKey getPublicKey() throws ASAPSecurityException; // get peers' public key
-}
-```
-You don't need to call those message yourself. You just need a refernce to an object implementing this interface, see [Setup security environment](./setup-security-environment).
-
-More important, there is a class [ASAPCryptoAlgorithms](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/ASAPCryptoAlgorithms.java) which offers very convient ways to do all that nice crypto stuff we need. That's what we discuss in the next sub sections.
-
-## Signing
-You application is made up of peers who exchanges messages. Your message structure is opaque to ASAP. They are just an array of bytes. 
-Signing is simple:
-
-```java
-BasicCryptoParameters basicCryptoParameters; // see above
-ASAPEngine yourEngine = ... // engine of your app
-CharSequence yourUri = ... // optional uri describing your message in your app
-byte[] yourMessage = ... // your application message
-byte[] signature = ASAPCryptoAlgorithms.sign(message, basicCryptoParameters); // sign your message
-
-// produce a message with attached signature
-ByteArrayOutputStream baos = new ByteArrayOutputStream();
-// add signer name - make verification easier.
-ASAPSerialization.writeCharSequenceParameter("Alice", baos);
-// add actual message
-ASAPSerialization.writeByteArray(message, baos);
-// finally: append signature
-ASAPSerialization.writeByteArray(signature, baos);
-// attach signature to message
-byte[] yourSignedMessage = baos.toByteArray();
-
-// let ASAP transmit your signed message which has three parts: signer, message, signature
-yourEngine.add(yourURI, yourSignedMessage);
-```
-First view lines should look familiar. An ASAP engine was produced, a uri defined. You already created a message and plan to disseminate it with ASAP. But you are going to sign it first. It is just a single line of code. Call ```ASAPCryptoAlgorithms.sign```.
-
-A signature is produced. Signing requires your private key that is provided by our ```BasicCryptoParameters``` object, see later. This signature should be transmitted with your data. We produce now a message that consists of three parts: Signer name, signed message and signature. This library provides class [ASAPSerialization](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/utils/ASAPSerialization.java) which makes producing and parsing ASAP related structures to byte arrays very easy. This class is used to produce ASAP PDUs and can help us here as well.
-
-This signed message can now be transmitted with ASAP: ```yourEngine.add```
-
-## Verifying
-Your application received messages. It is most probably notified by an [ASAPChunkListener](../wiki#receive-asap-messages). You decided to let your application to sign their messages. Now, you need to verify those signatures. The transmitted message consists of three parts. They have to be split into signer, message and signature. Afterwards, the signature can be verified.
-
-```java
-CharSequence sender = .. // 
-byte[] receivedASAPMessage = ... // received message
-// split message and signature
-ByteArrayInputStream bais = new ByteArrayInputStream(receivedASAPMessage);
-// read signer
-String signer = ASAPSerialization.readCharSequenceParameter(bais);
-// read message
-byte[] yourMessage = ASAPSerialization.readByteArray(bais);
-// read signature
-byte[] signature = ASAPSerialization.readByteArray(bais);
-
-if(ASAPCryptoAlgorithms.verify(yourMessage, signature, signer, basicCryptoParameters)) {
-    // ok - your application message is verified
-} else {/* it is not */ } 
-```
-
-## Encrypting
-Encrypting a message for a specific recipient is not difficult with an asymmetric key pair. We encrypt the message with recipients’ public key. Unfortunately, Asymmetric cryptographic algorithms are slowly and work only on small data sets. Of course, a data set can be split into encrypt-able parts. We choose another – common – solution.
-
-We generate a symmetric key. This key is used to encrypt the data. This key is encrypted with recipients’ public key. We produce now, what we call the _encrypted package_: Recipient name (not encrypted), encrypted symmetric key, encrypted data. 
-
-```java
-byte[] yourMessage = ... // produced from your application
-CharSequence recipient = "Bob"; // message recipient - "Bob" shall get message
-// produce encrypted package
-byte[] yourEncryptedMessage = 
-    ASAPCryptoAlgorithms.produceEncryptedMessagePackage(message, recipient, basicCryptoParameters);
-
-yourEngine.add(yourURI, yourEncryptedMessage);
-```
-Producing that encrypted package is not actually rocket science. We find it useful, to hide this code in [ASAPCryptoAlgorithms](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/ASAPCryptoAlgorithms.java). Keeps application code shorter.
-
-## Decrypting
-ASAP makes no difference between encrypted message or message in plain text. They are just byte arrays. You can decrypt you message if you know, that the received bytes are actually a serialized encryption package.
-
-```java
-byte[] receivedMessage = ... // received a message which is actually a serialized encryption package
-// put it into an input stream
-ByteArrayInputStream bais = new ByteArrayInputStream(receivedMessage);
-// parse it
-ASAPCryptoAlgorithms.EncryptedMessagePackage
-    encryptedMessagePackage = ASAPCryptoAlgorithms.parseEncryptedMessagePackage(bais);
-
-// I am Bob. For me?
-if(encryptedMessagePackage.getRecipient().equals("Bob")) {
-    // encrypt
-    byte[] decryptedMessage = 
-        ASAPCryptoAlgorithms.decryptPackage(encryptedMessagePackage, basicCryptoParameters);
-} // else: not for me - cannot decrypt it
-
-```
-Method ```ASAPCryptoAlgorithms.parseEncryptedMessagePackage()``` separates recipient, encrypted symmetric key and encrypted message from the byte array. Recipient is transmitted in plain text. Any peer can check, if it is recipient. Peer in our examples goes apparently by Bob. The ```ASAPCryptoAlgorithms.decryptPackage()```call will not fail if peer is recipient and has the fitting private key. It returns the decrypted message.
-
-## Combine signing and encryption
-Signing and encryption can be combined of course. Be sure that you sign first and encrypt afterwards.
-
-An example of producing and parsing a signed _and_ encrypted message can be found in [SharkNetMessage](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/sharknet/SharkNetMessage.java)
-
-# Setup security environment
-[TODO]

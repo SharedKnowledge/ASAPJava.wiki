@@ -3,6 +3,7 @@ Before you anything else: Add two additional libraries to your project: [SharkPe
 
 This is out of the way. Let's talk about our component model. 
 
+# Table of content
 * [Concepts](#what-is-to-be-coordinated)
 * [Shark Component](#shark-component)
 * [Shark Component Factory](#shark-component-factory)

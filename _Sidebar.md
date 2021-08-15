@@ -14,7 +14,7 @@
 3. [Serialize your message](./SerializedMessages)
 4. [E2E Security](./Cryptography)
 5. [ASAPHops](./ASAPHops)
-6. [More setting](./settings)
+6. [ASAP settings](./settings)
 6. [Environment Changes](./EnvironmentChanges)
 6. [Utils](./Utils)
 7. [Shark App == Many ASAP Apps](./SharkComponent)

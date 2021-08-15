@@ -36,5 +36,6 @@
 ## ASAP Apps
 * [ASAP projects](./asapProjects)
 ## Shark Apps
+* [SharkMessenger](https://github.com/SharedKnowledge/SharkMessenger/wiki)
 * [SharkNet2](https://github.com/SharedKnowledge/SharkNet2Android/wiki)
 

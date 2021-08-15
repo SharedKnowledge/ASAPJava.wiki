@@ -37,5 +37,17 @@ It would be a bit different if you used E2E encryption. It would be very difficu
 
 ASAP also works on Ad-hoc networks. Assumed, this message was sent over Bluetooth. In that case, eavesdropping would be nearly impossible. You application could be close to sure that nobody beside Alice, Bob and David became even wind of the fact that any communication happened. E2E encryption would ensure that only Alice and David know the actual content.
 
+That log entry would tell a totally different story:
+
+```
+DAVID_ID:
+++++++++++++++++++++++++++++++++++++++++++ chunkReceived +++++++++++++++++++++++++++++++++++++++++++
+E2E|P2P: BOB_ID | ALICE_ID | uri: sn2://all | era: 0 | appFormat: shark/messenger
+hop#0: sender: BOB_ID | verified: true | encrypted: true | connectionType: Bluetooth
+hop#1: sender: ALICE_ID | verified: true | encrypted: true | connectionType: Onion
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+```
+
+
 ASAP offers means to set information systems which are as open and free as well known server and Internet based messenger apps. ASAP allows also to set up systems which can hide even the fact that this system exists at all to anybody but its users. Have a look at our [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki) project and learn how ASAP P2P systems can use Internet without using a vulnerable server.
 

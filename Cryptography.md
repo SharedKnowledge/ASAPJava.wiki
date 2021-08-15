@@ -76,6 +76,47 @@ Receivers' key store can provide senders' public key or not. With a public key, 
 
 The situation is clear if ```verify``` produces ```true```. Senders' identity is verified.
 
+## Encrypting
+Encrypting a message for a specific recipient is not difficult with an asymmetric key pair. We encrypt the message with recipients’ public key. Unfortunately, Asymmetric cryptographic algorithms are slowly and work only on small data sets. Of course, a data set can be split into encrypt-able parts. We choose another – common – solution.
+
+We generate a symmetric key. This key is used to encrypt the data. This key is encrypted with recipients’ public key. We produce now, what we call the _encrypted package_: Recipient name (not encrypted), encrypted symmetric key, encrypted data. 
+
+```java
+byte[] yourMessage = ... // produced from your application
+CharSequence recipient = "Bob"; // message recipient - "Bob" shall get message
+// produce encrypted package
+byte[] yourEncryptedMessage = 
+    ASAPCryptoAlgorithms.produceEncryptedMessagePackage(message, recipient, basicCryptoParameters);
+
+yourEngine.add(yourURI, yourEncryptedMessage);
+```
+Producing that encrypted package is not actually rocket science. We find it useful, to hide this code in [ASAPCryptoAlgorithms](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/crypto/ASAPCryptoAlgorithms.java). Keeps application code shorter.
+
+## Decrypting
+ASAP makes no difference between encrypted message or message in plain text. They are just byte arrays. You can decrypt you message if you know, that the received bytes are actually a serialized encryption package.
+
+```java
+byte[] receivedMessage = ... // received a message which is actually a serialized encryption package
+// put it into an input stream
+ByteArrayInputStream bais = new ByteArrayInputStream(receivedMessage);
+// parse it
+ASAPCryptoAlgorithms.EncryptedMessagePackage
+    encryptedMessagePackage = ASAPCryptoAlgorithms.parseEncryptedMessagePackage(bais);
+
+// I am Bob. For me?
+if(encryptedMessagePackage.getRecipient().equals("Bob")) {
+    // encrypt
+    byte[] decryptedMessage = 
+        ASAPCryptoAlgorithms.decryptPackage(encryptedMessagePackage, basicCryptoParameters);
+} // else: not for me - cannot decrypt it
+
+```
+Method ```ASAPCryptoAlgorithms.parseEncryptedMessagePackage()``` separates recipient, encrypted symmetric key and encrypted message from the byte array. Recipient is transmitted in plain text. Any peer can check, if it is recipient. Peer in our examples goes apparently by Bob. The ```ASAPCryptoAlgorithms.decryptPackage()```call will not fail if peer is recipient and has the fitting private key. It returns the decrypted message.
+
+## Combine signing and encryption
+Signing and encryption can be combined of course. Be sure that you sign first and encrypt afterwards.
+
+An example of producing and parsing a signed _and_ encrypted message can be found in [SharkNetMessage](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/sharknet/SharkNetMessage.java)
 
 
 missing / re-write: 

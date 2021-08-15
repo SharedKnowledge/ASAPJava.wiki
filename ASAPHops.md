@@ -15,4 +15,8 @@ Let's have again a look into our [ASAPMessageReceivedListener](http://sharksyste
 void asapMessagesReceived(ASAPMessages messages, String senderE2E, List<ASAPHop> asapHops) throws IOException;
 ```
 
+This method is called each time a new new chunk of messages are received from another peer. We already discussed [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) but not the other two parameters.
+
+
+
 [ASAPHop](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPHop.html)

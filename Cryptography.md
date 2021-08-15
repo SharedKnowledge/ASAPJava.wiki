@@ -12,7 +12,25 @@ Message exchange between our third and forth peer is called _end-to-end (E2E) co
 There are two classes that help: [ASAPCryptoAlgorithms](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/crypto/ASAPCryptoAlgorithms.html) provides cryptographic algorithms. [ASAPKeyStore](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/crypto/ASAPKeyStore.html) provide the necessary keys. We discuss usage first. Setting up an ASAPKeyStore is discussed later.
 
 # Signing / Verifying
-Your application messages will most probably [chapter SerializedMessages](./SerializedMessages)
+Your application messages will most probably have several parts, see [chapter about message serialization](./SerializedMessages). A signatur is just an additional part of your message.
+
+```java
+byte[] yourMessage = ... // already created with all parts
+ASAPKeyStore asapKeyStore = ... // we see later how to get this reference.
+// sign it
+byte[] signature = ASAPCryptoAlgorithms.sign(content, asapKeyStore);
+
+// compose a new message with your content and the signature
+baos = new ByteArrayOutputStream();
+// add your message content
+ASAPSerialization.writeByteArray(content, baos); 
+// add signature
+ASAPSerialization.writeByteArray(signature, baos);
+// attach signature to message
+byte[] signedContent = baos.toByteArray();
+
+// send signedContent as ASAP message..
+```
 
 
 

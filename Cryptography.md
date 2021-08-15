@@ -51,8 +51,31 @@ String senderID = ..; // discussion - see text below
 
 // verify
 boolean verified = ASAPCryptoAlgorithms.verify(
-    signedContent , signature, senderID, ASAPKeyStore);
+    signedContent , signature, senderID, asapKeyStore);
 ```
+The first lines are no surprise: We split out message again into your actual message and its signature. We are on receivers’ side now. There is a message from another peer and we plan to verify that signature. We need to now who the sender was. We need its id.
+
+Where to get it? It depends on your application. In most case, you message would contain a sender ID. In that case, you would simply take it out of your message. You could also put sender ID into each ASAP message uri. The uri is part of each ASAP message and is e.g. known in your message received listener. It is your job but can easily be solved.
+
+The actual verification is done in the last line. This call can produce a ```false``` in two cases: 
+* Receiver has not got senders' public key (yet). There is no chance to verify the signature without it.
+* This message was not signed by the sender.
+
+We can rule out the first option:
+
+```java
+try {
+    asapKeyStore.getPublicKey(senderID);
+    // we have got the key. 
+}
+catch(ASAPSecurityException e) {
+    // there is no key - we cannot verify
+}
+```
+Receivers' key store can provide senders' public key or not. With a public key, a failed verification would proof a tempered message. Sending peer was not what it claimed to be. You cannot decide without a public key.
+
+The situation is clear if ```verify``` produces ```true```. Senders' identity is verified.
+
 
 
 missing / re-write: 

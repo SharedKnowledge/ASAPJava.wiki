@@ -1,4 +1,7 @@
-ASAP peer behaviour can be defined by some setting. 
+ASAP peer behaviour can be defined by some setting.
+ 
+* [Point-to-point security](#point-to-point-security)
+* [ASAP Routing](#asap-routing)
 
 # Point-to-point security
 An [ASAP session](./ASAP-Session) is initiated when ASAP peers encounter each other. ASAP protocol data units are transmitted during that session from one peer to another. We call it a _point-to-point_ connection. PDUs are not encrypted or signed per default. Maybe it is not even necessary. It depends on the used protocol. If you find you protocol safe enough, you can avoid any additional security settings.
@@ -25,3 +28,11 @@ Encryption works anytime if the security environment had been setup accordingly 
 
 ```alicePeer``` would only process PDUs which encrypted and the signature can be verified. Verifying can fail for two reasons: ```alicePeer``` has a public key of the encountered peer but cannot verify the signature. In that case, the sender cheats about its identity or ```alicePeer``` has a wrong public key. Second reason is a missing public key on ```alicePeer``` side. Either way, the PDU is not processed.
 
+# ASAP Routing
+ASAP peers exchange messages during an encounter. Routing is an essential feature of ASAP. Peers also exchange received messages. Alice might get a message from Bob. Alice would send this message to Clara during an encounter. This feature can be set on or off. We highly recommend to set it on.
+
+```java
+ASAPPeer peer = ...;
+peer.setASAPRoutingAllowed(APP_NAME, false); // switch routing off for this app
+peer.setASAPRoutingAllowed(APP_NAME, true); // switch routing on again - better
+```

@@ -44,6 +44,8 @@ There must be a single interface (or class) that describes your ASAP application
 
 The ```@ASAPFormats``` annotation is mandatory. All supported formats must be declared with the ```formats``` parameter. That's it. You have successfully declared your ASAP application as Shark Component. Other example(s): [CertificateExchange](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java)
 
+That is actually a bad example. We strongly suggest to use a **single format for each application**. Nevertheless, in rare cases, more than one is necessary. Just one format is better, though.
+
 # Shark Component Factory
 Who could better describe the creation of your application then you? You do not want to explain others how to do this? Even if you would: Would you like to read lengthy explanations of others? I do not think so.
 

@@ -114,7 +114,7 @@ Decryption fails if this peer is not receiver of the package. It can also fail i
 
 A package can tell its expected receiver, though.
 ```java
-CharSequence receiver = encryptedMessagePackage.getRecipient();
+CharSequence receiver = encryptedMessagePackage.getReceiver();
 ```
 ## Combine signing and encryption
 Messages can be signed an encrypted. We strongly suggest to sign first and encrypt this signed message afterwards. Receivers would decrypt first and verify senders’ identity in a second step.

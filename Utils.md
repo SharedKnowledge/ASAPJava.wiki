@@ -31,6 +31,18 @@ class YourClass implements AlarmClockListener {
 ```
 
 # PeerIDHelper
+ASAP peer need a unique identifier. If you do not get this identifier from somewhere else, feel free to use [PeerIDHelper](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/utils/PeerIDHelper.html).
+
+```java
+String id_0 = PeerIDHelper.createUniqueID();
+String id_1 = PeerIDHelper.createUniqueID();
+
+if(PeerIDHelper.sameId(id_0, id_1) 
+    System.out.print("something is very wrong here");
+
+if(!PeerIDHelper.sameId(id_0, id_0) 
+    System.out.print("also wrong");
+```
 
 # StreamLinks
 Some tricky things came up first when implementing the ASAPHub. The same thing came up in another corner of the project which brought the package streams in this core library.

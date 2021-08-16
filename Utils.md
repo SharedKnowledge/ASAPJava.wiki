@@ -37,4 +37,21 @@ Some tricky things came up first when implementing the ASAPHub. The same thing c
 
 Here was the task: There is a process. This process has two connections (e.g. a TCP connection) to two other processes (maybe on other machines). Each connection consists of an output- and input stream. Now, this process most connection both processes. It shall act as a mediator. Why? Have a look at our ASAPHub project for an answer. How do we do this? Meet class [StreamPairLink](http://sharksystem.net/asap/javadoc/net/sharksystem/streams/StreamPairLink.html).
 
+```java
+// we have to stream to one process
+InputStream isA, OutputStream osA;
+// we have to stream to another process
+InputStream isB, OutputStream osB;
+
+// we can create stream pairs
+StreamPair pairA = new StreamPairImpl(isA, osA);
+StreamPair pairA = new StreamPairImpl(isA, osA);
+
+// we can link them
+StreamPairLink link = new StreamPairLink(
+    pairA, 
+    "connection to A" // makes debuggung message readable
+    pairb, "connection to B");
+```
+The ```link``` object is a thread. It is already started with the constructor. Now, both process can communicate over this process.
 

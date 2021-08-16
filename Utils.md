@@ -74,6 +74,9 @@ StreamPair pairB = new StreamPairWrapper(isB, osB);
 
 // we can link them
 StreamPairLink link = new StreamPairLink(pairA, "A", pairB, "B");
-```
 
+// somewhere in your code - e.g. after a timeout
+pairA.close();
+```
+What happens? ```pairA``` is a wrapped stream pair. The close() would _not close_ ```isA``` or ```osA```. Each subsequent read or write call would produce an IOException. It would behave as closed but the original connection is still there. We used that wrapper on both side of the channel. We found it helpful.
 

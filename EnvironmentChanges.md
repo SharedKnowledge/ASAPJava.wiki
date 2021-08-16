@@ -54,3 +54,11 @@ private class YourApplication implements ASAPEnvironmentChangesListener /*, .. *
 The object implements the interface itself in this case.
 
 # ASAPChannelContentChangedListener
+Your application can subscribe with an object that implements [ASAPChannelContentChangedListener](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPChannelContentChangedListener.html).
+
+Your listener is informed about newly arrived message by a call of this method:
+```java
+void asapChannelContentChanged(CharSequence format, CharSequence uri, int era) 
+```
+
+What is the difference to ASAPMessageReceivedListener? There are no message is either parameter but very specific description where to find new messages in the ASAPStorage. This listener comes in handy for application how make use of [ASAPStorage](https://github.com/SharedKnowledge/ASAPJava/wiki/ASAPStorage). A messenger like application has no need for its own persistent storage. It can directly use ASAPChannels. It just needs to be informed about a change in a channel to update a user interface. In most cases, format and uri are fully sufficient information.

@@ -33,3 +33,8 @@ class YourClass implements AlarmClockListener {
 # PeerIDHelper
 
 # StreamLinks
+Some tricky things came up first when implementing the ASAPHub. The same thing came up in another corner of the project which brought the package streams in this core library.
+
+Here was the task: There is a process. This process has two connections (e.g. a TCP connection) to two other processes (maybe on other machines). Each connection consists of an output- and input stream. Now, this process most connection both processes. It shall act as a mediator. Why? Have a look at our ASAPHub project for an answer. How do we do this? Meet class [StreamPairLink](http://sharksystem.net/asap/javadoc/net/sharksystem/streams/StreamPairLink.html).
+
+

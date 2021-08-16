@@ -1,11 +1,10 @@
-# Environment
-Environment can be a very different thing. It depends in what hardware an app runs and in what context it is used. There is just one thing we can sum up under environment in this most general ASAP project: Is there a peer encounter or not.
+We already know the [ASAPMessageReceivedListener](https://github.com/SharedKnowledge/ASAPJava/wiki/ASAPPeer#message-received-listener).
 
-We choose to use a slightly different terminology and call it **online peers**. From that perspective, there is an online peer list which changes whenever a connection can be established or an existing one gets lost.
+There are other listeners:
+* [ASAPEnvironmentChangesListener](#asapenvironmentchangeslistener)
+* [ASAPChannelContentChangedListener](#asapchannelcontentchangedlistener)
 
-There is a listener for this.
-
-## ASAPEnvironmentChangesListener
+# ASAPEnvironmentChangesListener
 The [ASAPEnvironmentChangesListener](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPEnvironmentChangesListener.html) interface has got a single method.
 
 ```java
@@ -53,3 +52,5 @@ private class YourApplication implements ASAPEnvironmentChangesListener /*, .. *
     peer.addASAPEnvironmentChangesListener(this);
 ```
 The object implements the interface itself in this case.
+
+# ASAPChannelContentChangedListener

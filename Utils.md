@@ -43,6 +43,7 @@ if(PeerIDHelper.sameId(id_0, id_1)
 if(!PeerIDHelper.sameId(id_0, id_0) 
     System.out.print("also wrong");
 ```
+Each call creates another id. Ids can be compared.
 
 # StreamLinks
 Some tricky things came up first when implementing the ASAPHub. The same thing came up in another corner of the project which brought the package streams in this core library.

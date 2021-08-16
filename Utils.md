@@ -45,13 +45,35 @@ InputStream isB, OutputStream osB;
 
 // we can create stream pairs
 StreamPair pairA = new StreamPairImpl(isA, osA);
-StreamPair pairA = new StreamPairImpl(isA, osA);
+StreamPair pairB = new StreamPairImpl(isB, osB);
 
 // we can link them
 StreamPairLink link = new StreamPairLink(
     pairA, 
     "connection to A" // makes debuggung message readable
-    pairb, "connection to B");
+    pairB, "connection to B");
 ```
 The ```link``` object is a thread. It is already started with the constructor. Now, both process can communicate over this process.
+What happens if one process closes a channel? We close the other stream pair as well. Result? Process A closes its socket. This mediator process
+(```link``` object) gets informed (IOException). It closes socket to B which is informed as well.
+
+## StreamPairWrapper
+It became more complex. Same setting: Process in the middle connected to two others A and B e.g. with a socket. Now... We want to borrow that connection on either side to another process. This process writes and reads data. And - and that is the challenge – once it is done, it closes its connection.
+
+The socket would be closed on two sides A and B. But we did not want the socket to be killed. We want to use after the process stopped. How can we solve this problem? Meet class [StreamPairWrapper](http://sharksystem.net/asap/javadoc/net/sharksystem/streams/StreamPairWrapper.html).
+
+```java
+// we have to stream to one process
+InputStream isA, OutputStream osA;
+// we have to stream to another process
+InputStream isB, OutputStream osB;
+
+// we can create stream pairs
+StreamPair pairA = new StreamPairWrapper(isA, osA);
+StreamPair pairB = new StreamPairWrapper(isB, osB);
+
+// we can link them
+StreamPairLink link = new StreamPairLink(pairA, "A", pairB, "B");
+```
+
 

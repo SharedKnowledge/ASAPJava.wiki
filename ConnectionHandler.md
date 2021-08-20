@@ -11,6 +11,8 @@ public interface ASAPConnectionHandler {
         Set<CharSequence> appsWhiteList, 
         Set<CharSequence> appsBlackList // define black/white list of peers
     ) throws IOException, ASAPException;
+...
+}
 ```
 This interface does not explain how to create a point-to-point connection. It can be used if such a connection was created.
 

@@ -1,5 +1,5 @@
 There is a lot talking about our _ASAP encounter_. It is quite prosaic on developer level. There is an interface 
-[ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html) that defines variants that defines variants of a single method. Here is the full version. Variants just use defaults.
+[ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html) actual defines a single method, see below. All other methods are just variantes using default values for some parameter.
 
 ```java
 public interface ASAPConnectionHandler {
@@ -14,9 +14,11 @@ public interface ASAPConnectionHandler {
 ...
 }
 ```
-This interface does not explain how to create a point-to-point connection. It can be used if such a connection was created.
+This interface does not explain _how_ to create a point-to-point connection. It is to be used after such a connection was created.
 
-There other libs, like [ASAPAndroid] how deal with establishing a point-to-point connection. In the end, a pair of streams is created (input and output stream). Anybody who created such a connection is very aware of the kind of connection. Take one from our list, defined in [EncounterConnectionType]( http://sharksystem.net/asap/javadoc/net/sharksystem/asap/EncounterConnectionType.html).
+There are other libs, like [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) who deal with establishing a point-to-point connection. 
+
+In the end, a pair of streams (input and output stream) is created. Anybody who creates a connection is aware of its kind (Bluetooth etc.) Take one of this list from [EncounterConnectionType]( http://sharksystem.net/asap/javadoc/net/sharksystem/asap/EncounterConnectionType.html).
 
 Point-to-point security can be switched on or off with two flags (encrypt, sign). ```encrypt == true``` would encrypt any message send over this connection. Note, encryption requires a public key of message receiver on senders’ side. Nothing is sent if there is no such key. That is a good thing. If security is important you should take it seriously. 
 

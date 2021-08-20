@@ -34,4 +34,4 @@ ASAPConnectionHandler handler = ...;
 ASAPEncounterManager em = new ASAPEncounterManagerImpl(handler);
 ```
 
-It requires an ```ConnectionHandler```. How can you get one? Learn about [ConnectionHandler](./ConnectionHandler).
+It requires an ```ASAPConnectionHandler``` object reference. How can you get one? Learn about [ConnectionHandler](./ConnectionHandler).

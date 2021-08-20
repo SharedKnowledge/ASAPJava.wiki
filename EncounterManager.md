@@ -25,3 +25,8 @@ boolean shouldCreateConnectionToPeer(CharSequence addressOrPeerID, EncounterConn
 This methods helps to avoid the _flickering_. Call this method before launching an encounter and if you already have got a peer id. Call ```handleEncounter```if it return true.
 
 There is another very interesting problem. It comes up sporadic but to often to ignore it. It took more than a day to understand this race condition and another one to solve it. We discusses that issue in the java doc in a variant of [handleEncounter](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPEncounterManager.html#handleEncounter-net.sharksystem.streams.StreamPair-net.sharksystem.asap.EncounterConnectionType-boolean-).
+
+# EncounterManager implementation
+There is a single implementation and there are no plans to implement another one: [ASAPEncounterManagerImpl](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPEncounterManagerImpl.html)
+
+It requires an ```ConnectionHandler```. How can you get one? Learn about [ConnectionHandler](./ConnectionHandler).

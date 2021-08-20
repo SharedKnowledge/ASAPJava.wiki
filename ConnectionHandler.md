@@ -41,5 +41,5 @@ private void startSession() {
         }).start();
     }
 ```
-We put it into a thread because this code is called within a test environment. We do not want to make the test thread stop because it was captured by our ```handleConnection``` algorithm. In more complex environments, we do not call this method directly but use the [EncounterManager](.(EncounterManager) instead.
+We put it into a thread because this code is called within a test environment. We do not want to make the test thread stop because it was captured by our ```handleConnection``` algorithm. In more complex environments, we do not call this method directly but use the [EncounterManager](./EncounterManager) instead.
 

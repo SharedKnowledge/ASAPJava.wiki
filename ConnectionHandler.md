@@ -20,7 +20,7 @@ Point-to-point security can be switched on or off with two flags (encrypt, sign)
 
 Signing only requires access to a local ASAPKeyStore that provides local peers’ private key.
 
-What class implements that interface? [ASAPPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html). We use it in our tests, e.g. [here](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/mockAndTemplates/UseThisAsTemplate4YourAppTests.java). Actually, we use a subclass [ASAPTestPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html#startEncounter-int-net.sharksystem.asap.apps.testsupport.ASAPTestPeerFS-) that makes testing easier. 
+What class implements that interface? [ASAPPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeerFS.html) does. We use it in our tests, e.g. [here](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/mockAndTemplates/UseThisAsTemplate4YourAppTests.java). Actually, we use a subclass [ASAPTestPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html#startEncounter-int-net.sharksystem.asap.apps.testsupport.ASAPTestPeerFS-) that makes testing easier. 
 
 It provides two additional methods: ```startEncounter``` and ```stopEncounter```. Check out the [code](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.java). It has less than 100 lines. Finally, there is the connection establishment:
 

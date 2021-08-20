@@ -29,4 +29,9 @@ There is another very interesting problem. It comes up sporadic but to often to 
 # EncounterManager implementation
 There is a single implementation and there are no plans to implement another one: [ASAPEncounterManagerImpl](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPEncounterManagerImpl.html)
 
+```java
+ASAPConnectionHandler handler = ...;
+ASAPEncounterManager em = new ASAPEncounterManagerImpl(handler);
+```
+
 It requires an ```ConnectionHandler```. How can you get one? Learn about [ConnectionHandler](./ConnectionHandler).

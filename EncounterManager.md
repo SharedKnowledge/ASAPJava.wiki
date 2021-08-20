@@ -36,4 +36,4 @@ ASAPEncounterManager em = new ASAPEncounterManagerImpl(handler);
 
 It requires an ```ASAPConnectionHandler``` object reference. How can you get one? Learn about [ConnectionHandler](./ConnectionHandler).
 
-You should also have a look at our [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki) projects. It makes supports ASAP encounter of plain Internet. We are going to add Onion Networks support (TOR) as soon as possible.
+You should also find out more about our [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki) projects. It makes supports ASAP encounter of plain Internet. We are going to add Onion Networks support (TOR) as soon as possible.

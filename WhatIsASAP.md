@@ -20,4 +20,4 @@ Human society is a different kind of P2P system. Humans meet, share their though
 
 **That is what we do. That is ASAP. That is Shark (SharedKnowledge).**
 
-It is about data sharing between autonomous mobile peers with or without a network infrastructure. We use Internet but do not rely on it.
+It is about data sharing between autonomous mobile peers with or without a network infrastructure. We use Internet but do not rely on it. That is resilence.

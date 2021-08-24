@@ -1,7 +1,6 @@
 # Introduction
 * [Why ASAP](./Home)
 * [Yet another P2P system?](./WhatIsASAP)
-# ASAP - this library
 * [What is ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol)
     * [P2P / P4P](./Asynchronous-Semantic-Ad-hoc-Protocol#peer-to-peer--peer-for-peer)
 * [Using this library](./Asynchronous-Semantic-Ad-hoc-Protocol#working-with-this-library)

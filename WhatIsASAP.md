@@ -16,8 +16,8 @@ The worldwide Internet can hardly be shut down. Internet _access_ can get lost o
 We all know that Internet traffic is watched at least since 2014.
 
 ## Resilient P2P: Humanity, ASAP/Shark
-Human society can be seen as a P2P system of third class. Humans meet, share their thoughts and information. Each encounter is a chance to communicate. Internet brought people together over great distances. But human interaction worked great without a centralized network over thousands of years and still works fine of no communication infrastructure is available. It even works better with Internet.
+Human society is a different kind of P2P system. Humans meet, share their thoughts and information. Each encounter is a chance to communicate. Human interaction worked great without a centralized network over thousands of years and still works fine of no communication infrastructure is available. It works even better with Internet.
 
 **That is what we do. That is ASAP. That is Shark (SharedKnowledge).**
 
-It is about data sharing even with or without a network infrastructure. We use Internet but do not rely on it.
+It is about data sharing between autonomous mobile peers with or without a network infrastructure. We use Internet but do not rely on it.

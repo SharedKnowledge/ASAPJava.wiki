@@ -9,7 +9,7 @@ Both P2P system classes use IP network, most likely the **Internet**. That's an 
 
 ## Internet makes communication resilient but..
 
-Internet was build to avoid a loss of communication after a large scale nuclear strike. Internet is a decentralized adaptive network. It is not about data or application logic. Internet can route data over a world-wide network. There is no such thing like _Internet application_. There are applications using the Internet, like a lot of P2P systems.
+Internet was build to avoid a loss of communication after a large scale nuclear strike. Internet is a decentralized adaptive network. It is not about data or application logic. Internet can route data over a world-wide network. There is no such thing as an _Internet application_. There are applications using the Internet, like a lot of P2P systems.
 
 The worldwide Internet can hardly be shut down. Internet _access_ can get lost or can deliberately be restricted. A natural disaster can have same effect as a dictatorship: Limited or lost Internet connectivity. Applications need a way to access a router in Internet. There is no Internet access if that last mile is gone / or resticted.
 

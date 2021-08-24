@@ -1,11 +1,11 @@
 # Peer-to-peer
-All P2P systems are about data. There are at least to classes of P2P systems, though.
+All P2P systems are about data. Their are two major classes of P2P system with very different goals.
 
-**DHT, Chord, Pastry, Kademlia** are created to optimized network throughput. E.g. huge data (like a video) are split into pieces and distributed over several peers instead of a single server. Application would reassemble this huge resource by its pieces. Network throughput gets better if pieces take different ways through the network. Kademlia introduced means to duplicate resources.
+**DHT, Chord, Pastry, Kademlia** are created to optimized network throughput. Huge data (like a video) are split into pieces and distributed over several peers instead of a single server. Application would reassemble this huge resource by its pieces. Network throughput if optimzed if pieces take different ways through the network. That is what those P2P system to: **data allocation**. Kademlia introduced even means to _duplicate_ resources.
 
-**Blockchains** are different. All peers need all information to produce a consensus, e.g. if transaction is valid. It is not about network throughput but consensus.
+**Blockchains** are different. All peers need all information to produce a consensus, e.g. if financial transaction is valid. It is not about network throughput but **consensus** in a group of peers.
 
-Both classes of P2P systems are based on an IP network, most likely the **Internet**. Those systems do not run without Internet access. That's an interesting fact since P2P is often associated with resilience. That is only partly true. A blockchain can work if a number of peers go offline. DHT would not. No blockchain based application would work without Internet access, though.
+Both P2P system classes use IP network, most likely the **Internet**. That's an interesting fact since P2P is often associated with _resilience_. That is only partly true. A blockchain can work if a number of peers are offline. DHT would not. No blockchain based _application_ would work without Internet access.
 
 ## Internet makes communication resilient but..
 

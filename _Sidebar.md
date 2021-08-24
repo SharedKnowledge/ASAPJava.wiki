@@ -2,11 +2,6 @@
 * [Why ASAP](./Home)
 * [Yet another P2P system?](./WhatIsASAP)
 * [What is ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol)
-# Docs & components
-* [ASAPJava - Java Doc](http://sharksystem.net/asap/javadoc/index.html)
-* [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)
-* [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/wiki)
-* [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 # App Developer Guide
 1. [ASAPPeer](./ASAPPeer)
 2. [ASAPStorage](./ASAPStorage)
@@ -18,6 +13,11 @@
 6. [Utils](./Utils)
 7. [Shark App == Many ASAP Apps](./SharkComponent)
 9. [Go Android](./Android)
+# Docs & components
+* [ASAPJava - Java Doc](http://sharksystem.net/asap/javadoc/index.html)
+* [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)
+* [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/wiki)
+* [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 # ASAP insides
 * [ASAP Procotol](./ASAP-Session)
 * [ConnectionHandler](./ConnectionHandler)

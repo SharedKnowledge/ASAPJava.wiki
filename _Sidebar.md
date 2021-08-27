@@ -12,7 +12,7 @@
 6. [Change Listener](./EnvironmentChanges)
 6. [Utils](./Utils)
 7. [Shark App == Many ASAP Apps](./SharkComponent)
-9. [Go Android](./Android)
+9. [Go Android](https://github.com/SharedKnowledge/ASAPAndroid/wiki)
 # Docs & components
 * [ASAPJava - Java Doc](http://sharksystem.net/asap/javadoc/index.html)
 * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)

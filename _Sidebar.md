@@ -3,6 +3,7 @@
 * [Yet another P2P system?](./WhatIsASAP)
 * [What is ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol)
 # Developer Guide
+0. [Setup](./Setup)
 1. [ASAPPeer](./ASAPPeer)
 2. [ASAPStorage](./ASAPStorage)
 3. [Serialize your message](./SerializedMessages)

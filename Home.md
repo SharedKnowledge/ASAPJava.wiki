@@ -32,7 +32,7 @@ We all know that Internet traffic is watched at least since 2014.
 ## Resilient P2P: Humanity, ASAP/Shark
 Human society is a different kind of P2P system. Humans meet, share their thoughts and information. Each encounter is a chance to communicate. Human interaction worked great without a centralized network over thousands of years and still works fine of no communication infrastructure is available. It works even better with Internet.
 
-**That is what we do. That is ASAP. That is Shark (SharedKnowledge).**
+**That is what we do. That is Shared Knowledge (Shark).**
 
 It is about data sharing between autonomous mobile peers with or without a network infrastructure. We use Internet but do not rely on it. That is resilence.
 
@@ -45,8 +45,10 @@ If you want to implement a mobile app for smartphones using e.g. Bluetooth, Wifi
 
 ASAP supports address- but even more _content based routing_. IP routing is address based. Data packages are transmitted towards an address regardless of its content. Data are routed based on a **semantic** content description with content based routing networks. 
 
-ASAP _is not_ an ad-hoc routing protocol like DSDV or DSR. Those protocols refuse routing whenever no connection between nodes exists in any given moment. ASAP is a [store and forward protocol](https://en.wikipedia.org/wiki/Store_and_forward) instead. It can run as pure [gossip protocol](https://en.wikipedia.org/wiki/Gossip_protocol). It is an **asynchronous** protocol.
+ASAP _is not_ an ad-hoc routing protocol like DSDV or DSR. Those protocols refuse routing whenever no connection between nodes exists in any given moment. ASAP is a [store and forward protocol](https://en.wikipedia.org/wiki/Store_and_forward) instead. It can run as pure [gossip protocol](https://en.wikipedia.org/wiki/Gossip_protocol). It is an **asynchronous protocol**.
 
 ASAP has some small similarities to [software agents](https://en.wikipedia.org/wiki/Software_agent). ASAP is not an agent language nor protocol. ASAP would be a suitable basis of an agent protocol for mobile decentralized ad-hoc networks, though.
 
 ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focuses on decentralized communication but in mobile ad-hoc networks. ASAP is not an overlay network of an IP network. It has less requirements.
+
+**That is our Asynchronous Semantic Ad-hoc Protocol (ASAP)**.

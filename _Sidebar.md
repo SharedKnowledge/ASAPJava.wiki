@@ -16,8 +16,8 @@
 9. [Go Android](https://github.com/SharedKnowledge/ASAPAndroid/wiki)
 # Docs & components
 * [ASAPJava - Java Doc](http://sharksystem.net/asap/javadoc/index.html)
+* [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki)
 * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)
-* [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/wiki)
 * [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 # ASAP insides
 * [ASAP Procotol](./ASAP-Session)

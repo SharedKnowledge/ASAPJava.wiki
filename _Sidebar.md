@@ -1,5 +1,6 @@
 # Introduction
 * [Why ASAP?](./Home)
+* [Why ASAP?](./WhyASAP)
 * [What is ASAP?](./WhatIsASAP)
 # Developer Guide
 0. [Setup](./Setup)

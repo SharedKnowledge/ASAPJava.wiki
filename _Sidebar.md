@@ -23,7 +23,7 @@
 * [ASAP Procotol](./ASAP-Session)
 * [ConnectionHandler](./ConnectionHandler)
 * [EncounterManager](./EncounterManager)
-# Build an app in five steps
+# Build an app in five steps (under construction)
 * [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))
 * [Step 2: Start Implementing](./Implement-your-own-Shark-ASAP-application-(2-of-5))
 * [Step 3: Shark Component](./Implement-your-own-Shark-ASAP-application-(3-of-5))

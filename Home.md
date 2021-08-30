@@ -1,21 +1,38 @@
-# Let's produce mobile decentralized apps
-Most applications follow the client-server paradigm. That's amazing since we know since the 1960th that servers are a single point of failure and a good place to start espionage. Internet protocol and TCP were invented and became the foundation of a world-wide decentralized information system. It is a sad irony that the World-Wide-Web made the Internet technology popular in the 1990th. WWW is a client-server system par excellence including all its drawbacks.
+# Peer-to-peer
+All P2P systems are about data. Their are two major classes of P2P system with very different goals.
 
-The well-known issues from the time of the cold war are back in another context and with other lables: Distributed Denial of Service attacs (DDoS), exploiting private information, blocking web-sites, blocking or spying on communication networks just to name a few. History repeats itself. Very sad.
+**DHT, Chord, Pastry, Kademlia** are created to optimized network throughput. Huge data (like a video) are split into pieces and distributed over several peers instead of a single server. Application would reassemble this huge resource by its pieces. Network throughput if optimzed if pieces take different ways through the network. That is what those P2P system to: **data allocation**. Kademlia introduced even means to _duplicate_ resources.
 
-It is an even sadder irony that a lot of users talk about _Internet applications_ but actually mean client-server-based WWW apps on a mobile phone or their laptops and are the opposite of the decentralized nature of IP.
+**Blockchains** are different. All peers need all information to produce a consensus, e.g. if financial transaction is valid. It is not about network throughput but **consensus** in a group of peers.
 
-Decentralized systems are still a good alternative. Internet was and is a brillant idea. Surveillance capitalism would not work with decentralized apps. Decentralization is a requirement for Internet of Things apps which collect a vast amount of information. 
+Both P2P system classes use IP network, most likely the **Internet**. That's an interesting fact since P2P is often associated with _resilience_. That is only partly true. A blockchain can work if a number of peers are offline. DHT would not. No blockchain based _application_ would work without Internet access.
 
-People do not have access to Internet anytime any anywhere. Local IT infrastructure can be broken, overloaded, too expensive, too risky to be used (spying), no company could envision enough revenue for their shareholders to set up an appropriate infrastructure etc. pp.
+## Internet makes communication resilient but..
 
-## Decentralization - your app / your communication
-Let's think apps decentralized. There are just a few apps which really require a server. Social networks do not - that's for sure. For what reason do we need a log of our very private conversations on a server somewhere in the world? To exchange messages? Really? Internet (IP) is decentralized. The infrastructure is out there - up and running for the better part of a century. 
+Internet was build to avoid a loss of communication after a large scale nuclear strike. Internet is a decentralized adaptive network. It is not about data or application logic. Internet can route data over a world-wide network. There is no such thing as an _Internet application_. There are applications using the Internet, like a lot of P2P systems.
 
-We (IT folks) should start thinking about decentralized systems instead of working on pattern recognization stuff that squeezes out the last piece of information from communications which are meant to be private and which should be handled like this. We should think about systems which really work anywhere and not only in an area with perfect (wireless) Internet availability. We should think of systems which do not have to consider any law regarding privacy because they do not collect private data in the first place.
+The worldwide Internet can hardly be shut down. Internet _access_ can get lost or can deliberately be restricted. A natural disaster can have same effect as a dictatorship: Limited or lost Internet connectivity. Applications need a way to access a router in Internet. There is no Internet access if that last mile is gone or restricted.
 
-We should write real _Internet_ apps - decentralized. Users and not only a few experts should be crystal clear about where their data are and over what networks they are transmitted. Transparency can and should be the goal of the 21st century.
+We all know that Internet traffic is watched at least since 2014.
 
-That is what ASAP is for: A protocol and programmers framework that allows building decentralized systems using Internet but also ad-hoc networks.
+## Resilient P2P: Humanity, ASAP/Shark
+Human society is a different kind of P2P system. Humans meet, share their thoughts and information. Each encounter is a chance to communicate. Human interaction worked great without a centralized network over thousands of years and still works fine of no communication infrastructure is available. It works even better with Internet.
 
+**That is what we do. That is ASAP. That is Shark (SharedKnowledge).**
 
+It is about data sharing between autonomous mobile peers with or without a network infrastructure. We use Internet but do not rely on it. That is resilence.
+
+# What is ASAP (not)
+ASAP is a [routing protocol](https://en.wikipedia.org/wiki/Routing_protocol) on [ISO/OSI layer 3](https://en.wikipedia.org/wiki/OSI_model#Layer_3:_Network_Layer). ASAP uses and requires a layer 2 protocol but differs fundamentaly from IP. ASAP is explicitly defined and implemented to work on unreliable, even short-time connections, especially **ad-hoc networks**. 
+
+_ASAP supports large scale but loosely coupled mobile networks_. It is assumed that devices establish a connection from time to time. It is not assumed that those connections are stable or can be re-established. ASAP apps run on mobile devices which _cannot_ guide its bearer (probably a human) in any direction.
+
+If you want to implement a mobile app for smartphones using e.g. Bluetooth, Wifi-direct - ASAP will most probably fit. IoT systems that harvest data from a bunch of sensors can be an efficient ASAP application, see [ASAP examples apps](./asapProjects).
+
+ASAP supports address- but even more _content based routing_. IP routing is address based. Data packages are transmitted towards an address regardless of its content. Data are routed based on a **semantic** content description with content based routing networks. 
+
+ASAP _is not_ an ad-hoc routing protocol like DSDV or DSR. Those protocols refuse routing whenever no connection between nodes exists in any given moment. ASAP is a [store and forward protocol](https://en.wikipedia.org/wiki/Store_and_forward) instead. It can run as pure [gossip protocol](https://en.wikipedia.org/wiki/Gossip_protocol). It is an **asynchronous** protocol.
+
+ASAP has some small similarities to [software agents](https://en.wikipedia.org/wiki/Software_agent). ASAP is not an agent language nor protocol. ASAP would be a suitable basis of an agent protocol for mobile decentralized ad-hoc networks, though.
+
+ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focuses on decentralized communication but in mobile ad-hoc networks. ASAP is not an overlay network of an IP network. It has less requirements.

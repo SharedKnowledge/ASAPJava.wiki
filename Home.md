@@ -51,4 +51,4 @@ ASAP has some small similarities to [software agents](https://en.wikipedia.org/w
 
 ASAP has similar goals as [JXTA](https://en.wikipedia.org/wiki/JXTA). It focuses on decentralized communication but in mobile ad-hoc networks. ASAP is not an overlay network of an IP network. It has less requirements.
 
-**That is our Asynchronous Semantic Ad-hoc Protocol (ASAP)**.
+That is the basis of Shark: The **Asynchronous Semantic Ad-hoc Protocol (ASAP)**.

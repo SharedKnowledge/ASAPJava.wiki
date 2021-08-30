@@ -10,7 +10,7 @@ ASAP works fine without any infrastructure. It _can_ work faster with Internet a
 
 ASAP/Shark supports point-to-point and end-to-end-encryption and security levels which we consider to be close to [paranoia](https://github.com/SharedKnowledge/ASAPHub/wiki#insanely-high-security-scenario). We like it.
 
-ASAP/Shark apps do not have to care about any communication infrastructure at all.
+ASAP/Shark apps do not have to care about any communication infrastructure at all. ASAP can work with everthing that is available.
 
 # Peer-to-peer
 All P2P systems are about data. Their are two major classes of P2P system with very different goals.

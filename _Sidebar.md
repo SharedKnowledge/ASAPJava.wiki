@@ -1,7 +1,6 @@
 # Introduction
-* [Why ASAP](./Home)
-* [Yet another P2P system?](./WhatIsASAP)
-* [Classification ASAP](./Asynchronous-Semantic-Ad-hoc-Protocol)
+* [Why ASAP?](./Home)
+* [What is ASAP?](./WhatIsASAP)
 # Developer Guide
 0. [Setup](./Setup)
 1. [ASAPPeer](./ASAPPeer)

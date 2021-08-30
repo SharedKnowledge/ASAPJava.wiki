@@ -4,7 +4,7 @@ It is far more lightweight as a blockchain but we can do similar things with it.
 
 It is more resilient than Distributed Hash Tables (DHT) and similar approaches. ASAP is a routing protocol for them realm of mobile devices. 
 
-ASAP works fine without any infrastructure. It can work faster with Internet access but does not rely on it nearly any other P2P system.
+ASAP works fine without any infrastructure. It _can_ work faster with Internet access but does _not rely_ on it as nearly any other P2P system.
 
 ASAP/Shark supports point-to-point and end-to-end-encryption and security levels which we consider to be close to [paranoia](https://github.com/SharedKnowledge/ASAPHub/wiki#insanely-high-security-scenario). We like it.
 

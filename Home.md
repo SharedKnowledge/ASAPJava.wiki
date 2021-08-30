@@ -27,7 +27,7 @@ Internet was build to avoid a loss of communication after a large scale nuclear 
 
 The worldwide Internet can hardly be shut down. Internet _access_ can get lost or can deliberately be restricted. A natural disaster can have same effect as a dictatorship: Limited or lost Internet connectivity. Applications need a way to access a router in Internet. There is no Internet access if that last mile is gone or restricted.
 
-We all know that Internet traffic is watched at least since 2014.
+We all know at least since 2014 that Internet traffic is constantly and world-wide watched.
 
 ## Resilient mobile P2P: e.g. Humanity | Shark
 Human society is a different kind of P2P system. Humans meet, share their thoughts and information. Each encounter is a chance to communicate. Human interaction worked great without a centralized network over thousands of years and still works fine of no communication infrastructure is available. It works even better with Internet.

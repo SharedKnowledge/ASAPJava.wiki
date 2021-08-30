@@ -1,3 +1,5 @@
+**ASAP/Shark is routing protocol and developer framework to build most resilient and secure decentralized mobile applications.**
+
 ASAP is a P2P protocol for mobile devices and ad-hoc networks. ASAP/Shark is a developer framework for mobile decentralized applications. 
 
 It is far more lightweight as a blockchain but we can do similar things with it. We implemented a Public Key Infrastructure (PKI) and an E-Cash system with ASAP/Shark.
@@ -9,8 +11,6 @@ ASAP works fine without any infrastructure. It _can_ work faster with Internet a
 ASAP/Shark supports point-to-point and end-to-end-encryption and security levels which we consider to be close to [paranoia](https://github.com/SharedKnowledge/ASAPHub/wiki#insanely-high-security-scenario). We like it.
 
 ASAP/Shark apps do not have to care about any communication infrastructure at all.
-
-**ASAP/Shark is routing protocol and developer framework to build most resilient and secure decentralized mobile applications.**
 
 # Peer-to-peer
 All P2P systems are about data. Their are two major classes of P2P system with very different goals.

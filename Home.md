@@ -8,7 +8,7 @@ It is more resilient than Distributed Hash Tables (DHT) and similar approaches. 
 
 ASAP works fine without any infrastructure. It _can_ work faster with Internet access but does _not rely_ on it as nearly any other P2P system.
 
-ASAP/Shark supports point-to-point and end-to-end-encryption and security levels which we consider to be close to [paranoia](https://github.com/SharedKnowledge/ASAPHub/wiki#insanely-high-security-scenario). We like it.
+ASAP/Shark supports point-to-point and end-to-end-encryption and security levels which we consider to be close to [paranoia](https://github.com/SharedKnowledge/ASAPHub/wiki#insanely-high-security-scenario). We like it. ASAP/Shark shares features with onion networks like TOR. We like that even more.
 
 ASAP/Shark apps do not have to care about any communication infrastructure at all. ASAP can work with everthing that is available.
 

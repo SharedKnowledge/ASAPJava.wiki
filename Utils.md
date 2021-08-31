@@ -1,8 +1,19 @@
 ASAP became a fairly huge project after a while. Some useful little classes are implemented over some time. Some could be useful in your application. Feel free to use them. Why implementing such little things over and over again.
 
+* [Extra Data](#extra-data)
 * [AlarmClock](#alarmclock)
 * [PeerIDHelper](#peeridhelper)
 * [StreamLinks](#streamlinks)
+
+# Extra data
+We adopted a concept from Android: extra data.
+
+```java
+ASAPPeer asapPeer = ...; // see previous sections
+asapPeer.putExtra("KEY", "aValue".getBytes());
+byte[] value = asapPeer.getExtra("KEY");
+```
+Extra data are stored with an ASAPPeer in a persistent storage and can be retrieved after system re-launch.
 
 # AlarmClock 
 Distributed systems are often need timeouts. A message is sent to another peer. We expect some result within a given time frame. What would we do in real life? Go to bed and set the alarm. Meet class [AlarmClock](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/AlarmClock.html).

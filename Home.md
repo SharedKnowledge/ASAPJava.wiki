@@ -10,7 +10,9 @@ ASAP works fine without any infrastructure. It _can_ work faster with Internet a
 
 ASAP/Shark supports point-to-point and end-to-end-encryption and security levels which we consider to be close to [paranoia](https://github.com/SharedKnowledge/ASAPHub/wiki#insanely-high-security-scenario). We like it. ASAP/Shark shares features with onion networks like TOR. We like that even more.
 
-ASAP/Shark apps do not have to care about any communication infrastructure at all. ASAP can work with everthing that is available.
+ASAP/Shark is a basis for application most people would call a P2P system. An IT system that works if peers are willing to exchange anything regardless of Internet access or not. 
+
+**Most P2P systems do not work** like this. They cannot work **without Internet access. ASAP does. We call this resilience.**
 
 # Peer-to-peer
 All P2P systems are about data. Their are two major classes of P2P system with very different goals.

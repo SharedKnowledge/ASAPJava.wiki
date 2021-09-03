@@ -12,7 +12,7 @@ ASAP/Shark supports point-to-point and end-to-end-encryption and security levels
 
 ASAP/Shark is a basis for application most people would call a P2P system. An IT system that works if peers are willing to exchange anything regardless of Internet access or not. 
 
-**Most P2P systems do not work** like this. They cannot work **without Internet access. ASAP does. We call this resilience.**
+**Most P2P systems do not work** like this. They cannot work **without Internet access. ASAP does. We call it resilience.**
 
 # Peer-to-peer
 All P2P systems are about data. Their are two major classes of P2P system with very different goals.

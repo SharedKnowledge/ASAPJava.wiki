@@ -50,5 +50,3 @@ alicePeer.addASAPMessageReceivedListener(YOUR_APP_NAME, aliceMessagaliceMessageR
 Developers do not have to deal with any communication detail. ASAP peers will send messages whenever possible. This behaviour is called _opportunistic_. ASAP is an _opportunistic protocol_. 
 
 ASAP peers also deliver received messages which makes any ASAP peer a router. (End-to-end encryption is strongly suggested for sensitive data, [see crypto package](https://github.com/SharedKnowledge/ASAPJava/wiki/Cryptography))
-
-Bob received e.g. a message from Alice (produced in her era 0). Lets assume an encounter of Bob and Clara. Clara would receive Alice’ message. Clara would be in sync with Alice up to her era 0.

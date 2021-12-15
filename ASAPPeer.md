@@ -1,3 +1,6 @@
+[There is a video 25' video that tries to explain the core developers concept](https://mediathek.htw-berlin.de/video/ASAP-Shark-core-developer-concepts-engl/598a6196f429d875cbf3a7405ec110e3) It contains no more information than this 
+page but maybe gives a brief overview.
+
 From developers perspective, there are just two relevant methods offered by an ASAP peer: 
 * an ASAP peer can be asked to deliver a message
 * a listener can be informed about incomming messages

@@ -23,6 +23,7 @@ All P2P systems are about data. Their are two major classes of P2P system with v
 
 Both P2P system classes use IP network, most likely the **Internet**. That's an interesting fact since P2P is often associated with _resilience_. That is only partly true. A blockchain can work if a number of peers are offline. DHT would not. No blockchain based _application_ would work without Internet access.
 
+[There is a video 25' video that tries to explain the core developers concept](https://mediathek.htw-berlin.de/video/ASAP-Shark-core-developer-concepts-engl/598a6196f429d875cbf3a7405ec110e3).
 ## Internet makes communication resilient but..
 
 Internet was build to avoid a loss of communication after a large scale nuclear strike. Internet is a decentralized adaptive network. It is not about data or application logic. Internet can route data over a world-wide network. There is no such thing as an _Internet application_. There are applications using the Internet, like a lot of P2P systems.

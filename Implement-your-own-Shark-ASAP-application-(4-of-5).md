@@ -82,3 +82,8 @@ Each Shark peer contains an ASAP peer. We get a reference of the test sub class 
 This method is added by our ASAP and Shark peer test classes. It creates a TCP connection (on port 7777 in this case) and launches an ASAP encounter with both peers. 
 
 Again: That is not a mock. We create a real TCP connection and let both Shark peer run a real ASAP encounter.
+
+## Test your application logic
+That’s it. It is your turn now. You have to test if something useful happened. In this case, the Alice component should have received a message from Bob. We could now check if this really happened. 
+
+You have do figure out your own way to test your application logic.

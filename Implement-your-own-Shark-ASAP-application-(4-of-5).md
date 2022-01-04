@@ -69,11 +69,13 @@ Peers are up and running. Let's do something.
 ```java
 bobComponent.sendBroadcastMessage(YOUR_URI, "Hi all listeners of A");
 ```
-That is not very exciting. We simply call a method from your API. In that case, we ask the component to send a message. 
+That is not very exciting. Component Bob sends a message. More specific, we call a method on your API. We ask the component to send a message. We know what happens. We delegate this task to our peer. It will deliver this message to any encountered peer. This is just an example.
 
-You designed another interface. You will call another method with different parameters. You should call methods after starting your shark peers.
+You will call another method with different parameters on your API in your tests. 
 
-Nothing will happen until now. Why? Peers have not met yet. In ASAP-terms: There was no ASAP encounter yet. Remember: An ASAP encounter is performed whenever to peers establish a connection. In that case, our test class helps.
+Note: Methods should be called after starting your peers.
+
+There is no communication yet. Peers have not met. In ASAP-terms: There was no ASAP encounter yet. Now, we use a special feature of our test peer implementations.
 
 ```java
 aliceSharkPeer.getASAPTestPeerFS().startEncounter(7777, bobSharkPeer.getASAPTestPeerFS());

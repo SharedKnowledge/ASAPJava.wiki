@@ -1,5 +1,5 @@
 ## Step 1: Designing your API
-This first step does not concern us with any communication architecture whatsoever. This first steps brings us to an application programmers interface (API) for you app. These are the following sub steps:
+This first step does not concern us with any communication architecture whatsoever. This first steps brings us to an application programmers interface (API) for your app. These are the following sub steps:
 
 * [1.1 - use cases](#step-11---use-cases)
 * [1.2 - programmers interface](#step-12---programmers-interface)

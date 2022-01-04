@@ -1,5 +1,5 @@
 # Step 3: Make you application a Shark Component
-You application will do something useful and is an application by its own right. A messenger e.g. is also an application by itself no doubt about it. But a messenger could also be a part of a bigger application who knows. It would be such a good feeling to know that others could use your software and be happy.
+You application will do something useful and is an application by its own right. A messenger e.g. is also an application by itself no doubt about it. But a messenger could also be a part of a bigger application. Who knows? It would be such a good feeling to know that others could use your software and be happy.
 
 What need others to know when using your application?
 

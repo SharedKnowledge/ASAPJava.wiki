@@ -101,4 +101,4 @@ You will most probably debug you application with your preferred IDE. Debugging 
 
 Finally, we test if a single message was received my Alice. You have do implement your own code to test of a successful encounter.
 
-Write as much tests as you can imagine. Start implementing a GUI once you find your application stable enough. Come back to this step if you find further bugs. You will most probably. Implement another test. Fix the bug. Bug fixing is much easier with automated tests than by clicking on a e.g graphical user interface.
+Write as much tests as you can imagine. [Start implementing a GUI](Implement-your-own-Shark-ASAP-application-(5-of-5)) once you find your application stable enough. Come back to this step if you find further bugs. You will most probably. Implement another test. Fix the bug. Bug fixing is much easier with automated tests than by clicking on a e.g graphical user interface.

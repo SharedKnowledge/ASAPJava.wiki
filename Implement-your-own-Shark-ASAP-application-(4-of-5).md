@@ -100,3 +100,5 @@ Automated tests are tricky in some aspects. Race conditions is one of those aspe
 You will most probably debug you application with your preferred IDE. Debugging will take more than just a few (milli-) seconds. You might need to let the test thread sleep much longer when you debug your application. That is what we do: ```Thread.sleep(Long.MAX_VALUE):```
 
 Finally, we test if a single message was received my Alice. You have do implement your own code to test of a successful encounter.
+
+Write as much tests as you can imagine. Start implementing a GUI once you find your application stable enough. Come back to this step if you find further bugs. You will most probably. Implement another test. Fix the bug. Bug fixing is much easier with automated tests than by clicking on a e.g graphical user interface.

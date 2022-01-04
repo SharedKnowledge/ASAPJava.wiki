@@ -24,6 +24,7 @@ Pretty simple. No hidden tricks.
 Have a look at our [sendAMessage() test case](https://github.com/SharedKnowledge/SharkPeer/blob/f0d18d93f2bfc1f738f5d26c7092ffd38be14214/tests/net/sharksystem/SharkComponentTests.java#L53). 
 
 ```java
+    ////////////// setup Alice
     SharkTestPeerFS.removeFolder(ALICE_ROOTFOLDER);
     // setup a shark peer with a unique id and folder
     SharkTestPeerFS aliceSharkPeer = new SharkTestPeerFS(ALICE, ALICE_ROOTFOLDER);
@@ -50,7 +51,7 @@ We have got a shark peer object. We can initialize your component now. Most appl
 We need to peers in our test example. We create another one, called Bob. Same steps with a different peer.
 
 ```java
-////////////// setup Bob
+    ////////////// setup Bob
     SharkTestPeerFS.removeFolder(BOB_ROOTFOLDER);
     SharkTestPeerFS bobSharkPeer = new SharkTestPeerFS(BOB, BOB_ROOTFOLDER);
     YourComponent bobComponent = this.setupComponent(bobSharkPeer);

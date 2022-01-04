@@ -5,7 +5,7 @@ What would others need to use your application?
 
 * Its application programmers interface. Luckily, this API is already there.
 * Your used format to avoid conflicts with others. Not a big thing.
-* A way to instantiate your software. That requires component concept and topic of this section.
+* A way to instantiate your software. That requires a component concept.
 
 Follow [section Shark Component](./SharkComponent) in our developer guide and make your application a Shark Component.
 

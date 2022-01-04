@@ -22,3 +22,13 @@ Pretty simple. No hidden tricks.
 
 ## Setup a Shark peer
 Have a look at our [sendAMessage() test case](https://github.com/SharedKnowledge/SharkPeer/blob/f0d18d93f2bfc1f738f5d26c7092ffd38be14214/tests/net/sharksystem/SharkComponentTests.java#L53). 
+
+```java
+    SharkTestPeerFS.removeFolder(ALICE_ROOTFOLDER);
+    SharkTestPeerFS aliceSharkPeer = new SharkTestPeerFS(ALICE, ALICE_ROOTFOLDER);
+```
+We remove a folder first. That's helpful in automated tests. That is no good idea in a real application. You would remove anything that was kept by our peer. Any message, any setting and memory of eras would be gone. Good for tests.
+
+We create a SharkPeer in the second line. Actually, we create an instance of SharkTestPeerFS which is a subclass of  SharkPeerFS. This test class adds just a few methods which come in handy for automated tests. All other Shark and ASAP related methods are derived from the real SharkPeer implementation. That is not a variant of mocking. You actually test your application with the real SharkPeer implementation.
+
+Rule: Use SharkTestPeerFS instances in your tests. Use instances of  SharkPeerFS in your application.

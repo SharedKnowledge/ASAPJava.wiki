@@ -3,7 +3,7 @@ There are German video explaining [a) testing with ASAP](https://mediathek.htw-b
 
 Software must be tested. Full stop. No exceptions. Fortunately, we can follow / copy / adopt existing tests. We assume, you implement a SharkComponent. Good choice! Have a look into our [test case in project SharkPeer](https://github.com/SharedKnowledge/SharkPeer/blob/master/tests/net/sharksystem/SharkComponentTests.java). That test case is explained in more detail in this section.
 
-## Setup a Shark component
+## Setup your Shark component
 Setting up your component is not our business, though. There is a only a sketch of a real component in our tests case. That is the [setupComponent()](https://github.com/SharedKnowledge/SharkPeer/blob/f0d18d93f2bfc1f738f5d26c7092ffd38be14214/tests/net/sharksystem/SharkComponentTests.java#L42) method:
 
 ```java
@@ -32,3 +32,13 @@ We remove a folder first. That's helpful in automated tests. That is no good ide
 We create a SharkPeer in the second line. Actually, we create an instance of SharkTestPeerFS which is a subclass of  SharkPeerFS. This test class adds just a few methods which come in handy for automated tests. All other Shark and ASAP related methods are derived from the real SharkPeer implementation. That is not a variant of mocking. You actually test your application with the real SharkPeer implementation.
 
 Rule: Use SharkTestPeerFS instances in your tests. Use instances of  SharkPeerFS in your application.
+
+## Setup your test
+We have got a shark peer object. We can initialize your component now. Most applications need a listener. We produce one and add it as listener. You should do the same with your listener.
+
+```java
+    YourComponent aliceComponent = this.setupComponent(aliceSharkPeer);
+    ExampleYourComponentListener aliceListener = new ExampleYourComponentListener();
+    aliceComponent.subscribeYourComponentListener(aliceListener);
+```
+

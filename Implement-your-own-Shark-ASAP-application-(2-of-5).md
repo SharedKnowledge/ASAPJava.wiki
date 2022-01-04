@@ -22,7 +22,7 @@ Welcome back. A core element of your ASAP application will be an ASAP peer. Most
 
 That is the most essential difference between centralized and decentralized applications. Let’s assume a centralized messenger app: User Alice types something in her app (client side). A send action delivers serialized data to the central server. Applications logic runs on server side which informs other client applications. Another client side retrieves data from the server and presents it after de-serialization to its user, e.g. Bob.
 
-A decentralized messenger is (slightly) different: User Alice also types something in her app. No difference. This app stores those data locally, though. That is different. Data exchange is made during a peer encounter. (This can be in ad-hoc networks. An encounter can also happen via Internet, see e.g. ASAPHub. ASAP applications are not more slowly by design! They are free to chose their infrastructure by design, though – a slow or fast one. But we do not have to deal with those details yet).
+A decentralized messenger is (slightly) different: User Alice also types something in her app. No difference. Your ASAPApp stores those data locally, though. That is different. Data exchange is made during a peer encounter. (This can be in ad-hoc networks. An encounter can also happen via Internet, see e.g. ASAPHub. ASAP applications are not more slowly by design! They are free to chose their infrastructure by design, though – a slow or fast one. But we do not have to deal with those details yet).
 
 We have to deal with to sets of algorithms:
 1. How to implement your API? What happens if a user interacts with your application.

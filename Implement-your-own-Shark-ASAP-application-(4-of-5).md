@@ -84,6 +84,19 @@ This method is added by our ASAP and Shark peer test classes. It creates a TCP c
 Again: That is not a mock. We create a real TCP connection and let both Shark peer run a real ASAP encounter.
 
 ## Test your application logic
-That’s it. It is your turn now. You have to test if something useful happened. In this case, the Alice component should have received a message from Bob. We could now check if this really happened. 
+That’s it. It is your turn now. You have to test if something useful happened. In our case, we test if our the Alice component has received a message from Bob. 
 
-You have do figure out your own way to test your application logic.
+```java
+// give them moment to exchange data
+Thread.sleep(200);
+//Thread.sleep(Long.MAX_VALUE);
+System.out.println("slept a moment");
+
+// exactly one message should be received by Alice
+Assert.assertEquals(1, aliceListener.counter);
+```
+Automated tests are tricky in some aspects. Race conditions is one of those aspects. Peers launch their own threads to exchange data during an encounter. Automated tests are a multi-threaded system. We need the test thread to rest for a moment to give other threads a chance to do something. We let this thread sleep a moment (200 milliseconds in this case).
+
+You will most probably debug you application with your preferred IDE. Debugging will take more than just a few (milli-) seconds. You might need to let the test thread sleep much longer when you debug your application. That is what we do: ```Thread.sleep(Long.MAX_VALUE):```
+
+Finally, we test if a single message was received my Alice. You have do implement your own code to test of a successful encounter.

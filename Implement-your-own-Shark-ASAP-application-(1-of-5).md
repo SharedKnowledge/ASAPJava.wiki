@@ -11,7 +11,7 @@ Users will interact with your application.
 
 Let’s assume a messenger app: User Alice types something in her app e.g. to send a message to her good old buddy Bob. Something happens which is of no concern yet. That's pretty easy and it won't be more complicated. Here is your first task:
 
-**Describe use cases**: What are users meant to do with you applications? The essential use cases will come to you immediately. Write them down. Think briefly about it but do not over- engineer this step. You will miss some use cases most probably. You come back later to this point. No harm done. We are still designing the application.
+**Describe use cases**: What are users meant to do with you applications? Do not think about libraries and communcation in ad-hoc networks. Think of your application only. What does it offer its users? These are your _use cases_. Write them down. Think briefly about it but do not over- engineer that step. You will miss some use cases most probably. You come back later to this point. No harm done. You are still about designing your application.
 
 ### Step 1.2 - programmers interface
 Uses cases define user actions performed on your application. You have to design and implement a (graphical) user interfaces later. Later, not now.

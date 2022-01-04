@@ -64,7 +64,7 @@ We need to peers in our test example. We create another one, called Bob. Same st
 Now, we have to running peers in our tests case. Note again: That is not a mock. We launched the real SharkPeer implementation. You can create as many peers as you like. We only need two in this example.
 
 ## Run your test
-Peers are up and running. Let's do seomthing.
+Peers are up and running. Let's do something.
 
 ```java
 bobComponent.sendBroadcastMessage(YOUR_URI, "Hi all listeners of A");

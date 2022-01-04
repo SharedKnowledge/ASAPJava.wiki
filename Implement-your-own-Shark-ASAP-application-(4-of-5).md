@@ -25,6 +25,7 @@ Have a look at our [sendAMessage() test case](https://github.com/SharedKnowledge
 
 ```java
     SharkTestPeerFS.removeFolder(ALICE_ROOTFOLDER);
+    // setup a shark peer with a unique id and folder
     SharkTestPeerFS aliceSharkPeer = new SharkTestPeerFS(ALICE, ALICE_ROOTFOLDER);
 ```
 We remove a folder first. That's helpful in automated tests. That is no good idea in a real application. You would remove anything that was kept by our peer. Any message, any setting and memory of eras would be gone. Good for tests.
@@ -34,11 +35,50 @@ We create a SharkPeer in the second line. Actually, we create an instance of Sha
 Rule: Use SharkTestPeerFS instances in your tests. Use instances of  SharkPeerFS in your application.
 
 ## Setup your test
-We have got a shark peer object. We can initialize your component now. Most applications need a listener. We produce one and add it as listener. You should do the same with your listener.
+We have got a shark peer object. We can initialize your component now. Most applications need a listener. We produce one and add it as listener. You should do the same with your listener. Finally, we start our peer.
 
 ```java
+    // setup your component with our shark peer.
     YourComponent aliceComponent = this.setupComponent(aliceSharkPeer);
+    // create and your listener
     ExampleYourComponentListener aliceListener = new ExampleYourComponentListener();
     aliceComponent.subscribeYourComponentListener(aliceListener);
+    // start our shark peer
+    aliceSharkPeer.start();
 ```
 
+We need to peers in our test example. We create another one, called Bob. Same steps with a different peer.
+
+```java
+////////////// setup Bob
+    SharkTestPeerFS.removeFolder(BOB_ROOTFOLDER);
+    SharkTestPeerFS bobSharkPeer = new SharkTestPeerFS(BOB, BOB_ROOTFOLDER);
+    YourComponent bobComponent = this.setupComponent(bobSharkPeer);
+    ExampleYourComponentListener bobListener = new ExampleYourComponentListener();
+    bobComponent.subscribeYourComponentListener(bobListener);
+
+    // Start bob peer
+    bobSharkPeer.start();
+```
+Now, we have to running peers in our tests case. Note again: That is not a mock. We launched the real SharkPeer implementation. You can create as many peers as you like. We only need two in this example.
+
+## Run your test
+Peers are up and running. Let's do seomthing.
+
+```java
+bobComponent.sendBroadcastMessage(YOUR_URI, "Hi all listeners of A");
+```
+That is not very exciting. We simply call a method from your API. In that case, we ask the component to send a message. 
+
+You designed another interface. You will call another method with different parameters. You should call methods after starting your shark peers.
+
+Nothing will happen until now. Why? Peers have not met yet. In ASAP-terms: There was no ASAP encounter yet. Remember: An ASAP encounter is performed whenever to peers establish a connection. In that case, our test class helps.
+
+```java
+aliceSharkPeer.getASAPTestPeerFS().startEncounter(7777, bobSharkPeer.getASAPTestPeerFS());
+```
+Each Shark peer contains an ASAP peer. We get a reference of the test sub class and call the ```startEncounter()``` method.
+
+This method is added by our ASAP and Shark peer test classes. It creates a TCP connection (on port 7777 in this case) and launches an ASAP encounter with both peers. 
+
+Again: That is not a mock. We create a real TCP connection and let both Shark peer run a real ASAP encounter.

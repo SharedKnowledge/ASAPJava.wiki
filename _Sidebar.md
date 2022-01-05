@@ -28,6 +28,7 @@
 * [Step 3: Shark Component](./Implement-your-own-Shark-ASAP-application-(3-of-5))
 * [Step 4: Testing](./Implement-your-own-Shark-ASAP-application-(4-of-5))
 * [Step 5: GUI](./Implement-your-own-Shark-ASAP-application-(5-of-5))
+* [SharkMessenger - example](/SharedKnowledge/SharkMessenger/wiki)
 # Shark Apps
 * [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 * [SharkMessenger](https://github.com/SharedKnowledge/SharkMessenger/wiki)

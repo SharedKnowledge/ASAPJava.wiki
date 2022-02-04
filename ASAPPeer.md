@@ -57,7 +57,7 @@ public void asapMessagesReceived(ASAPMessages msgs,
     System.out.println(msgs.getFormat() + " | " + msgs.getURI() +  " | " + hops);
 }
 ```
-[ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) does na bit more. It illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.
+[ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) does a bit more. It illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.
 
 # opportunistic / ASAP routing 
 Developers do not have to deal with any communication detail. ASAP peers will send messages whenever possible. This behaviour is called _opportunistic_. ASAP is an _opportunistic protocol_. 

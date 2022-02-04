@@ -55,6 +55,7 @@ The following code just prints out some information about received chunk.
 public void asapMessagesReceived(ASAPMessages msgs,
   String senderE2E, List<ASAPHop> hops) throws IOException {
     System.out.println(msgs.getFormat() + " | " + msgs.getURI() +  " | " + hops);
+    Iterator<byte[]> yourPDUIter = messages.getMessages(); // access messages
 }
 ```
 [ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) does a bit more. It illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.

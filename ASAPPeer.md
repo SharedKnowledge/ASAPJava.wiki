@@ -38,7 +38,7 @@ Now, the ASAP peers on both devices establish a connection (e.g. Bluetooth, an I
 Peer on Bobs’ side would receive a message from Alice. It would know that this message was create in Alice era 0. Both peers would remember that encounter. Alice would remember that it sent any message up to era 0.
 
 # message received listener
-[ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) is an example of a message received listener. It does not to anything useful but illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.
+[ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) is an example of a message received listener. It does not to anything useful but illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.
 
 Applications are notified about received messages have to subscribe a listener.
 

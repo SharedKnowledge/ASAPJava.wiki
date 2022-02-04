@@ -52,12 +52,9 @@ alicePeer.addASAPMessageReceivedListener(YOUR_APP_NAME, aliceMessagaliceMessageR
 The following code just prints out some information about received chunk. 
 ```java
 @Override
-public void asapMessagesReceived(ASAPMessages messages,
-    String senderE2E, List<ASAPHop> asapHop) throws IOException {
-        System.out.println("asap message received: ");
-        System.out.println(messages.getFormat() + " | ");
-        System.out.println(messages.getURI() + " | ");
-        System.out.println(asapHops);
+public void asapMessagesReceived(ASAPMessages msgs,
+  String senderE2E, List<ASAPHop> hops) throws IOException {
+    System.out.println(msgs.getFormat() + " | " + msgs.getURI() +  " | " + hops);
 }
 ```
 [ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) does na bit more. It illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.

@@ -38,7 +38,7 @@ Now, the ASAP peers on both devices establish a connection (e.g. Bluetooth, an I
 Peer on Bobs’ side would receive a message from Alice. It would know that this message was create in Alice era 0. Both peers would remember that encounter. Alice would remember that it sent any message up to era 0.
 
 # message received listener
-[ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) is an example of a message received listener. It does not to anything useful but illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.
+Application can (and in most cases should) subscribe an object that implements [ASAPMessageReceivedListener](http://sharksystem.net/asap/javadoc/index.html?net/sharksystem/asap/ASAPStorage.html). 
 
 Applications are notified about received messages have to subscribe a listener.
 
@@ -48,6 +48,19 @@ ASAPMessageReceivedListener aliceMessageReceivedListener =
 
 alicePeer.addASAPMessageReceivedListener(YOUR_APP_NAME, aliceMessagaliceMessageReceivedListener);
 ```
+[ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) is an example of a message received listener. It does not to anything useful but illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.
+
+```java
+@Override
+public void asapMessagesReceived(ASAPMessages messages,
+    String senderE2E, List<ASAPHop> asapHop) throws IOException {
+        System.out.println("asap message received: ");
+        System.out.println(messages.getFormat() + " | ");
+        System.out.println(messages.getURI() + " | ");
+        System.out.println(asapHops);
+}
+```
+
 # opportunistic / ASAP routing 
 Developers do not have to deal with any communication detail. ASAP peers will send messages whenever possible. This behaviour is called _opportunistic_. ASAP is an _opportunistic protocol_. 
 

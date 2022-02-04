@@ -48,8 +48,8 @@ ASAPMessageReceivedListener aliceMessageReceivedListener =
 
 alicePeer.addASAPMessageReceivedListener(YOUR_APP_NAME, aliceMessagaliceMessageReceivedListener);
 ```
-[ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) is an example of a message received listener. It does not to anything useful but illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.
 
+The following code just prints out some information about received chunk. 
 ```java
 @Override
 public void asapMessagesReceived(ASAPMessages messages,
@@ -60,6 +60,7 @@ public void asapMessagesReceived(ASAPMessages messages,
         System.out.println(asapHops);
 }
 ```
+[ASAPMessageReceivedListenerExample](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/mockAndTemplates/ASAPMessageReceivedListenerExample.java) does na bit more. It illustrates use of the [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) object.
 
 # opportunistic / ASAP routing 
 Developers do not have to deal with any communication detail. ASAP peers will send messages whenever possible. This behaviour is called _opportunistic_. ASAP is an _opportunistic protocol_. 

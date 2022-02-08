@@ -31,7 +31,7 @@ ASAPChannel channel = aliceStorage.getChannel(YOUR_URI);
 Each message is sent with a URI. (Uri ```null``` is considers a uri as well - the null-uri if you will). ASAPStorage can provide a set of uris.
 
 ```java
-List<CharSequence> uriList = aliceStorage.getChannelURIs(YOUR_URI);
+List<CharSequence> uriList = aliceStorage.getChannelURIs();
 ```
 Each message is sent (and tagged) with an era. An ASAPChannel hides eras and produces a sorted chain of messages. Developers only need a uri but do not have to care about an era.
 

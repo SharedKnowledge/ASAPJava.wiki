@@ -39,7 +39,7 @@ The following code produces list of message sent by your application:
 ```java
 ASAPMessages messages = channel.getMessages(true);
 int size = messages.size();
-Iterator<byte[]> messIter = messages.getMessages()
+Iterator<byte[]> messIter = messages.getMessages();
 ```
 You already know [ASAPMessages](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPMessages.html) from the message received listener example. Number of messages are relevant in most cases. Application can get an iterator the process any message, e.g. to present it in a GUI.
 

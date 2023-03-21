@@ -18,6 +18,11 @@
 * [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki)
 * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)
 * [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
+# Connection Management
+1. [Single Connections](./SingleConnections)
+2. [Multiple Connections](./MultipleConnections)
+3. [Multiple Protocols](./MultipleProtocols)
+4. [Dealing with Ad-hoc protocols](./AdhocProtocols)
 # ASAP insides
 * [ASAP Procotol](./ASAP-Session)
 * [ConnectionHandler](./ConnectionHandler)

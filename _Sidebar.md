@@ -11,7 +11,7 @@
 6. [ASAP settings](./settings)
 6. [Change Listener](./EnvironmentChanges)
 6. [Utils](./Utils)
-7. [SharkComponents](./SharkComponent)
+7. [SharkComponents](https://github.com/SharedKnowledge/SharkPeer/wiki)
 9. [Go Android](https://github.com/SharedKnowledge/ASAPAndroid/wiki)
 # Docs & components
 * [ASAPJava - Java Doc](http://sharksystem.net/asap/javadoc/index.html)

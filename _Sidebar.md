@@ -18,6 +18,17 @@
 * [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki)
 * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)
 * [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
+# Build an app in five steps
+* [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))
+* [Step 2: Start Implementing](./Implement-your-own-Shark-ASAP-application-(2-of-5))
+* [Step 3: Shark Component](./Implement-your-own-Shark-ASAP-application-(3-of-5))
+* [Step 4: Testing](./Implement-your-own-Shark-ASAP-application-(4-of-5))
+* [Step 5: GUI](./Implement-your-own-Shark-ASAP-application-(5-of-5))
+* [SharkMessenger an example](/SharedKnowledge/SharkMessenger/wiki)
+# Shark Apps / Components
+* [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
+* [SharkMessenger](https://github.com/SharedKnowledge/SharkMessenger/wiki)
+* [SharkNet2](https://github.com/SharedKnowledge/SharkNet2Android/wiki)
 # Connection Management
 0. [Introduction Connections](./IntroConnections)
 1. [Single Connections](./SingleConnections)
@@ -28,14 +39,3 @@
 * [ASAP Procotol](./ASAP-Session)
 * [ConnectionHandler](./ConnectionHandler)
 * [EncounterManager](./EncounterManager)
-# Build an app in five steps
-* [Step 1: Your API](./Implement-your-own-Shark-ASAP-application-(1-of-5))
-* [Step 2: Start Implementing](./Implement-your-own-Shark-ASAP-application-(2-of-5))
-* [Step 3: Shark Component](./Implement-your-own-Shark-ASAP-application-(3-of-5))
-* [Step 4: Testing](./Implement-your-own-Shark-ASAP-application-(4-of-5))
-* [Step 5: GUI](./Implement-your-own-Shark-ASAP-application-(5-of-5))
-* [SharkMessenger an example](/SharedKnowledge/SharkMessenger/wiki)
-# Shark Apps
-* [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
-* [SharkMessenger](https://github.com/SharedKnowledge/SharkMessenger/wiki)
-* [SharkNet2](https://github.com/SharedKnowledge/SharkNet2Android/wiki)

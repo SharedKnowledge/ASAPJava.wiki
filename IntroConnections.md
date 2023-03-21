@@ -32,3 +32,10 @@ OutputStream os; // must be created somewhere
 connectionHandler.handleConnection(is, os);
 ```
 This code sniplet does not reveal that much. A filesystem based peer is instantiated. It is used as communication handler. It would run an ASAP session of a given connection (represented by a stream pair) after calling ```handleConnection(is, os);```.
+
+This core project offers only rudimentary tools to create connections. 
+
+It offers a set of tools to deal single, multiple connection based applications, though. It offers also tool to deal with multiple protocol environments which are standard when it comes to applications running on mobile phones and often even in IoT scenarios.
+
+Let's start with simple [single connection based applications](./SingleConnections). 
+

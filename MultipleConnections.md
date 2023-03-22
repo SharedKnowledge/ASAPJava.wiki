@@ -9,6 +9,7 @@ A little TCP support is included, though. We discuss a simple example first. You
 
 This example presumably helps to understand our EncounterManager which is frankly the only and strongly recommended way to implement a stable ASAP app.
 
+## Accept connections
 A full and working example can be found in unit test connectAliceAndBob_2 in [ConnectPeers](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/howto/ConnectPeers.java). 
 
 ```java
@@ -28,6 +29,24 @@ socketFactoryThread.start();
 [SocketFactory](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/SocketFactory.html) is meant to run in a thread. 
 It creates a TCP server socket and accepts connection requests. [StreamPairCreatedListener](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/StreamPairCreatedListener.html) ```aliceStreamPairCreatedListener``` is called whenever a new connection was established.
 
+```java
+private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener {
+    private final ASAPConnectionHandler connectionHandler;
+    StreamPairCreatedListenerImpl(ASAPConnectionHandler connectionHandler) {
+         this.connectionHandler = connectionHandler;
+    }
+    @Override
+    public void streamPairCreated(StreamPair streamPair) {
+        try {
+             this.connectionHandler.handleConnection(
+                  streamPair.getInputStream(), 
+                  streamPair.getOutputStream());
+        } catch (IOException | ASAPException e) {
+             Log.writeLog(this, "problems handling connection: " + e.getLocalizedMessage());
+        }
+    }
+}
+```
 Here is the StreamPairCreatedListener implementation from our example.
 
 ```java
@@ -48,25 +67,20 @@ private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener
     }
 }
 ```
+
 It's a slim implementation. Each new connection is send to the peer to handle it (```handleConnection```)
+Connecting to an open TCP port does not require any further support. Soem code from our unit test example.
 
-Connecting to an open TCP port does not require any further support.
+## Create connections
+
 ```java
-private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener {
-    private final ASAPConnectionHandler connectionHandler;
-    StreamPairCreatedListenerImpl(ASAPConnectionHandler connectionHandler) {
-         this.connectionHandler = connectionHandler;
-    }
-    @Override
-    public void streamPairCreated(StreamPair streamPair) {
-        try {
-             this.connectionHandler.handleConnection(
-                  streamPair.getInputStream(), 
-                  streamPair.getOutputStream());
-        } catch (IOException | ASAPException e) {
-             Log.writeLog(this, "problems handling connection: " + e.getLocalizedMessage());
-        }
-    }
-}
-```
+// peer as connection handler
+ASAPConnectionHandler bob = new ASAPPeerFS(TestConstants.BOB_ID, bobFolder, formats);
+// create a connection 
+// remote peer address comes most likely from user input
+// real apps should define a well-known port
+Socket socket = new Socket(addressRemotePeer, portNumber);
 
+bob.handleConnection(socket.getInputStream(), socket.getOutputStream());
+```
+A real app will connect to other peers. That connection establishment might be initiated by user or happens on some regular intervals. In any case, the code above would connect to another peer and ask the local peer to run an ASAP session.

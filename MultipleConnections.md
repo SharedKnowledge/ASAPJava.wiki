@@ -39,7 +39,9 @@ private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener
     @Override
     public void streamPairCreated(StreamPair streamPair) {
         try {
-             this.connectionHandler.handleConnection(streamPair.getInputStream(), streamPair.getOutputStream());
+             this.connectionHandler.handleConnection(
+                  streamPair.getInputStream(), 
+                  streamPair.getOutputStream());
         } catch (IOException | ASAPException e) {
              Log.writeLog(this, "problems handling connection: " + e.getLocalizedMessage());
         }

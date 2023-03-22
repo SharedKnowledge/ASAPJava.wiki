@@ -7,9 +7,9 @@ Real applications have - in most cases - two jobs to do on a network level:
 Solutions for those two jobs can become a quite complex, e.g. when it comes to scatternets. This core framework does not deal with those specifics but offers some help.
 A little TCP support is included, though. We discuss a simple example first. You should read it even it is not the recommended approach. 
 
-We think, it helps to understand our EncounterManager which is frankly the only way to implement a stable ASAP app.
+This example presumably helps to understand our EncounterManager which is frankly the only and strongly recommended way to implement a stable ASAP app.
 
-But let's first have a look on the following code. A full and working example can be found in unit test connectAliceAndBob_2 in [ConnectPeers](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/howto/ConnectPeers.java). 
+A full and working example can be found in unit test connectAliceAndBob_2 in [ConnectPeers](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/howto/ConnectPeers.java). 
 
 ```java
 // create a peer that can and should be used in a real app

@@ -42,24 +42,11 @@ public interface ASAPConnectionHandler {
      ...
 }
 ```
+ASAP application developers implement code that send asks ASAP peer to send messages and that deals with received messages.
 
-It is assumed that other parts of an application create connection and ask peers (more specific ASAPConnectionHandler) to run an handle that connection which finally leads to an ASAP session.
+ASAP network developers set up connections and ask peer to run ASAP sessions over it. That's done by calling ```handleConnection```.
 
-The [minimal parameter set](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html#handleConnection-java.io.InputStream-java.io.OutputStream-) consists of a pair of Input- and Outputstream objects.
-
-```java
-ASAPPeerFS peer = new ASAPPeerFS(owner, rootFolder, supportedFormats);
-
-// focus on its role as connection handler
-ASAPConnectionHandler connectionHandler = (ASAPConnectionHandler)peer;
-
-// streams
-InputStream is; // must be created somewhere
-OutputStream os; // must be created somewhere
-
-connectionHandler.handleConnection(is, os);
-```
-This code sniplet does not reveal that much. A filesystem based peer is instantiated. It is used as communication handler. It would run an ASAP session of a given connection (represented by a stream pair) after calling ```handleConnection(is, os);```.
+ASAP requires a stream based protocol which is most abstract represented by an Input- and an Outputstream.
 
 This core project offers only rudimentary tools to create connections. 
 

@@ -20,16 +20,16 @@ StreamPair newStreamPair = StreamPairImpl.getStreamPair(is, os);
 // ask manager to handle new connection / encouter
 aliceEncounterManager.handleEncounter(newStreamPair, EncounterConnectionType.INTERNET);
 ```
+First, both streams are put into a [StreamPair](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/streams/StreamPair.html) object. Stream pairs store
+* Input- and OutputStream (mandatory)
+* communications partners address (optional)
+* a session id (optional)
 
+In our example, only both streams are set. An encounter manager must be told what connection class it is dealing with, see [EncounterConnectionType](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/EncounterConnectionType.html). Default is UNKNOWN. Alternatives are INTERNET, ONION, ASAP_HUB and AD_HOC_LAYER_2_NETWORK). We chose INTERNET in our example. TCP runs over IP.
 
-In this version, the encounter manager on
+# prevent idle connections
+Encounter Manager would now ask its peer (more precisely: its ASAPConnectionHandler) to handle that connection. It also keeps track of all running session. It closes idle connections. ASAPPeer would realize a connection break down and release all related resource.
 
+There is a default for the maximum idle time which can be overwritten by using an alternative constructor, e.g.```new ASAPEncounterManagerImpl(alice, 100)```. Now, a connection is closed if no data exchanged during 100 milliseconds. 
 
-
-Peers are no longer directly asked to handle new connections but an encounter manager is. 
-
-
-
-* It observers connections. Connections are considered _idle_ if no data exchanged over a given period of time. This time can explicitly set with another constructor: ```new ASAPEncounterManagerImpl(alice, 100)```. Now, a connection is closed if no data exchanged during 100 milliseconds. 
-
-* It prevents peers beeing connections from _flickering_. 
+# prevent flickering

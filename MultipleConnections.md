@@ -1,4 +1,3 @@
-# Real app support
 Real applications have - in most cases - two jobs to do on a network level: 
 
 * Offer other parties a way to set up a connection. 

@@ -30,6 +30,11 @@ In our example, only both streams are set. An encounter manager must be told wha
 # prevent idle connections
 Encounter Manager would now ask its peer (more precisely: its ASAPConnectionHandler) to handle that connection. It also keeps track of all running session. It closes idle connections. ASAPPeer would realize a connection break down and release all related resource.
 
-There is a default for the maximum idle time which can be overwritten by using an alternative constructor, e.g.```new ASAPEncounterManagerImpl(alice, 100)```. Now, a connection is closed if no data exchanged during 100 milliseconds. 
+There is a default for the maximum idle time which can be overwritten by using an alternative constructor, e.g.
+
+```java 
+ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice, 100);
+```
+100 milliseconds is the maximum idle time now.
 
 # prevent flickering

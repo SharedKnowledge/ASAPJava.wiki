@@ -22,6 +22,20 @@ Its usage s discussed [somewhere else in this documentation](./ASAPPeer).
 
 In the beginning, adding a new network support to an ASAP based application is extremly simple. There is just a single interface with a single method (that comes in different variants): [ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html).
 
+In most cases, an application will have a single peer inside which is used from applications but also from network side.
+```java
+// somewehere in your app, a peer is created from a real class
+ASAPPeerFS peer = new ASAPPeerFS(owner, rootFolder, supportedFormats);
+
+// app developers focus on ASAPPeer interface
+ASAPPeer asapPeer = peer;
+
+// network support use ASAPConnectionHandler
+ASAPConnectionHandler connectionHandler = peer;
+```
+
+
+
 ```java
 package net.sharksystem.asap;
 ...

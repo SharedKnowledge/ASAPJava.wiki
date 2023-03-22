@@ -42,4 +42,5 @@ Actually, that's not even a fake. Both peers run an ASAP encounter over a real T
 
 ```stopEncounter``` closes that TCP connection. The ASAP session is over. This approach works fine and is recommended for functional unit tests. It will not work in real applications. 
 
-Real distributed applications hardly run in the same process. Maybe cloud apps do but that's far 
+Real distributed applications hardly run in the same process. Maybe cloud apps do but that's far out of scope of this documentation.
+

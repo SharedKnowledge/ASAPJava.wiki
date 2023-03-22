@@ -13,9 +13,24 @@ ASAP peers are not aware of specific protocols which makes ASAP based applicatio
 This part of our documentation is not for application developers, though. It is for developers who actually deal with specific connections. Especially our [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) project makes heavy use of tools and features described here.
 
 ## ASAPConnectionHandler
-Each peer has - in general two sides: one to application developers the other to network connection. Methods provided to the first are summarized in the [ASAPPeer interface](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html)
+Each peer has - in general two sides: 
+* one to application developers who should not care about specific netwoork protocols and
+* developers focussing on network connections who should not care about specific applications. 
 
-Interface [ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html) describes a single method (in different variants) that can deal with a connection.
+Starting point of any application development is [ASAPPeer interface](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html). 
+Its usage s discussed [somewhere else in this documentation](./ASAPPeer). 
+
+In the beginning, adding a new network support to an ASAP based application is extremly simple. There is just a single interface with a single method (that comes in different variants): [ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html).
+
+```java
+package net.sharksystem.asap;
+...
+public interface ASAPConnectionHandler {
+     ...
+     ASAPConnection handleConnection(InputStream is, OutputStream os) throws IOException, ASAPException;
+     ...
+}
+```
 
 It is assumed that other parts of an application create connection and ask peers (more specific ASAPConnectionHandler) to run an handle that connection which finally leads to an ASAP session.
 

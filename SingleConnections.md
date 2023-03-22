@@ -41,5 +41,9 @@ Method ```startEncounter``` requires a port number and a peer object. Now, A TCP
 
 Actually, that's not even a fake. Both peers run an ASAP encounter over a real TCP connection. That connection runs in the same process, though. That can be a challenge. We discovered race conditions which are very unlikely in a real environment where peers run on different machines. Data round-trip time is extremely small.
 
-and ```stopEncounter```. 
+```stopEncounter``` closes that TCP connection. The ASAP session is over. This approach works fine and is recommended for functional unit tests. It will not work in real applications. 
+
+Real distributed applications hardly run in the same process. Maybe cloud apps do but that's far out of scope of this documentation.
+
+## Real app support
 

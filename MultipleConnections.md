@@ -47,3 +47,4 @@ private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener
     }
 }
 ```
+It's a slim implementation. Each new connection is send to the peer to handle it (```handleConnection```)

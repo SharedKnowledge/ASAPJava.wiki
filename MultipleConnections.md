@@ -26,10 +26,9 @@ Thread socketFactoryThread = new Thread(socketFactory);
 socketFactoryThread.start();
 ```
 [SocketFactory](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/SocketFactory.html) is meant to run in a thread. 
+It creates a TCP server socket and accepts connection requests. [StreamPairCreatedListener](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/StreamPairCreatedListener.html) ```aliceStreamPairCreatedListener``` is called whenever a new connection was established.
 
-It creates a ServerSocket and accepts connection requests. A [StreamPairCreatedListener](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/StreamPairCreatedListener.html) is called whenever a new connection was established.
-
-Here is the implementation from our example.
+Here is the StreamPairCreatedListener implementation from our example.
 
 ```java
 private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener {

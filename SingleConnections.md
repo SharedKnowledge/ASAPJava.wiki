@@ -15,7 +15,8 @@ package net.sharksystem.asap.apps.testsupport;
 public class ASAPTestPeerFS extends ASAPPeerFS {..}
 ```
 
-[ASAPTestPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) _is an_ ASAPPeer with some additional methods. 
+[ASAPTestPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) _is an_ ASAPPeer with some additional methods. Here comes some code which can and is used as template for dozens of tests. This was taken from 
+[Point2Point2Test2](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/peer/Point2Point2Test2.java). Have look.
 
 ```java
 ASAPTestPeerFS aliceSimplePeer = new ASAPTestPeerFS(aliceID, aliceDirectory, formats);
@@ -34,3 +35,11 @@ Thread.sleep(100);
 // ...
 aliceSimplePeer.stopEncounter(bobSimplePeer);
 ```
+Two peer are created. They store their data with a filesystem and require an id, a directory and supported formats. 
+
+Method ```startEncounter``` requires a port number and a peer object. Now, A TCP connection (using ```localhost``` as IP address) is created. This _local loop_ TCP connection has got two stream pairs on each side. ```aliceSimplePeer``` is asked to handle that connection from on side and ```bobSimplePeer``` from the other side. Connection estasblishment is hidden from developer implementing a test. [You can have a look, though](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/main/java/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.java).
+
+Actually, that's not even a fake. Both peers run an ASAP encounter over a real TCP connection. That connection runs in the same process, though. That can be a challenge. We discovered race conditions which are very unlikely in a real environment where peers run on different machines. Data round-trip time is extremely small.
+
+and ```stopEncounter```. 
+

@@ -1,16 +1,18 @@
 # Connections and peers
 ASAP is a protocol designed for information routing in large scale loosely coupled especially ad-hoc networks. An ASAP peer is a protocol engine. 
 
-Application developers can use ASAP peers to send messages. Applications can subscribe to receive incoming messages. Messenge routing is as opaque to developers as they want it to be.
+Application developers can use ASAP peers to send messages. Applications can subscribe to receive incoming messages. Messenge routing is as opaque to **application** developers as they want it to be.
 
 ASAP is a routing protocol based stream based point-to-point connection. This can be 
 
 * layer 2 protocols e.g. based on Bluetooth, Wifi, LoRaWan etc.
 * layer 4 protocols, namely TCP or protocols on top.
 
-ASAP peers are not aware of specific protocols which makes ASAP based applications independent from the underlying infrastructure, maybe the major advantage of the whole ASAP/Shark project.
+ASAP peers are not aware of specific protocols which makes ASAP based applications independent from the underlying infrastructure, _the_ unique feature of the whole ASAP/Shark project.
 
-## programming level
+This part of our documentation is not for application developers, though. It is for developers who actually deal with specific connections. Especially our [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) project makes heavy use of tools and features described here.
+
+## ASAPConnectionHandler
 Each peer has - in general two sides: one to application developers the other to network connection. Methods provided to the first are summarized in the [ASAPPeer interface](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html)
 
 Interface [ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html) describes a single method (in different variants) that can deal with a connection.

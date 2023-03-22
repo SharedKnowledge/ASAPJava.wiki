@@ -49,3 +49,24 @@ private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener
 }
 ```
 It's a slim implementation. Each new connection is send to the peer to handle it (```handleConnection```)
+
+Connecting to an open TCP port does not require any further support.
+```java
+private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener {
+    private final ASAPConnectionHandler connectionHandler;
+    StreamPairCreatedListenerImpl(ASAPConnectionHandler connectionHandler) {
+         this.connectionHandler = connectionHandler;
+    }
+    @Override
+    public void streamPairCreated(StreamPair streamPair) {
+        try {
+             this.connectionHandler.handleConnection(
+                  streamPair.getInputStream(), 
+                  streamPair.getOutputStream());
+        } catch (IOException | ASAPException e) {
+             Log.writeLog(this, "problems handling connection: " + e.getLocalizedMessage());
+        }
+    }
+}
+```
+

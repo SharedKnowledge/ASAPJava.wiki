@@ -85,6 +85,6 @@ A real app will connect to other peers. That connection establishment might be i
 ## Open Issues
 Using TCP as communication protocol is difficult. The little supported that is provided is hopefully nice but hardly necessary. But we ignored some issues which can sooner or later up in a real infrastructure. Just to name two:
 * We call of those issues _flickering_. Especially in wireless ad-hoc networks connections break down and re-establishment alternates annoyingly quickly when they reach the perimeter communication range.
-* Network connections can be a rare resource. In some environments, a device can only establish a single connection on a given protocol. It would be very helpful to close a connection if it is no longer in use. ASAP peers will never close a connection, though. That's a real issue.
+* Network connections can be a rare resource. In some environments, a device can only establish a single connection on a given protocol. It would be very helpful to close such _idle connections_. ASAP peers will never close a connection, though.
 
 Our [EncounterManager](./EncounterManager1) helps.

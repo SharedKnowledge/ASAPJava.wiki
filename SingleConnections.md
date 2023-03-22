@@ -2,7 +2,7 @@ The simplest thinkable ASAP application supports only single connection at given
 
 That's good for unit tests. It is - unfortunately - reality in some mobile phone Bluetooth environments. We come back later to this point.
 
-Let's talk about [test support](#test-support) first and [real application support](#real-app-support) later.
+Let's talk about [test support](#test-support). Real applications will support at least [multi connections](./MultipleConnections).
 
 ## Test support
 Testing is crucial. This framework offers a specific test class to support ASAP unit tests.

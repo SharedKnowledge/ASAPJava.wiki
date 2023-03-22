@@ -16,9 +16,7 @@ A full and working example can be found in unit test connectAliceAndBob_2 in [Co
 // create a peer that can and should be used in a real app
 ASAPConnectionHandler alicePeerFS = new ASAPPeerFS(TestConstants.ALICE_ID, aliceFolder, formats);
 
-// we need to offer an open TCP port to connect to
-
-// get port number: choose a fixed _well-known_ port number in a real app!
+// better define well-known port number in a real app
 int portNumber = TestHelper.getPortNumber();
 
 StreamPairCreatedListenerImpl aliceStreamPairCreatedListener = new StreamPairCreatedListenerImpl(alice);

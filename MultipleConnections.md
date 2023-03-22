@@ -14,7 +14,7 @@ A full and working example can be found in unit test connectAliceAndBob_2 in [Co
 
 ```java
 // create a peer that can and should be used in a real app
-ASAPPeerFS alicePeerFS = new ASAPPeerFS(TestConstants.ALICE_ID, aliceFolder, formats);
+ASAPConnectionHandler alicePeerFS = new ASAPPeerFS(TestConstants.ALICE_ID, aliceFolder, formats);
 
 // we need to offer an open TCP port to connect to
 

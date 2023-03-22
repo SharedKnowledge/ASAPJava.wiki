@@ -29,3 +29,21 @@ socketFactoryThread.start();
 
 It creates a ServerSocket and accepts connection requests. A [StreamPairCreatedListener](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/StreamPairCreatedListener.html) is called whenever a new connection was established.
 
+Here is the implementation from our example.
+
+```java
+private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener {
+    private final ASAPConnectionHandler connectionHandler;
+    StreamPairCreatedListenerImpl(ASAPConnectionHandler connectionHandler) {
+         this.connectionHandler = connectionHandler;
+    }
+    @Override
+    public void streamPairCreated(StreamPair streamPair) {
+        try {
+             this.connectionHandler.handleConnection(streamPair.getInputStream(), streamPair.getOutputStream());
+        } catch (IOException | ASAPException e) {
+             Log.writeLog(this, "problems handling connection: " + e.getLocalizedMessage());
+        }
+    }
+}
+```

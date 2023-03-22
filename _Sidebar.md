@@ -34,6 +34,7 @@
 1. [Single Connections](./SingleConnections)
 2. [Multiple Connections](./MultipleConnections)
 3. [EncounterManager 1](./EncounterManager1)
+4. EncounterManager in a real app
 4. Dealing with Ad-hoc protocols
 # ASAP insides
 * [ASAP Procotol](./ASAP-Session)

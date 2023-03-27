@@ -43,3 +43,9 @@ ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice,
 Encounter manager can be used to deal with other issues. This requires a little programming. Not much. Just a few lines.
 
 # prevent flickering
+The following situation can e.g. be observed in ad-hoc networks.
+
+Two devices reach communication range, e.g. 10m in Bluetooth. A connection is established, an ASAP session is started. At least one device is mobile and leaves communication range but comes back _quite soon_. What is _quite soon_? We talk about seconds in chat apps. IoT applications might different. If sensor take daily measurements _quite soon_ translates to 23 hours. Other apps might provide data within milliseconds.
+
+
+

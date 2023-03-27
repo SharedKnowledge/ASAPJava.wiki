@@ -25,9 +25,12 @@ First, both streams are put into a [StreamPair](http://sharksystem.net/asap/java
 * communications partners address (optional)
 * a session id (optional)
 
-In our example, only both streams are set. An encounter manager must be told what connection class it is dealing with, see [EncounterConnectionType](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/EncounterConnectionType.html). Default is UNKNOWN. Alternatives are INTERNET, ONION, ASAP_HUB and AD_HOC_LAYER_2_NETWORK). We chose INTERNET in our example. TCP runs over IP.
+We defined no session id or set a communication partner in our example. TCP runs over IP. We tagged this connection as INTERNET accordingly.  Alternative [connection types](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/EncounterConnectionType.html) are. UNKNOWN (default), ONION, ASAP_HUB and AD_HOC_LAYER_2_NETWORK). This library does not care about a certain label. Your application can, though.
 
 # prevent idle connections
+The only thing encounter managers do on their own is stopping idle connections. Idle time is the time in which nothing is transmitted over a connection.
+The connection is stopped once a given threshold is reached. There is a default setting but it can be set by using an alternative constructor.
+
 Encounter Manager would now ask its peer (more precisely: its ASAPConnectionHandler) to handle that connection. It also keeps track of all running session. It closes idle connections. ASAPPeer would realize a connection break down and release all related resource.
 
 There is a default for the maximum idle time which can be overwritten by using an alternative constructor, e.g.
@@ -36,5 +39,7 @@ There is a default for the maximum idle time which can be overwritten by using a
 ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice, 100);
 ```
 100 milliseconds is the maximum idle time now.
+
+Encounter manager can be used to deal with other issues. This requires a little programming. Not much. Just a few lines.
 
 # prevent flickering

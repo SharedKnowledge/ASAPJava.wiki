@@ -1,4 +1,4 @@
-Instances of [EncounterManager](https://github.com/SharedKnowledge/ASAPJava/wiki/EncounterManager1) wrap ASAPConnectionHandler.
+An [encounter manager](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPEncounterManager.html) wraps a peer or more precisely - a [connection handler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html). It keeps track of running connections, kills idle connection and can be tell about running encounters and when peers connected.
 
 The following code is taken from unit test connectAliceAndBobWithEncounterManager_Preferred in [ConnectPeers](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/howto/ConnectPeers.java).
 

@@ -123,7 +123,7 @@ It is the same code. An running example can be found in our [InMemoSharkMessage 
 
 # ASAPKeyStore
 Basis of all described algorithms are a key store. It provides public and private key. It is somewhat useless without a system that exchanges 
-public keys. That is what we call a public key infrastructure. There is only one good advice: Use our SharkPKI component if you plan do use security algorithms. Get familiar with our [SharkComponent](./SharkComponent) concept and our [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki) project.
+public keys. That is what we call a public key infrastructure. There is only one good advice: Use our SharkPKI component if you plan do use security algorithms. Get familiar with our [SharkComponent](https://github.com/SharedKnowledge/SharkPeer/wiki) concept and our [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki) project.
 
 Nevertheless, you can test your application without including a PKI. Examples can be found in our crypto test package, see
 [CryptoUsage](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/crypto/CryptoUsage.java)

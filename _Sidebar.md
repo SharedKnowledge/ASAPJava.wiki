@@ -33,7 +33,8 @@
 0. [Introduction Connections](./IntroConnections)
 1. [Test Support](./TestSupport)
 2. [TCP Connections](./TCPConnections)
-3. [EncounterManager 1](./EncounterManager1)
+3. [Idle Connections](./TCPConnections)
+4. [EncounterManager](./EncounterManager1)
 4. EncounterManager in a real app
 4. Dealing with Ad-hoc protocols
 # ASAP insides

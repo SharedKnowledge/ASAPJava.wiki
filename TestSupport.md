@@ -1,11 +1,6 @@
-The simplest thinkable ASAP application supports only single connection at given moment in time. In other word: The ASAP peer inside the application is ask to deal only with at most one connection.
+ASAP developers implement code that processes and produces ASAP messages regardless of the underlying protocol. That's good news since we can use TCP for our unit tests.
 
-That's good for unit tests. It is - unfortunately - reality in some mobile phone Bluetooth environments. We come back later to this point.
-
-Let's talk about [test support](#test-support). Real applications will support at least [multi connections](./MultipleConnections).
-
-## Test support
-Testing is crucial. This framework offers a specific test class to support ASAP unit tests.
+And since it is so crucial we introduced an [ASAPTestPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) that makes testing as easy as even possible.
 
 ```java
 package net.sharksystem.asap.apps.testsupport;

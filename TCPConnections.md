@@ -22,47 +22,8 @@ SocketFactory socketFactory = new SocketFactory(portNumber, aliceStreamPairCreat
 Thread socketFactoryThread = new Thread(socketFactory);
 socketFactoryThread.start();
 ```
-[SocketFactory](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/SocketFactory.html) is meant to run in a thread. 
-It creates a TCP server socket and accepts connection requests. [StreamPairCreatedListener](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/StreamPairCreatedListener.html) ```aliceStreamPairCreatedListener``` is called whenever a new connection was established.
-
-```java
-private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener {
-    private final ASAPConnectionHandler connectionHandler;
-    StreamPairCreatedListenerImpl(ASAPConnectionHandler connectionHandler) {
-         this.connectionHandler = connectionHandler;
-    }
-    @Override
-    public void streamPairCreated(StreamPair streamPair) {
-        try {
-             this.connectionHandler.handleConnection(
-                  streamPair.getInputStream(), 
-                  streamPair.getOutputStream());
-        } catch (IOException | ASAPException e) {
-             Log.writeLog(this, "problems handling connection: " + e.getLocalizedMessage());
-        }
-    }
-}
-```
-Here is the StreamPairCreatedListener implementation from our example.
-
-```java
-private class StreamPairCreatedListenerImpl implements StreamPairCreatedListener {
-    private final ASAPConnectionHandler connectionHandler;
-    StreamPairCreatedListenerImpl(ASAPConnectionHandler connectionHandler) {
-         this.connectionHandler = connectionHandler;
-    }
-    @Override
-    public void streamPairCreated(StreamPair streamPair) {
-        try {
-             this.connectionHandler.handleConnection(
-                  streamPair.getInputStream(), 
-                  streamPair.getOutputStream());
-        } catch (IOException | ASAPException e) {
-             Log.writeLog(this, "problems handling connection: " + e.getLocalizedMessage());
-        }
-    }
-}
-```
+[SocketFactory](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/SocketFactory.html) makes the trick. It better runs in a thread. 
+It creates a TCP server socket and waits to accept connection requests. Each new connection is notified to the [StreamPairCreatedListener](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/StreamPairCreatedListener.html). In out case, ```aliceStreamPairCreatedListener``` will ask peer ```alice``` to handle the newly established connection.
 
 It's a slim implementation. Each new connection is send to the peer to handle it (```handleConnection```)
 Connecting to an open TCP port does not require any further support. Soem code from our unit test example.

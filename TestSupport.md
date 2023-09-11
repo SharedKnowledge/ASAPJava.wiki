@@ -29,5 +29,5 @@ Actually, that's not even a fake. Both peers run an ASAP encounter over a real T
 
 We strongly recommend to make heavy use of this feature. You can be sure that your code is stable if your tests are running. 
 
-So far so good. Real ASAP apps will use other protocols than TCP. But more important: Peers won't run in a single machine within a single process.
+So far so good. Real ASAP apps will use other protocols than TCP. But more important: Peers won't run in a single machine within a single process. [TCP is supported](./TCPConnections) by this library.
 

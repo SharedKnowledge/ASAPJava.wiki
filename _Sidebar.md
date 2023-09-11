@@ -31,7 +31,7 @@
 * [SharkNet2](https://github.com/SharedKnowledge/SharkNet2Android/wiki)
 # Connection Management
 0. [Introduction Connections](./IntroConnections)
-1. [Test Support](./SingleConnections)
+1. [Test Support](./TestSupport)
 2. [Multiple Connections](./MultipleConnections)
 3. [EncounterManager 1](./EncounterManager1)
 4. EncounterManager in a real app

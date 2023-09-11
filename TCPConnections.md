@@ -1,25 +1,23 @@
-Real applications have - in most cases - two jobs to do on a network level: 
+We need two things to happen to set up a TCP connection:
 
-* Offer other parties a way to set up a connection. 
-* Create a connection usually triggered by user input.
+* One process provides an open TCP port (SocketServer in Java). There is usually a thread running in an applications that waits for new connection attempts.
+* Another process connects to this port (Socket in Java).
 
-Solutions for those two jobs can become a quite complex, e.g. when it comes to scatternets. This core framework does not deal with those specifics but offers some help.
-A little TCP support is included, though. We discuss a simple example first. You should read it even it is not the recommended approach. 
+It is not even complicated to program this be your own. You can also use our classes which we needed to implement our test peer. Let's have a look into a code example.
 
-This example presumably helps to understand our EncounterManager which is frankly the only and strongly recommended way to implement a stable ASAP app.
-
-## Accept connections
-A full and working example can be found in unit test connectAliceAndBob_2 in [ConnectPeers](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/howto/ConnectPeers.java). 
+(A full and working example can be found in unit test connectAliceAndBob_2 in [ConnectPeers](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/howto/ConnectPeers.java).) 
 
 ```java
-// create a peer that can and should be used in a real app
+// create a peer (not even a test peer)
 ASAPConnectionHandler alicePeerFS = new ASAPPeerFS(TestConstants.ALICE_ID, aliceFolder, formats);
 
-// better define well-known port number in a real app
+// get port number - in tests we create a new one for each unit test.
 int portNumber = TestHelper.getPortNumber();
 
 StreamPairCreatedListenerImpl aliceStreamPairCreatedListener = new StreamPairCreatedListenerImpl(alice);
+// see explanations below.
 SocketFactory socketFactory = new SocketFactory(portNumber, aliceStreamPairCreatedListener);
+// start it
 Thread socketFactoryThread = new Thread(socketFactory);
 socketFactoryThread.start();
 ```

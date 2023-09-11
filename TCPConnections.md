@@ -44,14 +44,10 @@ Real applications can work like that. There are specifics to deal with when it c
 
 ## Open Issues
 * Applications cannot create an infinite number of connections. Even the number of TCP connections are limited in a JVM. We will hardly struggle with that limit, though. There are Bluetooth environment in which just a single connection can be maintained. That's a problem and their is a solution.
-
 ASAP peers synchronize the chunks storages during an encounter. This might take some time but is is save to say that users would describe that time as within a bkink of an eye. We can close a connection, setup an connection to another peer and re-establish the first connection later.
-
 We need means to [close idle connections](.IdleConnections).
 
 * Applications using short range protocols will quite soon face two nerving effects:
-
-** dasdas
 
 
 Using TCP as communication protocol is difficult. The little supported that is provided is hopefully nice but hardly necessary. But we ignored some issues which can sooner or later up in a real infrastructure. Just to name two:

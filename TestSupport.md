@@ -1,16 +1,6 @@
 ASAP developers implement code that processes and produces ASAP messages regardless of the underlying protocol. That's good news since we can use TCP for our unit tests.
 
-And since it is so crucial we introduced an [ASAPTestPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) that makes testing as easy as even possible.
-
-```java
-package net.sharksystem.asap.apps.testsupport;
-
-...
-public class ASAPTestPeerFS extends ASAPPeerFS {..}
-```
-
-[ASAPTestPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) _is an_ ASAPPeer with some additional methods. Here comes some code which can and is used as template for dozens of tests. This was taken from 
-[Point2Point2Test2](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/net/sharksystem/asap/peer/Point2Point2Test2.java). Have look.
+And since it is so crucial we introduced an [ASAPTestPeerFS](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/apps/testsupport/ASAPTestPeerFS.html) that makes testing as easy as even possible. This peer add a single feature to an ordinary ASAP peer - it allows creating a TCP connection to another peer that runs in the same process:
 
 ```java
 ASAPTestPeerFS aliceSimplePeer = new ASAPTestPeerFS(aliceID, aliceDirectory, formats);
@@ -37,5 +27,7 @@ Actually, that's not even a fake. Both peers run an ASAP encounter over a real T
 
 ```stopEncounter``` closes that TCP connection. The ASAP session is over. This approach works fine and is recommended for functional unit tests. It will not work in real applications. 
 
-Real distributed applications hardly run in the same process. Maybe cloud apps do but that's far out of scope of this documentation.
+We strongly recommend to make heavy use of this feature. You can be sure that your code is stable if your tests are running. 
+
+So far so good. Real ASAP apps will use other protocols than TCP. But more important: Peers won't run in a single machine within a single process.
 

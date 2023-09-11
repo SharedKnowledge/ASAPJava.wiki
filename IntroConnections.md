@@ -1,5 +1,5 @@
 # Connections and peers
-An ASAP peer is a protocol engine. Not more, not less. An ASAP peer is *not* able set up any connection. It can run a ASAP session on an existing connection. Interface[ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html). describes that fact:
+An ASAP peer is a protocol engine. Not more, not less. An ASAP peer is *not* able set up any connection. It can run a ASAP session on an existing connection. Interface [ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html). describes that fact:
 
 ```java
 package net.sharksystem.asap;
@@ -10,19 +10,13 @@ public interface ASAPConnectionHandler {
      ...
 }
 ```
+Our ASAPPeerFS class implements this interface. 
+
+Our peers expect an input and output stream to run an ASAP session. Our ASAP application require means to create those streams. 
+
+Asking for those streams is not a harsh constraint. TCP provides streams, Bluetooth does, even LoRa-Wan can produce a stream based connection. In short, any protocol that provides streams can be used to run an ASAP session. That's a lot and far more than just Internet (IP based networks).
 
 
-
-Application developers can use ASAP peers to send messages. Applications can subscribe to receive incoming messages. Messenge routing is as opaque to **application** developers as they want it to be.
-
-ASAP is a routing protocol based stream based point-to-point connection. This can be 
-
-* layer 2 protocols e.g. based on Bluetooth, Wifi, LoRaWan etc.
-* layer 4 protocols, namely TCP or protocols on top.
-
-ASAP peers are not aware of specific protocols which makes ASAP based applications independent from the underlying infrastructure, _the_ unique feature of the whole ASAP/Shark project.
-
-This part of our documentation is not for application developers, though. It is for developers who actually deal with specific connections. Especially our [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki) project makes heavy use of tools and features described here.
 
 ## ASAPConnectionHandler
 Each peer has - in general two sides: 

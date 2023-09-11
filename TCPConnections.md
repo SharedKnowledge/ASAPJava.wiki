@@ -7,6 +7,7 @@ It is not even complicated to program this be your own. You can also use our cla
 
 (A full and working example can be found in unit test connectAliceAndBob_2 in [ConnectPeers](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/test/java/howto/ConnectPeers.java).) 
 
+## Provide a TCP port
 ```java
 // create a peer (not even a test peer)
 ASAPConnectionHandler alicePeerFS = new ASAPPeerFS(TestConstants.ALICE_ID, aliceFolder, formats);
@@ -25,11 +26,9 @@ socketFactoryThread.start();
 [SocketFactory](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/SocketFactory.html) makes the trick. It better runs in a thread. 
 It creates a TCP server socket and waits to accept connection requests. Each new connection is notified to the [StreamPairCreatedListener](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/tcp/StreamPairCreatedListener.html). In out case, ```aliceStreamPairCreatedListener``` will ask peer ```alice``` to handle the newly established connection.
 
-It's a slim implementation. Each new connection is send to the peer to handle it (```handleConnection```)
-Connecting to an open TCP port does not require any further support. Soem code from our unit test example.
+Now, we have a peer that provides an open TCP port. We need a callee.
 
-## Create connections
-
+## Connect to a TCP port
 ```java
 // peer as connection handler
 ASAPConnectionHandler bob = new ASAPPeerFS(TestConstants.BOB_ID, bobFolder, formats);

@@ -1,5 +1,17 @@
 # Connections and peers
-ASAP is a protocol designed for information routing in large scale loosely coupled especially ad-hoc networks. An ASAP peer is a protocol engine. 
+An ASAP peer is a protocol engine. Not more, not less. An ASAP peer is *not* able set up any connection. It can run a ASAP session on an existing connection. Interface[ASAPConnectionHandler](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPConnectionHandler.html). describes that fact:
+
+```java
+package net.sharksystem.asap;
+...
+public interface ASAPConnectionHandler {
+     ...
+     ASAPConnection handleConnection(InputStream is, OutputStream os) throws IOException, ASAPException;
+     ...
+}
+```
+
+
 
 Application developers can use ASAP peers to send messages. Applications can subscribe to receive incoming messages. Messenge routing is as opaque to **application** developers as they want it to be.
 

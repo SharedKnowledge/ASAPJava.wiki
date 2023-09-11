@@ -47,11 +47,9 @@ Real applications can work like that. There are specifics to deal with when it c
 ASAP peers synchronize the chunks storages during an encounter. This might take some time but is is save to say that users would describe that time as within a bkink of an eye. We can close a connection, setup an connection to another peer and re-establish the first connection later.
 We need means to [close idle connections](.IdleConnections).
 
-* Applications using short range protocols will quite soon face two nerving effects:
+* Applications using short range protocols will quite soon face a nerving effect what we call _flickering_:
+Mobile devices move with their users. A connection breaks down whenever a device crosses the perimeter of the communication range. That's not a problem but a technical fact. A device can come in communication range quickly and would re-establish a connection. Unfortunately, this _flickering_ even happens sometimes when devices do not even move. It is quite annoying since connection establishment consumes power on our mobile phones. We do not want to offer applications which dry out our custumers batteries faster than necessary.
 
+* ASAP is designed to use as much protocols as possible. Devices could be connected by Bluetooth and could get a chance to establish a connection via e.g. Wifi-direct. It is not necessary from applications point of view. It is - again - a bad idea from regarding power consumption.
 
-Using TCP as communication protocol is difficult. The little supported that is provided is hopefully nice but hardly necessary. But we ignored some issues which can sooner or later up in a real infrastructure. Just to name two:
-* We call of those issues _flickering_. Especially in wireless ad-hoc networks connections break down and re-establishment alternates annoyingly quickly when they reach the perimeter communication range.
-* Network connections can be a rare resource. In some environments, a device can only establish a single connection on a given protocol. It would be very helpful to close such _idle connections_. ASAP peers cannot create and will never close a connection, though.
-
-Our [EncounterManager](./EncounterManager1) helps.
+Our [EncounterManager](./EncounterManager1) helps to overcome the last two issues.

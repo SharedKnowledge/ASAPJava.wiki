@@ -14,6 +14,7 @@ ASAPConnectionHandler alicePeerFS = new ASAPPeerFS(TestConstants.ALICE_ID, alice
 // get port number - in tests we create a new one for each unit test.
 int portNumber = TestHelper.getPortNumber();
 
+// that listener will call its peer if a new connection was establised
 StreamPairCreatedListenerImpl aliceStreamPairCreatedListener = new StreamPairCreatedListenerImpl(alice);
 // see explanations below.
 SocketFactory socketFactory = new SocketFactory(portNumber, aliceStreamPairCreatedListener);

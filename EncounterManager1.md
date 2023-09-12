@@ -16,6 +16,11 @@ ASAPConnectionHandler alice = new ASAPPeerFS(TestConstants.ALICE_ID, aliceFolder
 // create an encounter manager for peer alice
 ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice);
 ```
+## Scenario
+Let's discuss usage of our encounter manager in an example.
+![](http://www.sharksystem.net/asap/figures/encounterManagerUsage.png)
+
+
 
 
 

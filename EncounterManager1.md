@@ -15,7 +15,11 @@ ASAPConnectionHandler alice = new ASAPPeerFS(TestConstants.ALICE_ID, aliceFolder
 
 // create an encounter manager for peer alice
 ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice);
+```
 
+
+
+```java
 InputStream is; 
 OutputStream os;
 // lets assume a connection is established

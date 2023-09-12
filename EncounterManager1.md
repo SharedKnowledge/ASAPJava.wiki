@@ -26,51 +26,25 @@ There are two peers (Alice and Bob) including their encounter manager. Another e
 
 2. Both adapter should ask their local encounter manager if they should create an connection.
 
-3. Both would agree since there is no other connection to Alice or Bob _and_ their a previous connection was not dropped within a _cool_ _down_ _period_. (See below).
+3. Both would agree since there is no other connection to Alice or Bob. Encounter manager remember recent connections over a _cool_ _down_ _period_. That period is defined by developers. It avoid that _flickering_ effect [we already discussed](./TCPConnections).
 
+4. Their is usually a race condition in ASAP based applications using ad-hoc protocols like Bluetooth: Both side would offer an open port to other (ASAP) applications. Both sides would _see_ each other. Both would realize they are not connected yet and would establish a connection. Both sides would do exactly the same simultaneously. That leads to _two_ Bluetooth connections. (We tested it on several devices and took a few nerving hours to realize the problem). So, encounter manager on both side are called with a hint that this race condition could exist. Encounter manager would start a timer to figure out if two connection attemps with the same device are in process. A protocols runs to clean up the situation. Anyway, you as developers are not bothered with details.
 
+5. Finally, a single connection is established. Encounter manager on both side would ask their peers to run an ASAP session.
 
-
-
+## Code
+Good news: The code is much shorter than this explanation.
 
 ```java
 InputStream is; 
 OutputStream os;
-// lets assume a connection is established
-//..
+if(aliceEncounterManager.shouldCreateConnectionToPeer​("Bob", EncounterConnectionType.AD_HOC_LAYER_2_NETWORK)) {
+    // connect
+} else { // leave }
 
-// create stream pair object
+// connection established - create stream pair object
 StreamPair newStreamPair = StreamPairImpl.getStreamPair(is, os);
 
-// ask manager to handle new connection / encouter
-aliceEncounterManager.handleEncounter(newStreamPair, EncounterConnectionType.INTERNET);
+// ask manager to handle new encouter
+aliceEncounterManager.handleEncounter(newStreamPair, EncounterConnectionType.AD_HOC_LAYER_2_NETWORK);
 ```
-First, both streams are put into a [StreamPair](http://sharksystem.net/asap/javadoc/net/sharksystem/utils/streams/StreamPair.html) object. Stream pairs store
-* Input- and OutputStream (mandatory)
-* communications partners address (optional)
-* a session id (optional)
-
-We defined no session id or set a communication partner in our example. TCP runs over IP. We tagged this connection as INTERNET accordingly.  Alternative [connection types](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/EncounterConnectionType.html) are. UNKNOWN (default), ONION, ASAP_HUB and AD_HOC_LAYER_2_NETWORK). This library does not care about a certain label. Your application can, though.
-
-# prevent idle connections
-The only thing encounter managers do on their own is stopping idle connections. Idle time is the time in which nothing is transmitted over a connection.
-The connection is stopped once a given threshold is reached. There is a default setting but it can be set by using an alternative constructor.
-
-Encounter Manager would now ask its peer (more precisely: its ASAPConnectionHandler) to handle that connection. It also keeps track of all running session. It closes idle connections. ASAPPeer would realize a connection break down and release all related resource.
-
-There is a default for the maximum idle time which can be overwritten by using an alternative constructor, e.g.
-
-```java 
-ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice, 100);
-```
-100 milliseconds is the maximum idle time now.
-
-Encounter manager can be used to deal with other issues. This requires a little programming. Not much. Just a few lines.
-
-# prevent flickering
-The following situation can e.g. be observed in ad-hoc networks.
-
-Two devices reach communication range, e.g. 10m in Bluetooth. A connection is established, an ASAP session is started. At least one device is mobile and leaves communication range but comes back _quite soon_. What is _quite soon_? We talk about seconds in chat apps. IoT applications might different. If sensor take daily measurements _quite soon_ translates to 23 hours. Other apps might provide data within milliseconds.
-
-
-

@@ -35,8 +35,6 @@
 2. [TCP Connections](./TCPConnections)
 3. [Idle Connections](./IdleConnections)
 4. [EncounterManager](./EncounterManager)
-4. EncounterManager in a real app
-4. Dealing with Ad-hoc protocols
 # ASAP insides
 * [ASAP Procotol](./ASAP-Session)
 * [ConnectionHandler](./ConnectionHandler)

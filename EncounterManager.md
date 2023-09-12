@@ -13,8 +13,8 @@ The following code is taken from unit test connectAliceAndBobWithEncounterManage
 // peer alice in its role as connection handler
 ASAPConnectionHandler alice = new ASAPPeerFS(TestConstants.ALICE_ID, aliceFolder, formats);
 
-// create an encounter manager for peer alice
-ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice);
+// create an encounter manager for peer alice with cool down period 100ms
+ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice, 100);
 ```
 ## Scenario
 Let's discuss usage of our encounter manager in an example.
@@ -45,6 +45,9 @@ if(aliceEncounterManager.shouldCreateConnectionToPeer​(
 
 // connection established - create stream pair object
 StreamPair newStreamPair = StreamPairImpl.getStreamPair(is, os);
+
+// optional - close connection if - in this case - idle for 200ms
+IdleStreamPairCloser.getIdleStreamsCloser(newStreamPair, 200).start();
 
 // ask manager to handle new encouter
 aliceEncounterManager.handleEncounter(newStreamPair, EncounterConnectionType.AD_HOC_LAYER_2_NETWORK);

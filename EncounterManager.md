@@ -38,8 +38,9 @@ Good news: The code is much shorter than this explanation.
 ```java
 InputStream is; 
 OutputStream os;
-if(aliceEncounterManager.shouldCreateConnectionToPeer​("Bob", EncounterConnectionType.AD_HOC_LAYER_2_NETWORK)) {
-    // connect
+if(aliceEncounterManager.shouldCreateConnectionToPeer​(
+    "Bob", EncounterConnectionType.AD_HOC_LAYER_2_NETWORK)) {
+        // connect and remember is and os
 } else { // leave }
 
 // connection established - create stream pair object

@@ -1,4 +1,4 @@
-![test](http://www.sharksystem.net/asap/figures/Test.pdf)
+![test](http://www.sharksystem.net/asap/figures/test.png)
 
 We expect to have more than one point-to-point connection type in a real environment. Android phones support Bluetooth, Wifi-direct but also Internet access via the mobile network. We also work with Long Range Wifi (Lora) modules that allows setting up your own urban wide mobile decentralized ASAP P2P system.
 

@@ -20,6 +20,15 @@ ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice)
 Let's discuss usage of our encounter manager in an example.
 ![](http://www.sharksystem.net/asap/figures/encounterManagerUsage.png)
 
+There are two peers (Alice and Bob) including their encounter manager. Another entity _BTConnectionProducer_ symbolises a part in an application that can produce Bluetooth connections.
+
+1. Bluetooth adapter on both sides would recognize another device in communication range. Adapters would see at least a device name or even a service description if service discovery is used. (Such details are out of the scope here, though).
+
+2. Both adapter should ask their local encounter manager if they should create an connection.
+
+3. Both would agree since there is no other connection to Alice or Bob _and_ their a previous connection was not dropped within a _cool_ _down_ _period_. (See below).
+
+
 
 
 

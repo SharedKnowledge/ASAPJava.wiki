@@ -45,7 +45,7 @@ Real applications can work like that. There are specifics to deal with when it c
 ## Open Issues
 * Applications cannot create an infinite number of connections. Even the number of TCP connections are limited in a JVM. We will hardly struggle with that limit, though. There are Bluetooth environment in which just a single connection can be maintained. That's a problem and their is a solution.
 ASAP peers synchronize the chunks storages during an encounter. This might take some time but is is save to say that users would describe that time as within a bkink of an eye. We can close a connection, setup an connection to another peer and re-establish the first connection later.
-We need means to [close idle connections](.IdleConnections).
+We need means to [close idle connections](./IdleConnections).
 
 * Applications using short range protocols will quite soon face a nerving effect what we call _flickering_:
 Mobile devices move with their users. A connection breaks down whenever a device crosses the perimeter of the communication range. That's not a problem but a technical fact. A device can come in communication range quickly and would re-establish a connection. Unfortunately, this _flickering_ even happens sometimes when devices do not even move. It is quite annoying since connection establishment consumes power on our mobile phones. We do not want to offer applications which dry out our custumers batteries faster than necessary.

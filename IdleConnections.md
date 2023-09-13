@@ -21,7 +21,7 @@ idleCloser.start(); // optional
 This new ```idleCloser``` would close both streams if - in this case - 100 milli seconds not byte was transmitted over neither stream. When does the international timer starts? Their are two options:
 
 * Immediately after calling ```start()```. 
-* It starts after the first byte was transmitted ff ```start()``` is *not* called.
+* It starts after the first byte was transmitted if ```start()``` is *not* called.
 
 Now, both streams are under oberservation. They can be used to call directly ```handleConnection``` on our peer. We strongly recommend to use our [EncounterManager](./EncounterManager1). It solves our two other problems.
 

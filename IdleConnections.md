@@ -23,5 +23,5 @@ This new ```idleCloser``` would close both streams if - in this case - 100 milli
 * Immediately after calling ```start()```. 
 * It starts after the first byte was transmitted if ```start()``` is *not* called.
 
-Now, both streams are under oberservation. They can be used to call directly ```handleConnection``` on our peer. We strongly recommend to use our [EncounterManager](./EncounterManager1). It solves our two other problems.
+Now, both streams are under oberservation. They can be used to call directly ```handleConnection``` on our peer. We strongly recommend to use our [EncounterManager](./EncounterManager). It solves our two other problems.
 

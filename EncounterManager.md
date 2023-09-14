@@ -18,7 +18,7 @@ ASAPEncounterManager aliceEncounterManager = new ASAPEncounterManagerImpl(alice,
 ```
 ## Scenario
 Let's discuss usage of our encounter manager in an example.
-![Figure: EncounterManagerWrapsASAPPeer](http://www.sharksystem.net/asap/figures/encounterManagerUsage.png)
+![Figure: EncounterManagerWrapsASAPPeer](http://www.sharksystem.net/asap/figures/encounterManagerWrapsASAPPeer.png)
 
 There are two peers (Alice and Bob) including their encounter manager. Another entity _BTConnectionProducer_ symbolises a part in an application that can produce Bluetooth connections.
 

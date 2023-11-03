@@ -1,3 +1,5 @@
+**VERY IMPORTANT: Read our [developer guide](./Setup) before you start working on your own app with this developer guide.** 
+
 ## Step 1: Designing your API
 This first step does not concern us with any communication architecture whatsoever. This first steps brings us to an application programmers interface (API) for your app. These are the following sub steps:
 

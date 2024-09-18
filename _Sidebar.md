@@ -6,6 +6,7 @@
 1. [ASAPPeer](./ASAPPeer)
 2. [ASAPStorage](./ASAPStorage)
 3. [Serialize your message](./SerializedMessages)
+4. [P2P Security](./P2PCryptography)
 4. [E2E Security](./Cryptography)
 5. [ASAPHops](./ASAPHops)
 6. [ASAP settings](./settings)

@@ -7,7 +7,7 @@ What would others need to use your application?
 * Your used format to avoid conflicts with others. Not a big thing.
 * A way to instantiate your software. That requires a component concept.
 
-Follow [section Shark Component](./SharkPeer/wiki) in our developer guide and make your application a Shark Component.
+Follow [section Shark Component](https://github.com/SharedKnowledge/SharkPeer/wiki) in our developer guide and make your application a Shark Component.
 
 Once you are finished, you are ready [to test your component](./Implement-your-own-Shark-ASAP-application-(4-of-5)).
 

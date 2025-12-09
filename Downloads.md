@@ -1,0 +1,1 @@
+Check our flag ship app [SharkNetMessenger download page for compatible library versions etc](https://github.com/SharedKnowledge/SharkNetMessenger/wiki/Downloads).
